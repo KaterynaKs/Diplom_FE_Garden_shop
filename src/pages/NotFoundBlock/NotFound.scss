@@ -1,0 +1,135 @@
+@use '../../scss/mixins' as *;
+
+ .main {
+  grid-area: main;
+  
+
+ }
+.error-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100%;
+  padding: 24px;
+
+  &__wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 24px;
+  }
+
+  &__container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--primary-body-color);
+  }
+
+  &__number {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin: 80px auto 0;
+
+    .error-page__digit {
+      width: auto;
+      max-width: none;
+      height: auto;
+      max-height: none;
+    }
+  }
+
+  &__content {
+    margin-top: 20px;
+
+    .error-page__title {
+      font-size: var(--size-lg);
+      font-weight: 800;
+      color: var(--primary-text-color);
+      line-height: var(--line-height-lg);
+    }
+
+    .error-page__text {
+      margin: 10px 0;
+      font-size: var(--size-sm);
+      color: var(--gray-text-color);
+      line-height: var(--line-height-sm);
+    }
+
+    .error-page__button--wrapper {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+
+      .error-page__button {
+        display: inline-block;
+        padding: 12px 24px;
+        background-color: var(--color-green);
+        color: var(--secondary-text-color);
+        text-decoration: none;
+        font-weight: 600;
+        border-radius: 6px;
+        font-size: var(--size-sm);
+        transition: background-color 0.3s ease, transform 0.2s ease;
+
+        &:hover {
+          filter: brightness(0.9);
+          transform: translateY(-2px);
+          background-color: var(--primary-text-color);
+        }
+
+        &:active {
+          transform: translateY(0);
+        }
+      }
+    }
+  }
+}
+
+.dark-mode {
+  .error-page__container {
+    background-color: var(--secondary-body-color); // тёмный фон контейнера
+  }
+
+  .error-page__title {
+    color: var(--text-color-default); // белый
+  }
+
+  .error-page__text {
+    color: var(--light-gray-color); // светло-серый
+  }
+
+  .error-page__button {
+    background-color: var(--color-green);
+    color: var(--text-color-default);
+
+    &:hover {
+      filter: brightness(1.1); // немного ярче
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .error-page__digit {
+    width: 90px;
+  }
+}
+
+@media (max-width: 480px) {
+  .error-page__digit {
+    width: 70px;
+  }
+}
+
+@media (max-width: 360px) {
+  .error-page__number {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .error-page__digit {
+    width: 60px;
+  }
+}
