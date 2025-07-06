@@ -1,0 +1,39 @@
+import React, { useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import { fetchCategories } from '../../features/categoriesSlice';
+import { Link } from 'react-router-dom';
+import './Category.scss';
+import '../../scss/index.scss'
+
+function Category() {
+  const dispatch = useDispatch();
+  const { list: categories, status } = useSelector((state) => state.categories);
+
+  useEffect(() => {
+    if (status === 'idle') {
+      dispatch(fetchCategories());
+    }
+  }, [status, dispatch]);
+
+  return (
+    <div className="categories">
+      <h1>Categories</h1>
+      <ul className="categories__cart">
+        {categories.map((cat) => (
+          <li key={cat.id} className="categories__cart__item">
+            <Link to={`/categories/${cat.id}`} className="categories__cart__link">
+              <img
+                src={`http://localhost:3333${cat.image}`}
+                alt={cat.title}
+                className="categories__cart__img"
+              />
+              <p>{cat.title}</p>
+            </Link>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default Category;
