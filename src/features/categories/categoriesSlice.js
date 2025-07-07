@@ -40,5 +40,6 @@ const categoriesSlice = createSlice({
   },
 });
 
+
 export const { setActiveCategory } = categoriesSlice.actions;
 export default categoriesSlice.reducer;
