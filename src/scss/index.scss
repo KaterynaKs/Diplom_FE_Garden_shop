@@ -62,8 +62,15 @@ body {
   color: var(--text-color-default);
 }
 
-h1,
-.h1,
+h1 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;  
+      font-size: 94px;
+      line-height: 1.1;
+      color: var(--secondary-text-color);
+      margin-bottom: 40px;
+    }
+
 h2,
 .h2 {
   font-size: var(--size-lg);
@@ -215,7 +222,7 @@ a {
 
   @include media(mob) {
     font-size: 28px;
-  }
+  } 
 }
 
 .back-link {

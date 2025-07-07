@@ -1,14 +1,13 @@
 .sale {
-  max-width: 1360px;           //больший отступ от DiscounForm, виден при адаптации
+  width: 100%;          //больший отступ от DiscounForm, виден при адаптации
   margin: 0 auto;
-  padding: 0;
+  padding: 40px;
   background-color: var( --primary-body-color);
   
   .sale-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin: 80px 0 40px;
 
     h2 {
       font-family: 'Montserrat', sans-serif;
@@ -52,10 +51,10 @@
 
   .sale-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(286px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(286px, 1fr));
     gap: 32px;
     margin-top: 40px;
-    padding-bottom: 80px;
+    padding-bottom: 40px;
   }
 
   .sale-card {

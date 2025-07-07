@@ -17,7 +17,7 @@ function Category() {
 
   return (
     <div className="categories">
-      <h1>Categories</h1>
+      <h2>Categories</h2>
       <ul className="categories__cart">
         {categories.map((cat) => (
           <li key={cat.id} className="categories__cart__item">
