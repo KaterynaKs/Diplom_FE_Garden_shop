@@ -27,46 +27,46 @@ const SaleBanner = () => {
 
   return (
     <section className="sale">
-      <div className="sale-header">
-        <h2>Sale</h2>
-        <div className="line"></div>
+      <div className="sale__header">
+        <h2 className="sale__title">Sale</h2>
+        <div className="sale__line"></div>
         <button
-          className="all-sales"
+          className="sale__button"
           onClick={() => navigate('/sales')}
         >
           All sales
         </button>
       </div>
 
-      <div className="sale-grid">
+      <div className="sale__grid">
         {discountedProducts.map((product) => {
           const discountPercent = Math.round(
             ((product.price - product.discount_price) / product.price) * 100
           );
 
           return (
-            <div className="sale-card" key={product.id}>
+            <div className="sale__card" key={product.id}>
               <div
-                className="sale-image"
+                className="sale__image"
                 style={{
                   backgroundImage: `url(http://localhost:3333${product.image})`,
                   backgroundSize: 'cover',
                   backgroundPosition: 'center',
                 }}
               >
-                <span className="discount-badge">-{discountPercent}%</span>
-                <div className="icon-heard">
+                <span className="sale__badge">-{discountPercent}%</span>
+                <div className="sale__icon sale__icon--heart">
                   <HeartIcon />
                 </div>
-                <div className="icon-bag">
+                <div className="sale__icon sale__icon--bag">
                   <BasketIcon />
-                </div>                
+                </div>
               </div>
 
-              <div className="category-title">{product.title}</div>
-              <div className="price-block">
-                <span className="discount-price">${product.discount_price}</span>
-                <span className="old-price">${product.price}</span>
+              <div className="sale__title-text">{product.title}</div>
+              <div className="sale__price-block">
+                <span className="sale__price--new">${product.discount_price}</span>
+                <span className="sale__price--old">${product.price}</span>
               </div>
             </div>
           );

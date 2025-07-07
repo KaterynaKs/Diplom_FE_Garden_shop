@@ -1,23 +1,23 @@
 .sale {
-  width: 100%;          //больший отступ от DiscounForm, виден при адаптации
+  width: 100%;
   margin: 0 auto;
   padding: 40px;
-  background-color: var( --primary-body-color);
-  
-  .sale-header {
+  background-color: var(--primary-body-color);
+
+  &__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
 
-    h2 {
+    & > .sale__title {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 64px;
       color: var(--primary-text-color);
       margin-bottom: 10px;
     }
- 
-    .line {
+
+    & > .sale__line {
       flex-grow: 1;
       height: 1px;
       background-color: var(--secondary-body-color);
@@ -25,9 +25,9 @@
       margin-left: 32px;
     }
 
-    .all-sales {
+    & > .sale__button {
       padding: 8px 16px;
-      background-color: var( --primary-body-color);
+      background-color: var(--primary-body-color);
       color: var(--gray-text-color);
       opacity: 0.8;
       border: 0.2px solid var(--color-divider);
@@ -35,7 +35,6 @@
       font-size: 16px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
-      
       cursor: pointer;
       transition: background-color 0.3s;
 
@@ -49,7 +48,7 @@
     }
   }
 
-  .sale-grid {
+  &__grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(286px, 1fr));
     gap: 32px;
@@ -57,62 +56,56 @@
     padding-bottom: 40px;
   }
 
-  .sale-card {
+  &__card {
     border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--color-divider);
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    
 
-    .sale-image {
+    .sale__image {
       width: 100%;
-      flex-direction: column;
       height: 284px;
       position: relative;
       background-size: cover;
       background-position: center;
       border-radius: 12px 12px 0 0;
-      
 
-      .discount-badge {
+      .sale__badge {
         position: absolute;
         top: 20px;
         left: 20px;
-        background-color: #A2C73A;   //изменить
-        color: white;     //изменить
+        background-color: #A2C73A;
+        color: white;
         font-size: 20px;
         padding: 4px 8px;
         border-radius: 4px;
         font-family: 'Montserrat', sans-serif;
         font-weight: 600;
-        width: 100%;
         max-width: 67px;
-        gap: 10px;
       }
 
-      .icon-heard {             //добавить стили кнопки индех
+      .sale__icon {
         position: absolute;
         display: flex;
         flex-direction: column;
-        top: 16px;
-        right: 16px;
         gap: 10px;
-      }
 
-      .icon-bag {
-        position: absolute;
-        display: flex;
-        flex-direction: column;
-        top: 74px;
-        right: 16px;
-        gap: 10px;
+        &--heart {
+          top: 16px;
+          right: 16px;
+        }
+
+        &--bag {
+          top: 74px;
+          right: 16px;
+        }
       }
     }
 
-    .category-title { 
-      background-color: var(--color-write);     
+    .sale__title-text {
+      background-color: var(--color-write);
       font-family: 'Montserrat', sans-serif;
       font-weight: 500;
       font-size: 20px;
@@ -121,28 +114,24 @@
       overflow: hidden;
       text-overflow: ellipsis;
       padding: 20px 32px 16px;
-
     }
 
-    .price-block {
+    .sale__price-block {
       width: 100%;
       background-color: var(--color-write);
       display: flex;
-      flex-direction: row;
       align-items: center;
       gap: 8px;
       padding: 0 32px 32px;
 
-      .discount-price {
+      .sale__price--new {
         font-size: 40px;
         font-weight: 600;
-        color:var(--primary-text-color);
+        color: var(--primary-text-color);
         font-family: 'Montserrat', sans-serif;
-        font-weight: 500;
-        gap: 16px;
       }
 
-      .old-price {
+      .sale__price--old {
         font-size: 20px;
         text-decoration: line-through;
         color: var(--gray-text-color);
