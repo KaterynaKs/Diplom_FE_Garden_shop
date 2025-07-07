@@ -1,6 +1,6 @@
 import React, { useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchCategories } from '../../features/categoriesSlice';
+import { fetchCategories } from '../../features/categories/categoriesSlice';
 import { Link } from 'react-router-dom';
 import './Category.scss';
 import '../../scss/index.scss'
@@ -31,7 +31,7 @@ function Category() {
             </Link>
           </li>
         ))}
-      </ul>
+      </ul> 
     </div>
   );
 }

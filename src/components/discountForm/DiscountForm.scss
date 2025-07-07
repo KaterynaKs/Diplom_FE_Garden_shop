@@ -1,0 +1,101 @@
+.discount-bg {
+  max-width: 1360px;
+  width: 100%; 
+  margin: 0 auto;
+  padding: 40px 40px 0 40px;
+  background: linear-gradient(90deg, var(--linear-gradient-l), var(--linear-gradient-d));
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.discount { 
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  &-header {
+    text-align: center;
+
+    h2 {
+      font-size: 64px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      color: var(--secondary-text-color);
+    }
+  }
+
+  &-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .discount-image-wrapper {
+    height: 360px;
+    overflow: hidden;
+  }
+
+  &-image {
+    width: 100%;
+    object-fit: cover;
+    display: block;
+    opacity: 0.8;
+  }
+
+  &-form {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    input {
+      background-color: transparent;
+      border: 1px solid var(--primary-body-color);
+      border-radius: 6px;
+      padding: 18px 32px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;          //не совпадает толщина шрифта с макетом
+      font-size: 20px;
+      outline: none;
+
+      color: var(--secondary-text-color);
+  
+      &::placeholder {
+        color: var(--text-color-default);
+      }
+
+      
+    }
+
+    button {
+      padding: 18px 32px;
+      
+      border-radius: 6px;
+      background-color: var(--primary-body-color);
+      color: var(--primary-text-color);
+      cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+      margin-top: 16px;
+      margin-bottom: 16px;   
+
+      &:hover {
+        background-color: var(--secondary-body-color);
+        color: var(--secondary-text-color);
+      }
+
+      &.active {
+        color: var(--color-divider);
+        background-color: var(--color-green-l);
+      }
+
+       &.submitted {
+        background-color: var(--color-green-l); 
+        color: var(--color-green);
+        cursor: default;
+      }
+    }
+  }
+}
