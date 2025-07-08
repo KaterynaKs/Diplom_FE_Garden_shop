@@ -6,7 +6,7 @@ const CartEmpty = () => {
     <div className="basket container">
       <div className="heading-page">
         <h2>Shopping cart</h2>
-        <span className="heading-page_divider"></span>
+        <span className="heading-page__divider"></span>
         <Link to="/" className="back-link">
           Back to the store
         </Link>
