@@ -52,7 +52,6 @@ body {
   text-align: left;
   line-height: var(--line-height-sm);
   color: var(--primary-text-color);
-  font-weight: 600;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -186,7 +185,6 @@ a,
 a {
   text-decoration: none;
   cursor: pointer;
-  font-weight: 700;
 }
 
 .visible-xs {
@@ -242,7 +240,6 @@ a {
   line-height: var(--line-height-xs);
   white-space: nowrap;
   transition: all ease .3s;
-  font-weight: 700;
 
   &:hover {
     color: var(--color-green);
