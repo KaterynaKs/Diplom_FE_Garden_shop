@@ -1,0 +1,8 @@
+.modal-overlay{
+    position: fixed;
+    inset: 0;
+    background-color: var(--overlay-color);
+    z-index: 1000;
+    pointer-events: none;
+    border: 3px solid red;
+}
