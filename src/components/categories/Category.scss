@@ -1,16 +1,14 @@
 @use '../../scss/mixins' as *;
 
-.categories {
-  margin: 0 auto;
-  padding-top: 40px;
-  width: 100%;
-  background-color: var(--primary-body-color);margin: 0 auto;
-  width: 100%;
-  background-color: var(--primary-body-color);
 
+.categories-product {
+  margin: 0 auto;
+  width: 100%;
+  
+  
   &__cart {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(248px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(248px, 5fr));
     gap: 30px;
     padding: 0;
 
@@ -25,9 +23,9 @@
       text-align: center;
       text-decoration: none;
       cursor: pointer;
-      color: inherit;
+      // color: inherit;
 
-      &:hover .categories__cart__img {
+      &:hover .categories-product__cart__img {
         transform: scale(1.1);
         border-radius: 12px;
       }
