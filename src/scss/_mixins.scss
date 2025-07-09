@@ -1,0 +1,52 @@
+// variables:
+$breakpoint-xs: 480px;
+$breakpoint-mob: 640px;
+$breakpoint-sm: 767px;
+$breakpoint-md: 1000px;
+$breakpoint-lg: 1440px;
+
+// example
+// @include media(md) {
+//
+// }
+@mixin media($media) {
+  @if $media ==xs {
+
+    // @media (max-width: $breakpoint-sm) { @content; }
+    @media screen and (max-width: $breakpoint-xs) {
+      @content;
+    }
+  }
+
+  @else if $media ==mob {
+
+    // @media (min-width: $breakpoint-mob) { @content; }
+    @media screen and (max-width: $breakpoint-mob) {
+      @content;
+    }
+  }
+
+  @else if $media ==sm or $media ==mobile {
+
+    // @media (min-width: $breakpoint-sm) and (max-width: $breakpoint-md) { @content; }
+    @media screen and (max-width: $breakpoint-sm) {
+      @content;
+    }
+  }
+
+  @else if $media ==md or $media ==tablet {
+
+    // @media (min-width: $breakpoint-md) and (max-width: $breakpoint-lg) { @content; }
+    @media screen and (max-width: $breakpoint-md) {
+      @content;
+    }
+  }
+
+  @else if $media ==lg {
+
+    // @media (min-width: $breakpoint-lg) { @content; }
+    @media screen and (max-width: $breakpoint-lg) {
+      @content;
+    }
+  }
+}

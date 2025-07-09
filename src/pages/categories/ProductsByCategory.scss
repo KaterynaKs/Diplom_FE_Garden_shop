@@ -1,0 +1,131 @@
+@use '../../scss/mixins' as *;
+
+.category-product {
+    margin: 0 auto;
+    padding-left: 40px;
+    width: 100%;
+    background-color: var(--primary-body-color);
+    box-sizing:border-box;
+
+    &__nav__wraper {
+        width: 100%;
+        margin: 0 auto;
+        justify-content: unset;
+        padding-bottom: 40px;
+
+        .category__nav {
+            display: flex;
+            align-items: center;
+        }
+    }
+
+    &__cart {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(316px, 1fr));
+        gap: 32px;
+        padding: 0;
+        padding-right: 40px;
+
+        li.product-card {
+            list-style: none;
+            background-color: var(--secondary-text-color);
+            width: 100%;
+            height: 100%;
+            border-radius: 12px;
+            border: 1px solid var(--color-divider);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+
+            .product-card__image {
+                position: relative;
+
+                img {
+                    width: 100%;
+                    height: 316px;
+                    object-fit: cover;
+                    display: block;
+                    border-bottom: 1px solid var(--color-divider);
+                    //   border-top-left-radius: 12px;
+                    //   border-top-right-radius: 12px;
+                }
+
+                .primary-button {
+                    position: absolute;
+                    bottom: 12px;
+                    left: 12px;
+                    padding: 16px 32px;
+                    //   @include media(sm) {
+                    //     padding: 8px 16px;
+                    //   }
+                }
+            }
+
+            .product-card__info {                       
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                flex-grow: 1;
+
+                .product-card__title {
+                    font-family: Montserrat;
+                    font-weight: 500;
+                    font-size: 20px;
+                    line-height: 130%;
+                    letter-spacing: 0%;
+                    gap: 16px;
+                    padding-right: 32px;
+                    padding-bottom: 16px;
+                    padding-left: 32px;    
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    line-height: 1.4;
+                    -webkit-line-clamp: 1;
+                    max-height: calc(1.4em * 1);
+
+                    // @media (max-width: 600px) {
+                    //     -webkit-line-clamp: 3;
+                    //     max-height: calc(1.4em * 3);
+                    // }                                                    
+                }
+
+                .product-card__price {
+                    margin: 0;
+                    padding-bottom: 32px;
+
+                    .old-price {
+                        text-decoration: line-through;
+                        color: var( --gray-text-color);
+                        text-decoration: line-through;
+                        padding-left: 32px;
+                        padding-bottom: 32px;
+                    }
+
+                    .new-price {
+                        gap: 16px;
+                        padding-left: 32px;
+                        padding-bottom: 32px;
+                        font-family: Montserrat;
+                        font-weight: 600;
+                        font-size: 40px;
+                        line-height: 110.00000000000001%;
+                        letter-spacing: 0%;
+                    }
+
+                    .price {
+                        gap: 16px;
+                        padding-left: 32px;
+                        padding-bottom: 32px;
+                        font-family: Montserrat;
+                        font-weight: 600;
+                        font-size: 40px;
+                        line-height: 110.00000000000001%;
+                        letter-spacing: 0%;
+                    }
+                }
+            }
+        }
+    }
+}
