@@ -22,6 +22,7 @@ function App() {
           <Route path="products" element={<Products />} />
           <Route path="products/:productId" element={<ProductByProducts />} />
           <Route path="sale" element={<Sale />} />
+          <Route path="cart" element={<Cart />} />
           <Route path="*" element={<NotFoundBlock />} />
           </Route>
         </Routes>
