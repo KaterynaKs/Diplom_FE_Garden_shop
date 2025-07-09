@@ -8,9 +8,15 @@ export const fetchProductById = createAsyncThunk(
       throw new Error('Failed to fetch product');
     }
 
-    const data = await response.json();
+    const raw = await response.json();
 
-    return data[0]
+    const data = raw[0];
+
+    return {
+      ...data,
+       discount_price: data.discont_price,
+    };
+
   } 
 );
 
