@@ -7,6 +7,8 @@ import {
 } from "../../features/productsSlice";
 import "../../scss/index.scss";
 import "./ProductsByCategory.scss";
+import {addToCart} from '../../features/cartSlice';
+
 
 function ProductsByCategory() {
   const navigate = useNavigate();
@@ -59,7 +61,8 @@ function ProductsByCategory() {
                 src={`http://localhost:3333${prod.image}`}
                 alt={prod.title}
               />
-              <button className="primary-button">
+              <button className="primary-button"
+              onClick={()=> dispatch(addToCart(prod))}>
                 Add to cart
               </button>
             </div>

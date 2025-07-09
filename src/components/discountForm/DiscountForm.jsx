@@ -44,22 +44,24 @@ const DiscountForm = () => {
 
     
   return (
-    <div className='discount-bg'>
-      <section className="discount">
-        <div className="discount-header">
-          <h2>5% off on the first order</h2>
-        </div> 
+    <div className="discount">
+      <section className="discount__section">
+        <div className="discount__header">
+          <h2 className="discount__title">5% off on the first order</h2>
+        </div>
 
-        <div className="discount-grid">
-          <div className="discount-image-wrapper">
-            <img 
-            className="discount-image"
-            src={discount} 
-            alt="discount"          
+        <div className="discount__grid">
+          <div className="discount__image-wrapper">
+            <img
+              className="discount__image"
+              src={discount}
+              alt="discount"
             />
           </div>
-          <form className="discount-form" onSubmit={handleSubmit}>
+
+          <form className="discount__form" onSubmit={handleSubmit}>
             <input
+              className="discount__input"
               type="text"
               placeholder="Name"
               value={name}
@@ -67,6 +69,7 @@ const DiscountForm = () => {
               required
             />
             <input
+              className="discount__input"
               type="tel"
               placeholder="Phone number"
               value={phone}
@@ -74,21 +77,22 @@ const DiscountForm = () => {
               required
             />
             <input
+              className="discount__input"
               type="email"
               placeholder="Email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
             />
-            <button 
+            <button
               type="submit"
-              className={submitted ? 'submitted' : ''}
+              className={`discount__button ${submitted ? 'discount__button--submitted' : ''}`}
               disabled={submitted}
-              >
-                {submitted ? 'Request submitted' : 'Get a discount'}
+            >
+              {submitted ? 'Request submitted' : 'Get a discount'}
             </button>
           </form>
-        </div>    
+        </div>
       </section>
     </div>
   );

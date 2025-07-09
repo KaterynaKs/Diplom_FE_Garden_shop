@@ -20,6 +20,7 @@ function App() {
           <Route path="categories/:categoryId" element={<ProductsByCategory/>} />
           <Route path="products" element={<Products />} />
           <Route path="sale" element={<Sale />} />
+          <Route path="cart" element={<Cart />} />
           <Route path="*" element={<NotFoundBlock />} />
           </Route>
         </Routes>

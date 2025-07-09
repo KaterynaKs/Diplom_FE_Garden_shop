@@ -4,9 +4,9 @@ import CartEmpty from "./CartEmpty";
 import CartFull from "./CartFull";
 
 const Cart = () => {
-  const cartItems = useSelector((state) => state.cart.cartItems);
+  const cartItems = useSelector((state) => state.cart.items);
 
-  return <>{cartItems.length === 0 ? <CartEmpty /> : <CartFull />}</>;
+  return  <>{cartItems.length === 0 ? <CartEmpty /> : <CartFull />}</>;  
 };
 
 export default Cart;
