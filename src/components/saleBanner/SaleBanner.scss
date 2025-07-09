@@ -1,31 +1,31 @@
 .sale {
-  width: 100%;
+  max-width: 1360px;
   margin: 0 auto;
-  padding: 40px;
+  padding: 0;
   background-color: var(--primary-body-color);
 
   &__header {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin: 80px 0 40px;
 
-    & > .sale__title {
+    h2 {
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       font-size: 64px;
       color: var(--primary-text-color);
-      margin-bottom: 10px;
     }
 
-    & > .sale__line {
+    .sale__line {
       flex-grow: 1;
       height: 1px;
       background-color: var(--secondary-body-color);
       opacity: 0.2;
       margin-left: 32px;
-    }
+    }    
 
-    & > .sale__button {
+    .sale__button {
       padding: 8px 16px;
       background-color: var(--primary-body-color);
       color: var(--gray-text-color);
@@ -50,10 +50,10 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(286px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(286px, 1fr));
     gap: 32px;
     margin-top: 40px;
-    padding-bottom: 40px;
+    padding-bottom: 80px;
   }
 
   &__card {
@@ -62,82 +62,258 @@
     border: 1px solid var(--color-divider);
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    background-color: var(--color-write);
+  }
 
-    .sale__image {
-      width: 100%;
-      height: 284px;
-      position: relative;
-      background-size: cover;
-      background-position: center;
-      border-radius: 12px 12px 0 0;
+  &__image {
+    height: 284px;
+    width: 100%;
+    position: relative;
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px 12px 0 0;
+  }
 
-      .sale__badge {
-        position: absolute;
-        top: 20px;
-        left: 20px;
-        background-color: #A2C73A;
-        color: white;
-        font-size: 20px;
-        padding: 4px 8px;
-        border-radius: 4px;
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 600;
-        max-width: 67px;
-      }
+  &__badge {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    background-color: #FF6D2F;
+    color: white;
+    font-size: 16px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+  }
 
-      .sale__icon {
-        position: absolute;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
+  &__icon {
+    position: absolute;
+    right: 16px;
+    background-color: white;
+    border-radius: 50%;
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 
-        &--heart {
-          top: 16px;
-          right: 16px;
-        }
-
-        &--bag {
-          top: 74px;
-          right: 16px;
-        }
-      }
+    &--heart {
+      top: 16px;
     }
 
-    .sale__title-text {
-      background-color: var(--color-write);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 500;
-      font-size: 20px;
+    &--bag {
+      top: 64px;
+    }
+  }
+
+  &__title-secondary {
+    padding: 16px 20px 0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--primary-text-color);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  &__price-block {
+    display: flex;
+    gap: 8px;
+    padding: 8px 20px 20px;
+
+    .sale__price-discounted {
+      font-size: 24px;
+      font-weight: 700;
       color: var(--primary-text-color);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      padding: 20px 32px 16px;
     }
 
-    .sale__price-block {
-      width: 100%;
-      background-color: var(--color-write);
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 0 32px 32px;
+    .sale__price-original {
+      font-size: 16px;
+      text-decoration: line-through;
+      color: var(--gray-text-color);
+      padding-top: 6px;
+    }
+  }
+}
 
-      .sale__price--new {
-        font-size: 40px;
-        font-weight: 600;
-        color: var(--primary-text-color);
-        font-family: 'Montserrat', sans-serif;
+@media screen and (max-width: 1000px) {
+  .sale {
+    &__header {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+
+      h2 {
+        font-size: 48px;
       }
 
-      .sale__price--old {
+      .sale__line {
+        margin-left: 0;
+        width: 100%;
+      }
+
+      .sale__button {
+        align-self: flex-end;
+      }
+    }
+
+    &__grid {
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 24px;
+      padding-bottom: 60px;
+    }
+
+    &__card {
+      border-radius: 10px;
+    }
+
+    &__image {
+      height: 240px;
+    }
+
+    &__badge {
+      font-size: 14px;
+      padding: 3px 6px;
+    }
+
+    &__title-secondary {
+      font-size: 16px;
+      padding: 12px 16px 0;
+    }
+
+    &__price-block {
+      padding: 8px 16px 16px;
+
+      .sale__price-discounted {
         font-size: 20px;
-        text-decoration: line-through;
-        color: var(--gray-text-color);
-        padding-left: 16px;
-        padding-top: 16px;
+      }
+
+      .sale__price-original {
+        font-size: 14px;
+        padding-top: 4px;
       }
     }
+
+    &__icon {
+      padding: 3px;
+
+      &--bag {
+        top: 58px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .discount {
+    &__header {
+      h2 {
+        font-size: 40px;
+      }
+    }
+
+    &__grid {
+      flex-direction: column;
+      gap: 24px;
+    }
+
+    &__image-wrapper {
+      height: 240px;
+    }
+
+    &__form {
+      width: 100%;
+
+      input {
+        font-size: 18px;
+        padding: 14px 20px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 14px 20px;
+      }
+    }
+  }
+
+  .discount-bg {
+    padding: 32px 20px;
+  }
+}
+
+@media screen and (max-width: 480px) {
+  .discount {
+    &__header {
+      h2 {
+        font-size: 32px;
+        line-height: 1.2;
+      }
+    }
+
+    &__grid {
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    &__image-wrapper {
+      order: 2; // Перемещаем изображение вниз
+      height: 200px;
+    }
+
+    &__form {
+      width: 100%;
+
+      input {
+        font-size: 16px;
+        padding: 12px 16px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 14px;
+      }
+    }
+  }
+
+  .discount-bg {
+    padding: 24px 16px;
+  }
+}
+
+@media screen and (max-width: 360px) {
+  .discount {
+    &__header {
+      h2 {
+        font-size: 28px;
+        text-align: center;
+        line-height: 1.3;
+      }
+    }
+
+    &__grid {
+      gap: 16px;
+    }
+
+    &__image-wrapper {
+      height: 180px;
+    }
+
+    &__form {
+      input {
+        font-size: 15px;
+        padding: 10px 14px;
+      }
+
+      button {
+        font-size: 15px;
+        padding: 12px;
+      }
+    }
+  }
+
+  .discount-bg {
+    padding: 20px 12px 60px; // добавим отступ снизу под руки
   }
 }

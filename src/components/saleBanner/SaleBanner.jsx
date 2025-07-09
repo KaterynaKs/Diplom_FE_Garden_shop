@@ -28,7 +28,7 @@ const SaleBanner = () => {
   return (
     <section className="sale">
       <div className="sale__header">
-        <h2 className="sale__title">Sale</h2>
+        <h2>Sale</h2>
         <div className="sale__line"></div>
         <button
           className="sale__button"
@@ -63,10 +63,10 @@ const SaleBanner = () => {
                 </div>
               </div>
 
-              <div className="sale__title-text">{product.title}</div>
+              <div className="sale__title-secondary">{product.title}</div>
               <div className="sale__price-block">
-                <span className="sale__price--new">${product.discount_price}</span>
-                <span className="sale__price--old">${product.price}</span>
+                <span className="sale__price-discounted">${product.discount_price}</span>
+                <span className="sale__price-original">${product.price}</span>
               </div>
             </div>
           );
@@ -74,6 +74,6 @@ const SaleBanner = () => {
       </div>
     </section>
   );
-};
+}
 
 export default SaleBanner;
