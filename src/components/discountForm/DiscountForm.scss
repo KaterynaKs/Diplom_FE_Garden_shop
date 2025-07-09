@@ -1,18 +1,4 @@
-<<<<<<< HEAD
-.discount-form {
-  max-width: 1360px;
-  width: 100%;
-  margin: 0 auto;
-  padding: 40px 40px 0 40px;
-  background: linear-gradient(90deg, var(--linear-gradient-l), var(--linear-gradient-d));
-  border-radius: 10px;
-  overflow: hidden;
-
-  &__section {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-=======
+ 
 
 .discount {
   width: 100%;
@@ -27,15 +13,13 @@
     display: flex;
     flex-direction: column;
     gap: 40px;
->>>>>>> 8a5152f (Changing Cart, Local Storage_form,  addCart)
+ 
   }
 
   &__header {
-    text-align: center;
-<<<<<<< HEAD
-=======
+    text-align: center; 
     padding-top: 40px;
->>>>>>> 8a5152f (Changing Cart, Local Storage_form,  addCart)
+ 
   }
 
   &__title {
@@ -70,10 +54,9 @@
     display: flex;
     flex-direction: column;
     gap: 16px;
-<<<<<<< HEAD
-=======
+
     padding-right: 40px;
->>>>>>> 8a5152f (Changing Cart, Local Storage_form,  addCart)
+
   }
 
   &__input {
@@ -82,18 +65,17 @@
     border-radius: 6px;
     padding: 18px 32px;
     font-family: 'Montserrat', sans-serif;
-<<<<<<< HEAD
+
     font-weight: 500;
-=======
+
     font-weight: 600; // плотнее, как в макете
->>>>>>> 8a5152f (Changing Cart, Local Storage_form,  addCart)
+
     font-size: 20px;
     color: var(--secondary-text-color);
     outline: none;
 
     &::placeholder {
-      color: var(--text-color-default);
-<<<<<<< HEAD
+      color: var(--text-color-default)
     }
   }
 
@@ -286,32 +268,4 @@
   }
 }
 
-=======
-    }
-  }
-
-  &__button {
-    padding: 18px 32px;
-    border-radius: 6px;
-    background-color: var(--primary-body-color);
-    color: var(--primary-text-color);
-    cursor: pointer;
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
-    transition: background-color 0.3s ease;
-    margin-top: 16px;
-    margin-bottom: 16px;
-
-    &:hover {
-      background-color: var(--secondary-body-color);
-      color: var(--secondary-text-color);
-    }
-
-    &--submitted {
-      background-color: var(--color-green-l);
-      color: var(--color-green);
-      cursor: default;
-    }
-  }
-}
->>>>>>> 8a5152f (Changing Cart, Local Storage_form,  addCart)
+ 
