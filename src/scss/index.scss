@@ -125,7 +125,7 @@ h4,
 .h4 {
   font-size: var(--size-sm);
   line-height: var(--line-height-sm);
-  font-weight: 700;
+  font-weight: 500;
   margin: 0 0 15px;
   color: var(--gray-text-color);
   padding: 0;
@@ -134,6 +134,7 @@ h4,
     margin-bottom: 10px;
   }
 }
+
 
 .layout {
   display: grid;

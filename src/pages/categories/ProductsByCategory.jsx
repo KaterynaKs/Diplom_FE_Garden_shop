@@ -11,6 +11,7 @@ import "../../scss/index.scss";
 import "../categories/ProductsByCategory.scss";
 import HeartIcon from "../../icons/HeartIcon";
 import BasketIcon from "../../icons/BasketIcon";
+import ProductFilter from "./ProductFilter";
 
 function ProductsByCategory() {
   const navigate = useNavigate();
@@ -72,6 +73,9 @@ function ProductsByCategory() {
 
 
       <h2>{category?.title || categoryId}</h2>
+      <div className="categories-product__nav2">
+        <ProductFilter/>
+      </div>
       <ul className="categories-product__cart">
         {products.map((prod) => {
           const price = prod.price;

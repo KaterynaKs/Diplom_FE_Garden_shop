@@ -1,0 +1,12 @@
+.product-filter__wraper {
+     @extend .h4 !optional;
+    display: flex;
+    justify-content: center;
+    text-align: center;
+
+    &__fix-price {
+    display: flex;
+    justify-content: center;
+    text-align: center;
+    }
+}
