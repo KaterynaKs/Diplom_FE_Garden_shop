@@ -32,13 +32,13 @@ const CategoriesBanner = () => {
     <section className="categories">
       <div className="categories__header">
         <h2>Categories</h2>
-        <div className="line"></div>
-        <button
-          className="all-categories"
-          onClick={() => navigate('/categories')}
-        >
-          All categories
-        </button>
+        <div className="categories__line"></div>
+<button
+  className="categories__button"
+  onClick={() => navigate('/categories')}
+>
+  All categories
+</button>
       </div>
 
       <div className="categories__grid">

@@ -70,6 +70,7 @@ function ProductsByCategory() {
         </div>
       </div>
 
+
       <h2>{category?.title || categoryId}</h2>
       <ul className="categories-product__cart">
         {products.map((prod) => {
@@ -80,7 +81,6 @@ function ProductsByCategory() {
             ? Math.round(((price - discountPrice) / price) * 100)
             : null;
           const showDiscount = discountPercent !== null && discountPercent < 100;
-
           const isFavorite = favoriteItems.some(item => item.id === prod.id);
           const isInCart = items.some(item => item.id === prod.id);
 

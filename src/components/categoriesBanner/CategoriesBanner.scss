@@ -1,10 +1,9 @@
-@use '../../scss/mixins' as *;
-
 .categories {
+  max-width: 1360px;
   width: 100%;
   position: relative;
   margin: 0 auto;
-  padding: 40px;
+  padding: 0;
   background-color: var(--primary-body-color);
 
   &__header {
@@ -21,7 +20,7 @@
       margin-bottom: 10px;
     }
 
-    .line {
+    .categories__line {
       flex-grow: 1;
       height: 1px;
       background-color: var(--secondary-body-color);
@@ -29,7 +28,7 @@
       margin-left: 32px;
     }
 
-    .all-categories {
+    .categories__button {
       padding: 8px 16px;
       background-color: var(--primary-body-color);
       color: var(--gray-text-color);
@@ -85,101 +84,5 @@
       color: var(--secondary-body-color);
       text-align: center;
     }
-  }
-
-  @include media(md) {
-    &__grid {
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    &__card {
-      &__image {
-        height: 250px;
-        width: 225px;
-      }
-
-      &__title {
-        font-size: 20px;
-      }
-    }
-  }
-
-  @include media(sm) {
-    &__header {
-      h2 {
-        font-size: 56px;
-      }
-    }
-
-    &__grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 16px;
-      margin-top: 32px;
-    }
-
-    &__card {
-      &__image {
-        height: 250px;
-        width: 354px;
-      }
-    }
-  }
-
-  @include media(mob) {
-    &__header {
-      h2 {
-        font-size: 48px;
-      }
-
-      .line {
-        display: none;
-      }
-    }
-
-    &__grid {
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-      margin-top: 24px;
-    }
-
-    &__card {
-      &__image {
-        height: 254px;
-        width: 210px;
-      }
-
-      &__title {
-        font-size: 18px;
-      }
-    }
-  }
-
-  @include media(xs) {
-    &__header {
-      h2 {
-        font-size: 40px;
-      }
-
-      .all-categories {
-        display: none;
-      }
-    }
-
-    &__grid {
-      grid-template-columns: 1fr;
-      gap: 12px;
-    }
-
-    &__card {
-      &__image {
-        height: 220px;
-        width: 320px;
-      }
-
-      &__title {
-        font-size: 18px;
-      }
-    }
-  }
+  }  
 }

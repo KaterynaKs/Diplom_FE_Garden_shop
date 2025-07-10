@@ -52,7 +52,6 @@ body {
   text-align: left;
   line-height: var(--line-height-sm);
   color: var(--primary-text-color);
-  font-weight: 600;
   overflow-x: hidden;
   overflow-y: auto;
 }
@@ -165,9 +164,6 @@ footer {
 .container {
   padding-left: 40px;
   padding-right: 40px;
-  // max-width: 1360px;
-  
-  // width: 100%;
 
   @include media(md) {
     padding-left: 20px;
@@ -201,7 +197,7 @@ a,
 a {
   text-decoration: none;
   cursor: pointer;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 .categories-product {
@@ -257,7 +253,7 @@ a {
   line-height: var(--line-height-xs);
   white-space: nowrap;
   transition: all ease .3s;
-  font-weight: 700;
+  font-weight: 500;
 
   &:hover {
     color: var(--color-green);

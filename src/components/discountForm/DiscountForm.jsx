@@ -1,17 +1,17 @@
-import React, { useState, useEffect } from 'react';
+ import React, { useState, useEffect } from 'react';
 import './DiscountForm.scss';
 import discount from '../../assets/images/discount.svg';
-
+ 
 const DiscountForm = () => {
   const [name, setName] = useState('');
   const [phone, setPhone] = useState('');
   const [email, setEmail] = useState('');
   const [submitted, setSubmitted] = useState(false);
-
+ 
     useEffect(() => {
       const today = new Date().toDateString();
       const lastVisit = localStorage.getItem('discountVisit');
-
+ 
       if (lastVisit !== today) {
         localStorage.removeItem('discountName');
         localStorage.removeItem('discountPhone');
@@ -19,49 +19,49 @@ const DiscountForm = () => {
         localStorage.removeItem('discountSubmitted');
         localStorage.setItem('discountVisit', today);
       }
-
+ 
     const storedName = localStorage.getItem('discountName') || '';
     const storedPhone = localStorage.getItem('discountPhone') || '';
     const storedEmail = localStorage.getItem('discountEmail') || '';
     const wasSubmitted = localStorage.getItem('discountSubmitted') === 'true';
-
+ 
     setName(storedName);
     setPhone(storedPhone);
     setEmail(storedEmail);
     setSubmitted(wasSubmitted);
   }, []); 
-
+ 
   const handleSubmit = (e) => {
     e.preventDefault();
-
+ 
     localStorage.setItem('discountName', name);
     localStorage.setItem('discountPhone', phone);
     localStorage.setItem('discountEmail', email);
     localStorage.setItem('discountSubmitted', 'true');
-
+ 
     setSubmitted(true);
   };
-
-    
-  return (
-    <div className="discount">
-      <section className="discount__section">
-        <div className="discount__header">
-          <h2 className="discount__title">5% off on the first order</h2>
+ 
+ 
+   return (
+    <div className="discount-form">
+      <section className="discount-form__section">
+        <div className="discount-form__header">
+          <h2 className="discount-form__title">5% off on the first order</h2>
         </div>
-
-        <div className="discount__grid">
-          <div className="discount__image-wrapper">
+ 
+        <div className="discount-form__grid">
+          <div className="discount-form__image-wrapper">
             <img
-              className="discount__image"
+              className="discount-form__image"
               src={discount}
               alt="discount"
             />
           </div>
-
-          <form className="discount__form" onSubmit={handleSubmit}>
+ 
+          <form className="discount-form__form" onSubmit={handleSubmit}>
             <input
-              className="discount__input"
+              className="discount-form__input"
               type="text"
               placeholder="Name"
               value={name}
@@ -69,7 +69,7 @@ const DiscountForm = () => {
               required
             />
             <input
-              className="discount__input"
+              className="discount-form__input"
               type="tel"
               placeholder="Phone number"
               value={phone}
@@ -77,7 +77,7 @@ const DiscountForm = () => {
               required
             />
             <input
-              className="discount__input"
+              className="discount-form__input"
               type="email"
               placeholder="Email"
               value={email}
@@ -86,7 +86,9 @@ const DiscountForm = () => {
             />
             <button
               type="submit"
-              className={`discount__button ${submitted ? 'discount__button--submitted' : ''}`}
+              className={`discount-form__button ${
+                submitted ? 'discount-form__button--submitted' : ''
+              }`}
               disabled={submitted}
             >
               {submitted ? 'Request submitted' : 'Get a discount'}
@@ -97,5 +99,5 @@ const DiscountForm = () => {
     </div>
   );
 };
-
+ 
 export default DiscountForm;
