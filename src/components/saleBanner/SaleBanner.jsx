@@ -75,14 +75,14 @@ const SaleBanner = () => {
                 <span className="sale__badge">-{discountPercent}%</span>
 
                 <div
-                  className={`product-card__image__icon--heart ${isFavorite ? 'active' : ''}`}
+                  className={`sale__image__icon--heart ${isFavorite ? 'active' : ''}`}
                   onClick={() => handleToggleFavorite(product)}
                 >
                   <HeartIcon />
                 </div>
                 
                 <div
-                  className={`product-card__image__icon--bag ${isInCart ? 'active' : ''}`} 
+                  className={`sale__image__icon--bag ${isInCart ? 'active' : ''}`} 
                   onClick={() => handleAddToCart(product)}
                 >
                   <BasketIcon />
