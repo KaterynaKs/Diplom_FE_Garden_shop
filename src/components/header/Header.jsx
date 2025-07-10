@@ -105,7 +105,7 @@ const Header = () => {
             </div>
             <div className="header__icon-item">
               <Link to="/cart">
-                <CartIcon />
+                <CartIcon className="cart-icon" />
               </Link>
             </div>
           </div>
