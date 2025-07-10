@@ -136,11 +136,13 @@
   overflow: hidden;
 
   &__img {
+    object-fit: cover;
     border-right: 1px solid var(--color-divider);
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 5px;
+
     flex-shrink: 0;
     background-color: var(--secondary-text-color);
 
@@ -155,7 +157,7 @@
     img {
       display: block;
       max-width: 100%;
-      height: auto;
+      height: 220px;
 
       @include media(sm) {
         max-width: 50%;
@@ -283,3 +285,4 @@
     border-color: var(--gray-text-color);
   }
 }
+

@@ -77,10 +77,21 @@ const Header = () => {
               <span className="header__discount-label">1 day discount!</span>
             </div>
             <nav className="header__nav nav">
-              <Link to="/">Main Page</Link>
-              <Link to="/categories">Categories</Link>
-              <Link to="/products">All products</Link>
-              <Link to="/sale">All sales</Link>
+              {/* 
+              <ul>
+                <li className="nav__link"> */}
+                  <Link to="/">Main Page</Link>
+               {/*  </li>
+                <li className="nav__link"> */}
+                  <Link to="/categories">Categories</Link>
+            {/*     </li>
+                <li className="nav__link"> */}
+                  <Link to="/products">All products</Link>
+               {/*  </li>
+                <li className="nav__link"> */}
+                  <Link to="/sale">All sales</Link>
+              {/*   </li>
+              </ul> */}
             </nav>
           </div>
         </div>
@@ -94,7 +105,7 @@ const Header = () => {
             </div>
             <div className="header__icon-item">
               <Link to="/cart">
-                <CartIcon />
+                <CartIcon className="cart-icon" />
               </Link>
             </div>
           </div>

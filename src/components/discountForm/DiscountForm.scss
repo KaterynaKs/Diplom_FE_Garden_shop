@@ -1,4 +1,4 @@
-.discount-form {
+ .discount-form {
   max-width: 1360px;
   width: 100%;
   margin: 0 auto;
@@ -6,50 +6,50 @@
   background: linear-gradient(90deg, var(--linear-gradient-l), var(--linear-gradient-d));
   border-radius: 10px;
   overflow: hidden;
-
+ 
   &__section {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
   }
-
+ 
   &__header {
     text-align: center;
   }
-
+ 
   &__title {
     font-size: 64px;
     font-family: 'Montserrat', sans-serif;
     font-weight: 700;
     color: var(--secondary-text-color);
   }
-
+ 
   &__grid {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 32px;
   }
-
+ 
   &__image-wrapper {
     height: 360px;
     overflow: hidden;
   }
-
+ 
   &__image {
     width: 100%;
     object-fit: cover;
     display: block;
     opacity: 0.8;
   }
-
+ 
   &__form {
     flex: 1;
     display: flex;
     flex-direction: column;
     gap: 16px;
   }
-
+ 
   &__input {
     background-color: transparent;
     border: 1px solid var(--primary-body-color);
@@ -60,12 +60,12 @@
     font-size: 20px;
     color: var(--secondary-text-color);
     outline: none;
-
+ 
     &::placeholder {
       color: var(--text-color-default);
     }
   }
-
+ 
   &__button {
     padding: 18px 32px;
     border-radius: 6px;
@@ -76,12 +76,12 @@
     font-weight: 500;
     transition: background-color 0.3s ease;
     margin: 16px 0;
-
+ 
     &:hover {
       background-color: var(--secondary-body-color);
       color: var(--secondary-text-color);
     }
-
+ 
     &--submitted {
       background-color: var(--color-green-l);
       color: var(--color-green);
@@ -89,34 +89,34 @@
     }
   }
 }
-
+ 
 @media screen and (max-width: 1000px) {
   .discount-form {
     padding: 32px 20px;
-
+ 
     &__title {
       font-size: 48px;
     }
-
+ 
     &__grid {
       flex-direction: row;
       gap: 24px;
     }
-
+ 
     &__image-wrapper {
       height: 340px;
       flex: 1;
     }
-
+ 
     &__form {
       flex: 1;
       gap: 12px;
-
+ 
       .discount-form__input {
         font-size: 18px;
         padding: 16px 24px;
       }
-
+ 
       .discount-form__button {
         padding: 16px 24px;
         font-size: 16px;
@@ -124,35 +124,35 @@
     }
   }
 }
-
+ 
 @media screen and (max-width: 768px) {
   .discount-form {
     padding: 32px 16px;
-
+ 
     &__title {
       font-size: 42px;
     }
-
+ 
     &__grid {
       flex-direction: row;
       align-items: flex-start;
       gap: 16px;
     }
-
+ 
     &__image-wrapper {
       height: 300px;
       flex: 1;
     }
-
+ 
     &__form {
       flex: 1;
       gap: 12px;
-
+ 
       .discount-form__input {
         font-size: 16px;
         padding: 14px 20px;
       }
-
+ 
       .discount-form__button {
         font-size: 16px;
         padding: 14px 20px;
@@ -160,46 +160,46 @@
     }
   }
 }
-
+ 
 @media screen and (max-width: 480px) {
   .discount-form {
     padding: 24px 16px;
-
+ 
     &__title {
       font-size: 36px;
       text-align: center;
       line-height: 1.2;
     }
-
+ 
     &__grid {
       flex-direction: column;
       align-items: center;
       gap: 24px;
     }
-
+ 
     &__image-wrapper {
       order: 2; // изображение переносится под форму
       width: 100%;
       height: auto;
     }
-
+ 
     &__image {
       width: 100%;
       max-width: 280px;
       height: auto;
       margin: 0 auto;
     }
-
+ 
     &__form {
       width: 100%;
       gap: 12px;
-
+ 
       .discount-form__input {
         width: 100%;
         font-size: 16px;
         padding: 12px 16px;
       }
-
+ 
       .discount-form__button {
         font-size: 16px;
         padding: 14px 24px;
@@ -208,44 +208,44 @@
     }
   }
 }
-
+ 
 @media screen and (max-width: 360px) {
   .discount-form {
     padding: 20px 12px;
-
+ 
     &__title {
       font-size: 28px;
       line-height: 1.2;
       text-align: center;
     }
-
+ 
     &__grid {
       flex-direction: column;
       gap: 20px;
       align-items: center;
     }
-
+ 
     &__image-wrapper {
       order: 2;
       width: 100%;
       height: auto;
     }
-
+ 
     &__image {
       width: 100%;
       max-width: 240px;
       margin: 0 auto;
     }
-
+ 
     &__form {
       width: 100%;
       gap: 10px;
-
+ 
       .discount-form__input {
         font-size: 14px;
         padding: 12px 14px;
       }
-
+ 
       .discount-form__button {
         font-size: 14px;
         padding: 12px 20px;
@@ -254,4 +254,4 @@
     }
   }
 }
-
+ 
