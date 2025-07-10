@@ -5,8 +5,12 @@ import {
   fetchProductsByCategory,
   clearProducts,
 } from "../../features/productsSlice";
+import { addToCart } from "../../features/cartSlice";
+import { toggleFavorite } from "../../features/favorites/favoritesProductSlice"; 
 import "../../scss/index.scss";
-import "./ProductsByCategory.scss";
+import "../categories/ProductsByCategory.scss";
+import HeartIcon from "../../icons/HeartIcon";
+import BasketIcon from "../../icons/BasketIcon";
 
 function ProductsByCategory() {
   const navigate = useNavigate();
@@ -14,11 +18,15 @@ function ProductsByCategory() {
   const dispatch = useDispatch();
 
   const {
-    items: products,
+    items: products, // Renaming 'items' to 'products' from productsSlice
     category,
     status,
     error,
   } = useSelector((state) => state.products);
+
+  // Access cartItems correctly from the cart slice state
+  const items = useSelector((state) => state.cart.items); // Corrected: state.cart.cartItems
+  const favoriteItems = useSelector((state) => state.favorites.items);
 
   useEffect(() => {
     dispatch(fetchProductsByCategory(categoryId));
@@ -30,60 +38,104 @@ function ProductsByCategory() {
   if (status === "loading") return <p>Загрузка товаров...</p>;
   if (status === "failed") return <p>Ошибка: {error}</p>;
 
+  // Handler for adding to cart
+  const handleAddToCart = (product) => {
+    // Dispatch addToCart action with the product
+    dispatch(addToCart(product));
+    console.log(`Товар "${product.title}" добавлен в корзину!`, items); // Optional: log for confirmation
+  };
+
+  
+  const handleToggleFavorite = (product) => {
+    dispatch(toggleFavorite(product));
+    console.log(`Состояние избранного для "${product.title}" изменено!`);
+  };
+
   return (
-    <div className="category-product">
-      {/* Навигационное меню */}
-      <div className="category-product__nav__wraper">
-        <div className="category__nav">
+    <div className="categories-product">
+      {/* Navigation menu */}
+      <div className="categories-product__nav__wraper">
+        <div className="categories-product__nav">
           <button className="back-link" onClick={() => navigate("/")}>
             Main page
           </button>
-          <span className="category__connector__line"></span>
+          <span className="categories-product__connector__line"></span>
           <button className="back-link" onClick={() => navigate("/categories")}>
             Categories
           </button>
-          <span className="category__connector__line"></span>
-          <button className="back-link" >
+          <span className="categories-product__connector__line"></span>
+          <button className="back-link">
             {category?.title || categoryId}
           </button>
         </div>
       </div>
 
-      {/* Заголовок и карточки */}
-      <h1>{category?.title || categoryId}</h1>
-      <ul className="category-product__cart">
-        {products.map((prod) => (
-          <li key={prod.id} className="product-card">
-            <div className="product-card__image">
-              <img
-                src={`http://localhost:3333${prod.image}`}
-                alt={prod.title}
-              />
-              <button className="primary-button">
-                Add to cart
-              </button>
-            </div>
-            <div className="product-card__info">
+      <h2>{category?.title || categoryId}</h2>
+      <ul className="categories-product__cart">
+        {products.map((prod) => {
+          const price = prod.price;
+          const discountPrice = prod.discont_price;
+          const hasDiscount = price && discountPrice && price !== 0;
+          const discountPercent = hasDiscount
+            ? Math.round(((price - discountPrice) / price) * 100)
+            : null;
+          const showDiscount = discountPercent !== null && discountPercent < 100;
 
-              <p className="product-card__title">{prod.title}</p>
-              <p className="product-card__price">
-                {prod.discont_price ? (
-                  <>
-                  <strong className="new-price">{Math.round(prod.discont_price)}$</strong>
-                    <span className="old-price">{Math.round(prod.price)}$</span>
-                    
-                  </>
-                ) : (
-                  <span className="price">{Math.round(prod.price)}$</span>
-                )}
-              </p>
-            </div>
-          </li>
-        ))}
+          const isFavorite = favoriteItems.some(item => item.id === prod.id);
+          const isInCart = items.some(item => item.id === prod.id);
+
+          return (
+            <li key={prod.id} className="product-card">
+              <div className="product-card__image">
+                <img
+                  src={`http://localhost:3333${prod.image}`}
+                  alt={prod.title}
+                />
+                {showDiscount && (
+                  <span className="discount-label">-{discountPercent}%</span>
+                )}                
+                <button
+                  className="primary-button"
+                  onClick={() => handleAddToCart(prod)}
+                >
+                  Add to cart
+                </button>
+                {/* Heart Icon (Favorite) */}
+                <div
+                  className={`product-card__image__icon--heart ${isFavorite ? 'active' : ''}`}
+                  onClick={() => handleToggleFavorite(prod)}
+                >
+                  <HeartIcon />
+                </div>
+                
+                <div
+                  className={`product-card__image__icon--bag ${isInCart ? 'active' : ''}`} 
+                  onClick={() => handleAddToCart(prod)}
+                >
+                  <BasketIcon />
+                </div>
+              </div>
+              <div className="product-card__info">
+                <p className="product-card__title">{prod.title}</p>
+                <p className="product-card__price">
+                  {discountPrice ? (
+                    <>
+                      <strong className="new-price">
+                        {Math.round(discountPrice)}$
+                      </strong>
+                      <span className="old-price">{Math.round(price)}$</span>
+                    </>
+                  ) : (
+                    <span className="price">{Math.round(price)}$</span>
+                  )}
+                </p>
+              </div>
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
 }
 
 export default ProductsByCategory;
-
