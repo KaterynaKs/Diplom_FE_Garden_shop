@@ -1,18 +1,22 @@
 @use '../../scss/mixins' as *;
 
+
 .category {
 
     &__container__wraper {
+        max-width: 1360px;
         width: 100%;
         margin: 0 auto;
-        justify-content: unset;
-        padding-left: 40px;
+      
+        padding-top: 40px;
+        // padding: 40px 20px 0 20px;
     }
 
     &__nav {
         display: flex;
         align-items: center;
         gap: 0;
+        // padding-left: 40px;
     }
 
     &__connector__line {

@@ -19,7 +19,7 @@
 
   --color-divider: #dddddd;
   --color-green: #92A134;
-  --color-orange-sale: #F26D22 
+  --color-orange-sale: #F26D22; 
 
   --color-green-l: #f2f6d3;
   --color-write: #ffffff;
@@ -137,6 +137,7 @@ h4,
 
 .layout {
   display: grid;
+  
   grid-template-areas:
     "header"
     "main"
@@ -147,20 +148,22 @@ h4,
 
 header {
   grid-area: header;
+  
 }
 
 main {
   grid-area: main;
+  
 }
 
 footer {
   grid-area: footer;
+  
 }
 
 .container {
   padding-left: 40px;
   padding-right: 40px;
- 
 
   @include media(md) {
     padding-left: 20px;
@@ -195,6 +198,20 @@ a {
   text-decoration: none;
   cursor: pointer;
   font-weight: 500;
+}
+
+.categories-product {
+  background-color: var(--primary-body-color);
+  color: var(--primary-text-color) ;
+  }
+
+.dark-mode .categories-product {
+  background-color: var(--secondary-body-color);
+  color: var(--secondary-text-color);  
+  
+  .product-card__info{
+    background-color: var(--triarity-body-color);
+  }
 }
 
 .visible-xs {
@@ -253,6 +270,7 @@ a {
   .back-link {
     color: var(--gray-text-color);
     border-color: var(--gray-text-color);
+    background-color: var(--secondary-body-color);
 
     &:hover {
       color: var(--color-green);
