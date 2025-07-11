@@ -49,7 +49,7 @@ const CartFull = () => {
                   </div>
 
                   <div className="basket-cart__content">
-                    <h3 className="basket-cart__link">{item.title}</h3>
+                    <h4 className="basket-cart__link">{item.title}</h4>
                     <div className="basket-cart__quantity-summary">
                       <div className="basket-cart__quantity">
                         <Quantity

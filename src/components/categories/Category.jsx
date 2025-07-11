@@ -4,6 +4,7 @@ import { fetchCategories } from '../../features/categories/categoriesSlice';
 import { Link } from 'react-router-dom';
 import './Category.scss';
 import '../../scss/index.scss'
+import Sceleton from '../sceletons/SceletonCategory';
 
 function Category() {
   const dispatch = useDispatch();
@@ -19,8 +20,12 @@ function Category() {
     <div className="categories">
       <h2>Categories</h2>
       <ul className="categories__cart">
-        {categories.map((cat) => (
-          <li key={cat.id} className="categories__cart__item">
+        {status === "loading" ? (
+             [... new Array(5)].map((_,index)=>  <Sceleton key={index} /> )
+         /*     ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. */
+        ) : (
+        categories.map((cat) => (
+           <li  key={cat.id} className="categories__cart__item">
             <Link to={`/categories/${cat.id}`} className="categories__cart__link">
               <img
                 src={`http://localhost:3333${cat.image}`}
@@ -30,10 +35,11 @@ function Category() {
               <p>{cat.title}</p>
             </Link>
           </li>
-        ))}
+        ))
+      )}
       </ul> 
     </div>
   );
 }
 
-export default Category;
+export default Category;            
