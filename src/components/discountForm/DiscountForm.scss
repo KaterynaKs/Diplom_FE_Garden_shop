@@ -1,7 +1,7 @@
 .discount-form {
   width: 100%;
   background-color: var(--primary-body-color);
-  padding: 40px 0;
+  padding: 0 40px;
 
   &__content {
     max-width: 1360px;
@@ -215,7 +215,7 @@
 
 @media screen and (max-width: 360px) {
   .discount-form {
-    padding: 20px 12px;
+    padding: 20px;
 
     &__title {
       font-size: 28px;
