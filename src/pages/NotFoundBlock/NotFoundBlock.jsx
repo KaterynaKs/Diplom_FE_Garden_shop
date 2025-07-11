@@ -8,7 +8,7 @@ const NotFoundBlock = () => {
   return (
      <section className="error-page">
          <div className="error-page__wrapper">
-           <div className="container error-page__container">
+           <div className="error-page__container container">
              <div className="error-page__number">
                <img src={number} alt="4" className="error-page__digit" />
                <img
