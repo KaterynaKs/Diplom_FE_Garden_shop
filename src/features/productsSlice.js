@@ -1,18 +1,47 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
+// Загрузка товаров по категории (из категории приходит category и data)
 export const fetchProductsByCategory = createAsyncThunk(
   'products/fetchByCategory',
   async (categoryId) => {
     const res = await fetch(`http://localhost:3333/categories/${categoryId}`);
-    const data = await res.json(); // data.category, data.data
+    if (!res.ok) {
+      throw new Error(`Ошибка загрузки: ${res.statusText}`);
+    }
+    const data = await res.json(); // { category: {...}, data: [...] }
     return data;
+  }
+);
+
+// Фильтрация товаров уже после загрузки
+export const fetchFilteredProducts = createAsyncThunk(
+  'products/fetchFiltered',
+  async (filters, { getState }) => {
+    const { products } = getState();
+    const allItems = products.originalItems || products.items;
+
+    const filtered = allItems
+      .filter(p => {
+        if (filters.discountOnly && !p.discont_price) return false;
+        if (filters.priceFrom && p.price < +filters.priceFrom) return false;
+        if (filters.priceTo && p.price > +filters.priceTo) return false;
+        return true;
+      })
+      .sort((a, b) => {
+        if (filters.sortOrder === 'asc') return a.price - b.price;
+        if (filters.sortOrder === 'desc') return b.price - a.price;
+        return 0;
+      });
+
+    return filtered;
   }
 );
 
 const productsSlice = createSlice({
   name: 'products',
   initialState: {
-    items: [],
+    items: [],         // отображаемые товары (после фильтра)
+    originalItems: [], // оригинальные товары без фильтра
     category: null,
     status: 'idle',
     error: null
@@ -20,8 +49,10 @@ const productsSlice = createSlice({
   reducers: {
     clearProducts: (state) => {
       state.items = [];
+      state.originalItems = [];
       state.category = null;
       state.status = 'idle';
+      state.error = null;
     }
   },
   extraReducers: (builder) => {
@@ -32,9 +63,22 @@ const productsSlice = createSlice({
       .addCase(fetchProductsByCategory.fulfilled, (state, action) => {
         state.status = 'succeeded';
         state.items = action.payload.data;
+        state.originalItems = action.payload.data; // сохраняем оригинал
         state.category = action.payload.category;
       })
       .addCase(fetchProductsByCategory.rejected, (state, action) => {
+        state.status = 'failed';
+        state.error = action.error.message;
+      })
+
+      .addCase(fetchFilteredProducts.pending, (state) => {
+        state.status = 'loading';
+      })
+      .addCase(fetchFilteredProducts.fulfilled, (state, action) => {
+        state.status = 'succeeded';
+        state.items = action.payload; // обновляем только отфильтрованные
+      })
+      .addCase(fetchFilteredProducts.rejected, (state, action) => {
         state.status = 'failed';
         state.error = action.error.message;
       });
