@@ -17,7 +17,7 @@ function Category() {
   }, [status, dispatch]);
 
   return (
-    <div className="categories">
+    <div className="categories-product">
       <h2>Categories</h2>
       <ul className="categories__cart">
         {status === "loading" ? (
@@ -27,10 +27,15 @@ function Category() {
         categories.map((cat) => (
            <li  key={cat.id} className="categories__cart__item">
             <Link to={`/categories/${cat.id}`} className="categories__cart__link">
+
+      <ul className="categories-product__cart">
+        {categories.map((cat) => (
+          <li key={cat.id} className="categories-product__cart__item">
+            <Link to={`/categories/${cat.id}`} className="categories-product__cart__link">
               <img
                 src={`http://localhost:3333${cat.image}`}
                 alt={cat.title}
-                className="categories__cart__img"
+                className="categories-product__cart__img"
               />
               <p>{cat.title}</p>
             </Link>

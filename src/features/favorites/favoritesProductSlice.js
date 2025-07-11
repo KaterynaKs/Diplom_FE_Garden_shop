@@ -1,14 +1,28 @@
 import { createSlice } from '@reduxjs/toolkit';
 
-const selectedProductSlice = createSlice({
-name: 'favorites',
-initialState: {
-items: [],
-},
-reducers: {
-// Пока пусто
-},
+const initialState = {
+  items: [], // Массив для хранения избранных товаров
+};
+
+const favoritesProductSlice = createSlice({
+  name: 'favorites',
+  initialState,
+  reducers: {
+    // Добавление/удаление из избранного
+    toggleFavorite: (state, action) => {
+      const product = action.payload;
+      const existingItemIndex = state.items.findIndex(item => item.id === product.id);
+
+      if (existingItemIndex >= 0) {
+        // Если уже в избранном, удаляем
+        state.items.splice(existingItemIndex, 1);
+      } else {
+        // Если нет в избранном, добавляем
+        state.items.push(product);
+      }
+    },
+  },
 });
 
-
-export default selectedProductSlice.reducer;
+export const { toggleFavorite } = favoritesProductSlice.actions;
+export default favoritesProductSlice.reducer;
