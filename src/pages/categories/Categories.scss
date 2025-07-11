@@ -2,7 +2,7 @@
 
 
 .category {
-
+   
     &__container__wraper {
         max-width: 1360px;
         width: 100%;
@@ -16,7 +16,7 @@
         display: flex;
         align-items: center;
         gap: 0;
-        // padding-left: 40px;
+        padding-left: 40px;
     }
 
     &__connector__line {

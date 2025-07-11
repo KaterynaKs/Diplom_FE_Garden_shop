@@ -1,5 +1,5 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
-
+ 
 export const fetchProductById = createAsyncThunk(
   'product/fetchProductById',
   async (productId) => {
@@ -7,19 +7,19 @@ export const fetchProductById = createAsyncThunk(
     if (!response.ok) {
       throw new Error('Failed to fetch product');
     }
-
+ 
     const raw = await response.json();
-
+ 
     const data = raw[0];
-
+ 
     return {
       ...data,
        discount_price: data.discont_price,
     };
-
+ 
   } 
 );
-
+ 
 const productSlice = createSlice({
   name: 'product',
   initialState: {
@@ -42,5 +42,5 @@ const productSlice = createSlice({
       });
   },
 });
-
+ 
 export default productSlice.reducer;
