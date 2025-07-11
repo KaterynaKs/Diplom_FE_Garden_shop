@@ -1,15 +1,17 @@
 import React, { useEffect, useMemo } from 'react';
 import './SaleBanner.scss';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchSaleProducts } from '../../features/saleSlice';
+import { fetchSaleProducts, toggleFavorite } from '../../features/saleSlice';
 import BasketIcon from "../../icons/BasketIcon";
 import HeartIcon from "../../icons/HeartIcon";
 import { useNavigate } from 'react-router';
+import { addToCart } from "../../features/cartSlice";
 
 const SaleBanner = () => {
   const dispatch = useDispatch();
-  const { items: products, status, error } = useSelector((state) => state.sale);
+  const { items: products, status, error, favorites } = useSelector((state) => state.sale);
   const navigate = useNavigate();
+  const cartItems = useSelector((state) => state.cart.items);
 
   useEffect(() => {
     if (status === 'idle') {
@@ -18,9 +20,22 @@ const SaleBanner = () => {
   }, [dispatch, status]);
 
   const discountedProducts = useMemo(() => {
-    const filtered = products.filter((product) => product.discount_price !== null && product.discount_price !== undefined);
+    const filtered = products.filter(
+      (product) => 
+        product.discount_price !== null && product.discount_price !== undefined
+    );
     return filtered.sort(() => 0.5 - Math.random()).slice(0, 4);
   }, [products]);
+
+  const handleToggleFavorite = (product) => {
+      dispatch(toggleFavorite(product));
+      console.log(`Состояние избранного для "${product.title}" изменено!`);
+  }
+
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product));
+    console.log(`Товар "${product.title}" добавлен в корзину!`, cartItems); 
+  };
 
   if (status === 'loading') return <p>Loading...</p>;
   if (status === 'failed') return <p>Error: {error}</p>;
@@ -44,6 +59,9 @@ const SaleBanner = () => {
             ((product.price - product.discount_price) / product.price) * 100
           );
 
+          const isFavorite = favorites.some((item) => item.id === product.id);
+          const isInCart = cartItems.some((item) => item.id === product.id);
+
           return (
             <div className="sale__card" key={product.id}>
               <div
@@ -55,13 +73,21 @@ const SaleBanner = () => {
                 }}
               >
                 <span className="sale__badge">-{discountPercent}%</span>
-                <div className="sale__icon sale__icon--heart">
+
+                <div
+                  className={`sale__image__icon--heart ${isFavorite ? 'active' : ''}`}
+                  onClick={() => handleToggleFavorite(product)}
+                >
                   <HeartIcon />
                 </div>
-                <div className="sale__icon sale__icon--bag">
+                
+                <div
+                  className={`sale__image__icon--bag ${isInCart ? 'active' : ''}`} 
+                  onClick={() => handleAddToCart(product)}
+                >
                   <BasketIcon />
                 </div>
-              </div>
+                </div>
 
               <div className="sale__title-secondary">{product.title}</div>
               <div className="sale__price-block">

@@ -18,10 +18,22 @@ const saleSlice = createSlice({
   name: 'sale',
   initialState: {
     items: [],
+    favorites: [],
     status: 'idle',
     error: null
   },
-  reducers: {},
+  reducers: {
+    toggleFavorite: (state, action) => {
+      const product = action.payload;
+      const index = state.favorites.findIndex((p) => p.id === product.id);
+
+      if (index !== -1) {
+        state.favorites.splice(index, 1); // remove from favorites
+      } else {
+        state.favorites.push(product); // add to favorites
+      }
+    }
+  },
   extraReducers: (builder) => {
     builder
       .addCase(fetchSaleProducts.pending, (state) => {
@@ -31,7 +43,8 @@ const saleSlice = createSlice({
         state.status = 'succeeded';
         state.items = action.payload.map((product) => ({
           ...product,
-          discount_price: product.discount_price ?? product.discont_price ?? null
+          discount_price:
+            product.discount_price ?? product.discont_price ?? null
         }));
       })
       .addCase(fetchSaleProducts.rejected, (state, action) => {
@@ -40,6 +53,6 @@ const saleSlice = createSlice({
       });
   }
 });
- 
+
+export const { toggleFavorite } = saleSlice.actions;
 export default saleSlice.reducer;
-  
