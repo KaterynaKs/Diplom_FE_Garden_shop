@@ -90,11 +90,13 @@
   }
 }
   select {
+    position: relative;
+  z-index: 1000;
     margin-left: 16px;
     height: 36px;
     padding: 0 12px;
     border-radius: 6px;
-    border: 2px solid var(----color-divider);
+    border: 2px solid var(--color-divider);
     display: inline-block;
     font-size: var(--size-xs);
     border-radius: 6px;
@@ -104,6 +106,7 @@
     line-height: var(--line-height-xs);
     white-space: nowrap;
     transition: all ease .3s;
+    z-index: 1;
   }
 
   button {

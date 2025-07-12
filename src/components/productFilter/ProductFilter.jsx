@@ -1,30 +1,44 @@
-import React, { useEffect, useState } from "react";
-import "../../scss/index.scss";
+import React, { useState, useEffect, useRef } from "react";
 import "./ProductFilter.scss";
-
-let debounceTimer;
 
 function ProductFilter({ filters, onFilterChange }) {
   const [localFilters, setLocalFilters] = useState(filters);
+  const priceToRef = useRef(null);
 
   useEffect(() => {
     setLocalFilters(filters);
   }, [filters]);
 
-  useEffect(() => {
-    clearTimeout(debounceTimer);
-    debounceTimer = setTimeout(() => {
-      onFilterChange(localFilters);
-    }, 300); // 300ms задержка
-    return () => clearTimeout(debounceTimer);
-  }, [localFilters]);
-
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    setLocalFilters((prev) => ({
-      ...prev,
+    const updatedFilters = {
+      ...localFilters,
       [name]: type === "checkbox" ? checked : value,
-    }));
+    };
+
+    setLocalFilters(updatedFilters);
+
+    // ✅ Сразу применяем для select и checkbox
+    if (type === "checkbox" || e.target.tagName === "SELECT") {
+      onFilterChange(updatedFilters);
+    }
+  };
+
+  const applyFilter = () => {
+    onFilterChange(localFilters);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === "Enter") {
+      if (e.target.name === "priceFrom") {
+        e.preventDefault();
+        priceToRef.current?.focus();
+      } else {
+        applyFilter();
+      }
+    } else if (e.key === "Tab") {
+      applyFilter();
+    }
   };
 
   return (
@@ -39,12 +53,12 @@ function ProductFilter({ filters, onFilterChange }) {
             placeholder="from"
             value={localFilters.priceFrom}
             onChange={handleChange}
-            min="0"
-            max="99999"
+            onBlur={applyFilter}
+            onKeyDown={handleKeyDown}
           />
         </div>
         <div className="product-filter__price">
-          <label htmlFor="priceTo" style={{ visibility: "hidden" }}>
+          <label htmlFor="priceTo" style={{ display: "none" }}>
             to
           </label>
           <input
@@ -54,8 +68,9 @@ function ProductFilter({ filters, onFilterChange }) {
             placeholder="to"
             value={localFilters.priceTo}
             onChange={handleChange}
-            min="0"
-            max="99999"
+            onBlur={applyFilter}
+            onKeyDown={handleKeyDown}
+            ref={priceToRef}
           />
         </div>
       </div>
