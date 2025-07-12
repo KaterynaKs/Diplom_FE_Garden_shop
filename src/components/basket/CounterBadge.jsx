@@ -21,7 +21,7 @@ const CounterBadge = ({ count }) => {
         textDecoration: "none",
         borderRadius: "50%",
         overflow: "hidden",
-        backgroundColor: "#FF0000",
+        backgroundColor: "rgba(146, 161, 52, 1)",
         fontWeight: "500",
       }}
     >

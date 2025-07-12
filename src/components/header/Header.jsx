@@ -1,22 +1,25 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-
+import { useSelector } from "react-redux";
 import "./header.scss";
 import Logo from "../../assets/images/logo.svg";
 import HeartIcon from "../../icons/HeartIcon";
+import FavoriteIcon from "../favorites/FavoriteIcon";
 import BasketIcon from "../../icons/BasketIcon";
 import MenuMobileIcon from "../../icons/MenuMobileIcon";
 import CloseIcon from "../../icons/CloseIcon";
 import SunIcon from "../../icons/SunIcon";
 import MoonIcon from "../../icons/MoonIcon";
 import CartIcon from "../basket/CartIcon";
-/* import CounterBadge from '../basket/CounterBadge';
- */
+ 
+ 
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
+
+ 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") {
@@ -36,6 +39,9 @@ const Header = () => {
   const toggleMenu = () => {
     setIsOpen(!isOpen);
   };
+   const favorites = useSelector(state =>  state.favorites );
+
+
 
   return (
     <header className="header">
@@ -99,8 +105,7 @@ const Header = () => {
           <div className="header__icons">
             <div className="header__icon-item">
               <Link to="/favorites">
-                <span className="header__count">18</span>
-                <HeartIcon />
+                <FavoriteIcon className = "cart-icon" />
               </Link>
             </div>
             <div className="header__icon-item">

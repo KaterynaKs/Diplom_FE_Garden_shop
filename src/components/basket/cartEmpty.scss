@@ -31,6 +31,12 @@
 }
 
 .basket-empty {
+  &__text {
+    color: var(--gray-text-color);
+  }
+}
+
+.basket-empty {
   &__button-wrapper {
     display: flex;
     justify-content: flex-start;
@@ -55,7 +61,8 @@
         padding: 12px 52px;
 
       }
-      @include media (xxs){
+
+      @include media (xxs) {
         padding: 10px 48px;
       }
     }
