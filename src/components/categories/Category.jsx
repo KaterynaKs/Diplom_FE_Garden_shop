@@ -21,7 +21,7 @@ function Category() {
       <h2>Categories</h2>
       <ul className="categories-product__cart">
         {status === 'loading' ? (
-          [...Array(5)].map((_, index) => <Sceleton key={index} />)
+          [...new Array(5)].map((_, index) => <Sceleton key={index} />)
         ) : (
           categories.map((cat) => (
             <li key={cat.id} className="categories-product__cart__item">
