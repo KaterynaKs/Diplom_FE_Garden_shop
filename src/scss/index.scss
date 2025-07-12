@@ -225,6 +225,10 @@ a {
  // --body-text-home: #fffff1;
  // --text-home: #dddddd;
 
+.dark-mode .main-banner {
+  background-color: var(--dark-body);
+}
+
 .dark-mode .categories,
 .dark-mode .categories__header {
   background-color: var(--dark-body);
@@ -242,6 +246,11 @@ a {
 .dark-mode .categories__card__title {
   color: var(--body-text-home);
 }
+
+
+
+
+
 
 .visible-xs {
   display: none;
