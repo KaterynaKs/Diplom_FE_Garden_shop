@@ -64,7 +64,7 @@ function ProductsByCategory() {
   return (
     <div className="categories-product">
       {/* Навигация */}
-      <div className="categories-product__nav__wraper">
+      <div className="categories-product__nav-wrapper">
         <div className="categories-product__nav">
           <button className="back-link" onClick={() => navigate("/")}>
             Main page
