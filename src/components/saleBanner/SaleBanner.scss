@@ -20,9 +20,8 @@
 
     .sale__line {
       flex-grow: 1;
-      height: 1px;
+      height: 0.2px;
       background-color: var(--secondary-body-color);
-      opacity: 0.2;
       margin-left: 32px;
     }
 
@@ -30,8 +29,7 @@
       padding: 8px 16px;
       background-color: var(--primary-body-color);
       color: var(--gray-text-color);
-      opacity: 0.8;
-      border: 0.2px solid var(--color-divider);
+      border: 1px solid var(--color-divider);
       border-radius: 6px;
       font-size: 16px;
       font-family: 'Montserrat', sans-serif;

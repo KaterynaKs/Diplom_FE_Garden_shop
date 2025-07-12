@@ -26,6 +26,10 @@
 
   --triarity-body-color-transparent: #00000040;
 
+  --dark-body: #424436;
+  --body-text-home: #fffff1;
+  --text-home: #dddddd;
+
   --linear-gradient-l: #87933d;
   --linear-gradient-d: #55610b;
 
@@ -216,6 +220,27 @@ a {
   .product-card__info {
     background-color: var(--triarity-body-color);
   }
+}
+//--dark-body: #424436;
+ // --body-text-home: #fffff1;
+ // --text-home: #dddddd;
+
+.dark-mode .categories,
+.dark-mode .categories__header {
+  background-color: var(--dark-body);
+  color: var(--body-text-home);
+}
+
+.dark-mode .categories__line {
+  color: var(--text-home);    
+}
+
+.dark-mode .categories__button {
+  background-color: var(--dark-body);
+}
+
+.dark-mode .categories__card__title {
+  color: var(--body-text-home);
 }
 
 .visible-xs {
