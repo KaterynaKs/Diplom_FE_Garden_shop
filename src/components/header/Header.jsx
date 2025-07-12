@@ -74,7 +74,7 @@ const Header = () => {
               </button>
             </div>
             <div className="header__discount">
-              <span className="header__discount-label">1 day discount!</span>
+              <button className="  header__discount-label">1 day discount!</button>
             </div>
             <nav className="header__nav nav">
               {/* 
