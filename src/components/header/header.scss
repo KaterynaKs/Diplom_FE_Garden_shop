@@ -243,6 +243,17 @@
     padding: 6px 16px;
     border-radius: 6px;
     background-color: var(--color-green);
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background-color: var(--secondary-body-color);
+      color: var(--text-color-default)
+    }
+    &:active{
+      transform: scale(0.98);
+    }
 
     @include media(sm) {
       font-size: 24px;
