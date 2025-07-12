@@ -1,4 +1,6 @@
 
+
+
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCategories } from "../../features/categories/categoriesSlice";
@@ -9,6 +11,7 @@ import Sceleton from "../sceletons/SceletonCategory";
 
 
  function Category() {
+
   const dispatch = useDispatch();
   const { list: categories, status } = useSelector((state) => state.categories);
  
@@ -24,9 +27,11 @@ import Sceleton from "../sceletons/SceletonCategory";
       <ul className="categories-product__cart">
         {status === 'loading' ? (
 
+
           [...new Array(5)].map((_, index) => <Sceleton key={index} />)
             /*     ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. 
          
+
         ) : (
           categories.map((cat) => (
             <li key={cat.id} className="categories-product__cart__item">
@@ -45,5 +50,7 @@ import Sceleton from "../sceletons/SceletonCategory";
     </div>
   );
 
+
  
 export default Category;
+

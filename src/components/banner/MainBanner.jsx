@@ -8,14 +8,13 @@ const MainBanner = () => {
 
   return (
     <div className="main-banner">
-      <div className="container">
-        <img
-          src={banner}
-          alt="banner"
-          className="main-banner__image"
-        />
-
-        <div className="main-banner__bg">
+      <img
+        src={banner}
+        alt="banner"
+        className="main-banner__image"
+      />
+      <div className="main-banner__bg">
+        <div className="container">
           <h1>
             Amazing Discounts<br />
             on Garden Products!
