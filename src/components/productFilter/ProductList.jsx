@@ -1,7 +1,12 @@
 import React from "react";
-import { useSelector } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
+import { toogleFavorite } from "../../features/favorites/favoritesProductSlice";
+import HeartIcon from "../../icons/HeartIcon";
 
 const ProdoctList = () => {
+  const dispatch = useDispatch();
+  const favorites = useSelector((state) => state.favorites.items);
+
   const { items, status, error } = useSelector((state) => state.products);
 
   if (status === "loading") return <p>Loading...</p>;
@@ -10,12 +15,19 @@ const ProdoctList = () => {
 
   return (
     <div className="product-list">
-      {items.map((product) => (
-        <div key={product.id}>
-          <h4>{product.title}</h4>
-          <p>{product.price} ₽</p>
-        </div>
-      ))}
+      {items.map((product) => {
+        const isFavorite = favorites.some((item) => item.id === product.id);
+        return (
+          <div key={product.id}>
+            <HeartIcon
+              isFavorite={isFavorite}
+              onClick={() => dispatch(toogleFavorite(product))}
+            />
+            <h4>{product.title}</h4>
+            <p>{product.price} ₽</p>
+          </div>
+        );
+      })}
     </div>
   );
 };

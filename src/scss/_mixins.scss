@@ -1,4 +1,5 @@
 // variables:
+$breakpoint-xxs: 360px;
 $breakpoint-xs: 480px;
 $breakpoint-mob: 640px;
 $breakpoint-sm: 767px;
@@ -17,6 +18,14 @@ $breakpoint-lg: 1440px;
       @content;
     }
   }
+   @else if $media ==xxs {
+
+    // @media (min-width: $breakpoint-xxs) { @content; }
+    @media screen and (max-width: $breakpoint-xxs) {
+      @content;
+    }
+  }
+
 
   @else if $media ==mob {
 
