@@ -221,9 +221,10 @@ a {
     background-color: var(--triarity-body-color);
   }
 }
+
 //--dark-body: #424436;
- // --body-text-home: #fffff1;
- // --text-home: #dddddd;
+// --body-text-home: #fffff1;
+// --text-home: #dddddd;
 
 .dark-mode .main-banner {
   background-color: var(--dark-body);
@@ -247,10 +248,34 @@ a {
   color: var(--body-text-home);
 }
 
+.dark-mode .discount-form {
+  background-color: var(--dark-body);
+}
 
+.dark-mode .sale,
+.dark-mode .sale__card {
+  background-color: var(--dark-body);
+}
 
+.dark-mode .sale__line {
+  color: var(--text-home);
+}
+.dark-mode .sale__button {
+  background-color: var(--dark-body);
+}
 
+.dark-mode .sale__badge {
+  border: 0.5px solid var(--text-home);
+}
 
+.dark-mode .sale__title-secondary {
+  color: var(--body-text-home);
+}
+
+.dark-mode .sale__price-block,
+.dark-mode .sale__price-discounted {
+  color: var(--body-text-home);
+}
 
 .visible-xs {
   display: none;
