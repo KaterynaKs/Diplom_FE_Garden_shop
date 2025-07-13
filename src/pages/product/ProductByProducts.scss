@@ -70,14 +70,38 @@
       color: #333;
     }
 
-    .product__icon-heart {
-      width: 24px;
-      height: 24px;
+    .product__image__icon--heart {
+      width: 44px;
+      height: 44px;
       cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-color: transparent;
+
+
+      svg {
+        width: 100%;
+        height: 100%;
+        fill: var(--primary-body-color);
+        stroke: var(--secondary-body-color);
+        stroke-width: 2;
+        transition: fill 0.3s ease;
+      }
+
+      &:hover svg {
+        fill: var(--secondary-body-color);
+      }
+
+      &.active svg {
+        fill: var(--color-green);
+      }
     }
+
+
   }
 
-   &__price-row {
+  &__price-row {
     display: flex;
     align-items: baseline;
     gap: 10px;
@@ -96,15 +120,15 @@
 
     .product__discount-badge {
       background-color: #f15b2a;
-  color: white;
-  font-weight: bold;
-  padding: 2px 6px;
-  border-radius: 4px;
-  font-size: 13px;
-  line-height: 1;
-  height: fit-content;
-  position: relative;
-  top: -2px;
+      color: white;
+      font-weight: bold;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 13px;
+      line-height: 1;
+      height: fit-content;
+      position: relative;
+      top: -2px;
     }
   }
 

@@ -9,7 +9,6 @@ export const fetchProductById = createAsyncThunk(
     }
  
     const raw = await response.json();
- 
     const data = raw[0];
  
     return {
@@ -26,6 +25,18 @@ const productSlice = createSlice({
     item: null,
     status: 'idle',
     error: null,
+  },
+  reducers: {
+    toggleFavorite: (state, action) => {
+      const product = action.payload;
+      const index = state.favorites.findIndex((p) => p.id === product.id);
+
+      if (index !== -1) {
+        state.favorites.splice(index, 1);
+      } else {
+        state.favorites.push(product); 
+      }
+    }
   },
   extraReducers: (builder) => {
     builder

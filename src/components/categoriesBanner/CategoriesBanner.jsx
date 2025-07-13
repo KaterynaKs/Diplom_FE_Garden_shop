@@ -55,7 +55,7 @@ const CategoriesBanner = () => {
                   backgroundImage: category.image
                     ? `url(http://localhost:3333${category.image})`
                     : 'none',
-                }}
+                }} 
               />
               <div className="categories__card__title">{category.title}</div>
             </Link>
