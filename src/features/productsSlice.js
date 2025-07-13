@@ -13,7 +13,6 @@ export const fetchProductsByCategory = createAsyncThunk(
   }
 );
 
-// Фильтрация товаров уже после загрузки
 export const fetchFilteredProducts = createAsyncThunk(
   'products/fetchFiltered',
   async (filters, { getState }) => {
@@ -30,6 +29,8 @@ export const fetchFilteredProducts = createAsyncThunk(
       .sort((a, b) => {
         if (filters.sortOrder === 'asc') return a.price - b.price;
         if (filters.sortOrder === 'desc') return b.price - a.price;
+        if (filters.sortOrder === 'az') return a.title.localeCompare(b.title);
+        if (filters.sortOrder === 'za') return b.title.localeCompare(a.title);
         return 0;
       });
 

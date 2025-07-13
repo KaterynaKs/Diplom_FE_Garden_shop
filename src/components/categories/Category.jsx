@@ -1,6 +1,3 @@
-
-
-
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCategories } from "../../features/categories/categoriesSlice";
@@ -29,7 +26,7 @@ import Sceleton from "../sceletons/SceletonCategory";
 
 
           [...new Array(5)].map((_, index) => <Sceleton key={index} />)
-            /*     ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. 
+            /*     ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. */
          
 
         ) : (
@@ -51,6 +48,6 @@ import Sceleton from "../sceletons/SceletonCategory";
   );
 
 
- 
+}
 export default Category;
 
