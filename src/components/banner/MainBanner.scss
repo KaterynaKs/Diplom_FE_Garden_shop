@@ -1,4 +1,165 @@
+@use '../../scss/mixins' as *;
+ 
 .main-banner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  height: 600px;
+  margin: 0 auto;
+  overflow: hidden;
+ 
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+ 
+  &__bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 100%;
+    background-color: rgba(0, 0, 0, 0.04); 
+    display: flex;
+    align-items: center;
+ 
+    .container {
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 0 190px;
+ 
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+    }
+ 
+   /*  h1 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: 92px;
+      line-height: 1.2;
+      color: var(--secondary-text-color);
+      margin-bottom: 40px;
+    } */
+ 
+    button {
+      align-self: flex-start;
+      padding: 16px 56px;
+      font-size: 20px;
+      background-color: var(--color-green);
+      color: var(--secondary-text-color);
+      border: none;
+      border-radius: 6px;
+      font-family: "Montserrat", sans-serif;
+      cursor: pointer;
+      transition: background-color 0.3s;
+ 
+      &:hover {
+        background-color: var(--secondary-body-color);
+      }
+    }
+  }
+}
+ 
+ @media screen and (max-width: 1000px) {
+  .main-banner {
+    height: 476px;
+ 
+    &__bg {
+      padding: 0 20px;
+ 
+      .container {
+        padding: 0;
+        max-width: 960px;
+        margin: 0 0 120px;
+      }
+ 
+      h1 {
+        font-size: 86px;
+        line-height: 1.2;
+        max-width: 960px;
+      }
+ 
+      button {
+        padding: 16px 56px;
+        font-size: 20px;
+      }
+    }
+  }
+}
+ 
+@media screen and (max-width: 768px) {
+  .main-banner {
+    height: 634px;
+ 
+    &__bg {
+ 
+      .container {
+        padding: 0;
+        max-width: 728px;
+        margin: 0 auto 326px;
+      }
+ 
+      h1 {
+        font-size: 66px;       
+      }
+    }
+  }
+}
+ 
+@media screen and (max-width: 480px) {
+  .main-banner {
+    height: 640px;
+ 
+    &__bg {
+ 
+      .container {
+        padding: 0;
+        max-width: 500px;
+        margin: 0 auto 220px;
+      }
+ 
+      h1 {
+        font-size: 60px;
+        max-width: 100%;
+        margin-bottom: 24px;
+      }
+ 
+      button {
+        padding: 14px 60px;
+        font-size: 18px;
+      }
+    }
+  }
+}
+ 
+@media screen and (max-width: 360px) {
+  .main-banner {
+    height: 640px;
+ 
+    &__bg {
+      .container {
+        padding: 0;
+        max-width: 320px;
+        margin: 0 auto 251px;
+      }
+ 
+      h1 {
+        font-size: 50px;
+      }
+ 
+      button {
+        font-size: 16px;
+      }
+    }
+  }
+} 
+
+/*.main-banner {
   position: relative;
   width: 100%;
   max-width: 1440px;
@@ -156,3 +317,159 @@
     }
   }
 }
+  */
+
+/*
+.main-banner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+
+  // Убираем aspect-ratio, задаём плавную высоту
+  height: clamp(600px, calc(52.5vw + 80px), 634px);
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+
+    @media (max-width: 768px) {
+      transform: scale(1.15);
+    }
+  }
+
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.04);
+    display: flex;
+
+    .container {
+      width: 100%;
+      max-width: 1440px; // ← обновлено
+      margin: 0 auto;
+      padding: clamp(40px, 5vw, 60px) clamp(16px, 4vw, 40px) 0;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    h1 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: clamp(52px, 6.5vw, 98px);
+      line-height: 1.2;
+      color: var(--secondary-text-color);
+      margin: 0 0 clamp(24px, 3vw, 40px) 0;
+      max-width: 100%;
+    }
+
+    button {
+      align-self: flex-start;
+      padding: clamp(10px, 1.5vw, 16px) clamp(30px, 4vw, 56px);
+      font-size: clamp(16px, 2vw, 20px);
+      background-color: var(--color-green);
+      color: var(--secondary-text-color);
+      border: none;
+      border-radius: 6px;
+      font-family: "Montserrat", sans-serif;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: var(--secondary-body-color);
+      }
+    }
+  }
+}
+  */
+/*
+.main-banner {
+  position: relative;
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  overflow: hidden;
+
+  // По умолчанию
+  height: 600px;
+
+  // С 1440 → 1000px: сужение до 474px
+  @media (max-width: 1440px) and (min-width: 1001px) {
+    height: clamp(474px, calc(33vw + 0px), 600px);
+  }
+
+  // С 1000 → 768px: расширение обратно до 600px
+  @media (max-width: 1000px) and (min-width: 768px) {
+    height: clamp(474px, calc(47vw - 80px), 600px);
+  }
+
+  &__image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+
+    // Плавный зум: 1000 → 768px
+    transform-origin: center center;
+    transform: scale(
+      clamp(1, calc(1 + ((1000px - 100vw) / 1533)), 1.15)
+    );
+  }
+
+  &__bg {
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.04);
+    display: flex;
+    align-items: flex-start;
+
+    .container {
+      width: 100%;
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: clamp(40px, 5vw, 60px) clamp(16px, 4vw, 40px) 0;
+
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: flex-start;
+    }
+
+    h1 {
+      font-family: "Montserrat", sans-serif;
+      font-weight: 700;
+      font-size: clamp(52px, 6.5vw, 98px);
+      line-height: 1.2;
+      color: var(--secondary-text-color);
+      margin: 0 0 clamp(24px, 3vw, 40px) 0;
+      max-width: 100%;
+    }
+
+    button {
+      align-self: flex-start;
+      padding: clamp(10px, 1.5vw, 16px) clamp(30px, 4vw, 56px);
+      font-size: clamp(16px, 2vw, 20px);
+      background-color: var(--color-green);
+      color: var(--secondary-text-color);
+      border: none;
+      border-radius: 6px;
+      font-family: "Montserrat", sans-serif;
+      cursor: pointer;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: var(--secondary-body-color);
+      }
+    }
+  }
+}
+  */

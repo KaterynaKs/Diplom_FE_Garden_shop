@@ -1,5 +1,7 @@
 .sale {
   max-width: 1360px;
+  width: 100%;
+  position: relative;
   margin: 0 auto;
   padding: 0;
   background-color: var(--primary-body-color);
@@ -55,11 +57,12 @@
   }
 
   &__card {
-    border-radius: 12px;
     overflow: hidden;
     border: 1px solid var(--color-divider);
+    border-radius: 12px;
     display: flex;
     flex-direction: column;
+    justify-content: space-between;
     background-color: var(--color-write);
   }
 
@@ -396,6 +399,20 @@
         font-size: 18px;
         padding-top: 18px;
       }
+    }
+  }
+}
+
+@media screen and (max-width: 1368px) and (min-width: 1001px) {
+  .sale {
+    padding: 0 20px;
+  }
+}
+
+@media screen and (max-width: 1000px) and (min-width: 769px) {
+  .sale {
+    &__grid {
+      grid-template-columns: repeat(4, 1fr);
     }
   }
 }

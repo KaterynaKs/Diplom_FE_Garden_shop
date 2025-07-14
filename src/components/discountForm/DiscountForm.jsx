@@ -43,58 +43,60 @@ const DiscountForm = () => {
   };
 
   return (
-    <div className="discount-form">
-      <div className="discount-form__content-wrapper">
-        <div className="discount-form__content">
-          <h2 className="discount-form__title">5% off on the first order</h2>
+    <section className='discount'>
+      <div className="discount-form">
+        <div className="discount-form__content-wrapper">
+          <div className="discount-form__content">
+            <h2 className="discount-form__title">5% off on the first order</h2>
 
-          <div className="discount-form__grid">
-            <div className="discount-form__image-wrapper">
-              <img
-                className="discount-form__image"
-                src={discount}
-                alt="discount"
-              />
+            <div className="discount-form__grid">
+              <div className="discount-form__image-wrapper">
+                <img
+                  className="discount-form__image"
+                  src={discount}
+                  alt="discount"
+                />
+              </div>
+
+              <form className="discount-form__form" onSubmit={handleSubmit}>
+                <input
+                  className="discount-form__input"
+                  type="text"
+                  placeholder="Name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+                <input
+                  className="discount-form__input"
+                  type="tel"
+                  placeholder="Phone number"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  required
+                />
+                <input
+                  className="discount-form__input"
+                  type="email"
+                  placeholder="Email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+                <button
+                  type="submit"
+                  className={`discount-form__button ${submitted ? 'discount-form__button--submitted' : ''
+                    }`}
+                  disabled={submitted}
+                >
+                  {submitted ? 'Request submitted' : 'Get a discount'}
+                </button>
+              </form>
             </div>
-
-            <form className="discount-form__form" onSubmit={handleSubmit}>
-              <input
-                className="discount-form__input"
-                type="text"
-                placeholder="Name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-              <input
-                className="discount-form__input"
-                type="tel"
-                placeholder="Phone number"
-                value={phone}
-                onChange={(e) => setPhone(e.target.value)}
-                required
-              />
-              <input
-                className="discount-form__input"
-                type="email"
-                placeholder="Email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
-              <button
-                type="submit"
-                className={`discount-form__button ${submitted ? 'discount-form__button--submitted' : ''
-                  }`}
-                disabled={submitted}
-              >
-                {submitted ? 'Request submitted' : 'Get a discount'}
-              </button>
-            </form>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   )
 };
 
