@@ -22,6 +22,7 @@
     height: 100%;
     width: 100%;
     background-color: rgba(0, 0, 0, 0.04);
+    background-color: rgba(0, 0, 0, 0.04);
     display: grid;
     place-items: center;
 
@@ -109,6 +110,7 @@
       h1 {
         font-size: 66px;
         max-width: 680px;
+        max-width: 680px;
         line-height: 1.2;
         white-space: normal;
       }
@@ -172,6 +174,7 @@
   }
 }
 
+
 //////
 
 @media screen and (max-width: 480px) {
@@ -199,30 +202,6 @@
   }
 }
 
-/*
-@media screen and (max-width: 360px) {
-  .main-banner {
-    height: 640px;
-
-    &__bg {
-      .main-banner__grid {
-        padding: 0;
-        max-width: 320px;
-        margin: 0 auto 251px;
-      }
-
-      h1 {
-        font-size: 50px;
-      }
-
-      button {
-        font-size: 16px;
-      }
-    }
-  }
-}
-  */
-
 @media screen and (max-width: 360px) {
   .main-banner {
     height: 640px;
@@ -239,6 +218,7 @@
       }
 
       h1 {
+        font-size: 50px !important;
         font-size: 50px !important;
         max-width: 100%;
         line-height: 1.2;
@@ -350,7 +330,6 @@
   }
 }
 
-
 button {
   align-self: flex-start;
   padding: 16px 56px;
@@ -367,6 +346,7 @@ button {
     background-color: var(--secondary-body-color);
   }
 }
+
 
 
 @media screen and (max-width: 1000px) {
@@ -461,6 +441,4 @@ button {
       }
     }
   }
-
 }
-
