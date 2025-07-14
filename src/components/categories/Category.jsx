@@ -52,7 +52,7 @@ import Sceleton from "../sceletons/SceletonCategory";
   );
  }
 
- }
+ 
  
 
 export default Category;
