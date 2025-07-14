@@ -1,0 +1,62 @@
+.global-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(40, 40, 40, 0.4);
+    z-index: 999;
+
+}
+
+
+.modal-window {
+    position: relative;
+    width: 548px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #92A134;
+    ;
+    padding: 32px;
+    border-radius: 12px;
+    z-index: 1000;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -40%);
+    }
+
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%);
+    }
+}
+
+.button {
+    background-color: #FFFFF1;
+    color: #424436;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 0;
+    border: none;
+
+    &__inner {
+        display: inline-block;
+        width: 420px;
+        margin: 16px 32px;
+        text-align: center;
+        justify-content: center;
+
+
+    }
+            
+
+
+
+}

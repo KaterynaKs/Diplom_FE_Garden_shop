@@ -1,0 +1,31 @@
+// src/components/modal/OrderModal.jsx
+import React from "react";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { closeModal } from "../../features/modalSlice";
+import { clearCart } from "../../features/cartSlice";
+import './orderModal.scss';
+
+const OrderModal = () => {
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  const handleClose = () => {
+    dispatch(closeModal());
+    dispatch(clearCart());
+    navigate("/");
+  };
+
+  return (
+    <div className="global-overlay" onClick={handleClose}>
+      <div className="modal" onClick={(e) => e.stopPropagation()}>
+        <button onClick={handleClose}>×</button>
+        <h2>Congratulations!</h2>
+        <p>Your order has been successfully placed on the website.</p>
+        <p>A manager will contact you shortly to confirm your order.</p>
+      </div>
+    </div>
+  );
+};
+
+export default OrderModal;
