@@ -1,35 +1,36 @@
-import React from "react";
-import { useDispatch, useSelector } from "react-redux";
-import { toogleFavorite } from "../../features/favorites/favoritesProductSlice";
-import HeartIcon from "../../icons/HeartIcon";
+import React, { useState, useEffect } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
+import ProductFilter from './ProductFilter';
+import { fetchAllProducts, fetchFilteredProducts } from './allProductSlice';
 
-const ProdoctList = () => {
+function ProductList() {
   const dispatch = useDispatch();
-  const favorites = useSelector((state) => state.favorites.items);
+  const products = useSelector(state => state.all.items);
+  const [filters, setFilters] = useState({
+    discountOnly: false,
+    priceFrom: '',
+    priceTo: '',
+    sortOrder: '',
+  });
 
-  const { items, status, error } = useSelector((state) => state.products);
+  useEffect(() => {
+    dispatch(fetchAllProducts());
+  }, [dispatch]);
 
-  if (status === "loading") return <p>Loading...</p>;
-  if (status === "failed") return <p>Error: {error}</p>;
-  if (!items.length) return <p>No products found</p>;
+  useEffect(() => {
+    dispatch(fetchFilteredProducts(filters));
+  }, [filters, dispatch]);
 
   return (
-    <div className="product-list">
-      {items.map((product) => {
-        const isFavorite = favorites.some((item) => item.id === product.id);
-        return (
-          <div key={product.id}>
-            <HeartIcon
-              isFavorite={isFavorite}
-              onClick={() => dispatch(toogleFavorite(product))}
-            />
-            <h4>{product.title}</h4>
-            <p>{product.price} ₽</p>
-          </div>
-        );
-      })}
-    </div>
+    <>
+      <ProductFilter filters={filters} onFilterChange={setFilters} />
+      <div>
+        {products.map(p => (
+          <div key={p.id}>{p.title} — ${p.price}</div>
+        ))}
+      </div>
+    </>
   );
-};
+}
 
-export default ProdoctList;
+export default ProductList;

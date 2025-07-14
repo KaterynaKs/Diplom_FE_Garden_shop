@@ -1,5 +1,5 @@
 @use '../../scss/mixins' as *;
- 
+
 .main-banner {
   position: relative;
   width: 100%;
@@ -403,14 +403,14 @@
       align-items: flex-start;
     }
 
-    h1 {
+   /*  h1 {
       font-family: "Montserrat", sans-serif;
       font-weight: 700;
       font-size: 92px;
       line-height: 1.2;
       color: var(--secondary-text-color);
       margin-bottom: 40px;
-    }
+    } */
 
     button {
       align-self: flex-start;
@@ -431,7 +431,7 @@
   }
 }
 
-@media screen and (max-width: 1000px) {
+ @media screen and (max-width: 1000px) {
   .main-banner {
     height: 476px;
 
@@ -523,6 +523,7 @@
       }
     }
   }
+
 }
   */
 
@@ -680,3 +681,4 @@
   }
 }
   */
+

@@ -18,7 +18,6 @@ function ProductFilter({ filters, onFilterChange }) {
 
     setLocalFilters(updatedFilters);
 
-    // ✅ Сразу применяем для select и checkbox
     if (type === "checkbox" || e.target.tagName === "SELECT") {
       onFilterChange(updatedFilters);
     }
@@ -93,9 +92,11 @@ function ProductFilter({ filters, onFilterChange }) {
           value={localFilters.sortOrder}
           onChange={handleChange}
         >
-          <option value="">-- Select --</option>
-          <option value="asc">Price: Low to High</option>
-          <option value="desc">Price: High to Low</option>
+          <option value="">by default </option>          
+          <option value="desc">Price: high-low</option>
+          <option value="asc">price: low-high</option>
+          <option value="az">A–Z</option> 
+          <option value="za">Z–A</option> 
         </select>
       </div>
     </div>
