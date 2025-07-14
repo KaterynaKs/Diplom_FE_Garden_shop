@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
 import { clearCart } from "../../features/cartSlice";
-import MessageModal from "../modal/MessageModal"; 
+import OrderModal from "../modal/OrderModal";
 
 const CartOrderForm = ({ totalPrice }) => {
   const dispatch = useDispatch();
@@ -10,9 +10,6 @@ const CartOrderForm = ({ totalPrice }) => {
   const [phone, setPhone] = useState("");
   const [email, setEmail] = useState("");
   const [showModal, setShowModal] = useState(false);
-
-
- 
 
   // Загружаем данные из localStorage при монтировании
   useEffect(() => {
@@ -125,13 +122,19 @@ const CartOrderForm = ({ totalPrice }) => {
       </form>
 
       {showModal && (
-        <MessageModal onClose={() => setShowModal(false)}>
-          <div className="modal-success">
+        <div className="modal-overlay" onClick={() => setShowModal(false)}>
+          <div
+            className="modal-success"
+            onClick={(e) => e.stopPropagation()} // чтобы клик внутри не закрывал
+          >
+            <button className="modal-close" onClick={() => setShowModal(false)}>
+              ×
+            </button>
             <h3>Congratulations!</h3>
             <p>Your order has been successfully placed on the website.</p>
             <p>A manager will contact you shortly to confirm your order.</p>
           </div>
-        </MessageModal>
+        </div>
       )}
     </div>
   );

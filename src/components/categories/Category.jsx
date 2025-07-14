@@ -26,8 +26,8 @@ import Sceleton from "../sceletons/SceletonCategory";
 
 
           [...new Array(5)].map((_, index) => <Sceleton key={index} />)
-            /*     ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. */
-         
+            /*   ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. 
+          */
 
         ) : (
           categories.map((cat) => (
@@ -47,7 +47,7 @@ import Sceleton from "../sceletons/SceletonCategory";
     </div>
   );
 
-
-}
+ }
+ 
 export default Category;
 
