@@ -5,21 +5,37 @@ import { fetchProductById } from "../../features/productSlice";
 import Quantity from "../../components/quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
 import "./ProductByProducts.scss";
+import { toggleFavorite } from '../../features/favorites/favoritesProductSlice';
 
 const ProductByProducts = () => {
-  const dispatch = useDispatch();
+  const dispatch = useDispatch(); 
   const navigate = useNavigate();
   const { productId } = useParams();
 
+  //берёт товар, статус загрузки и ошибку из Redux-хранилища.
   const { item: product, status, error } = useSelector((state) => state.product);
+
+  //
   const [quantity, setQuantity] = useState(1);
 
+  //есть ли товар в избранном
+  const favoriteItems = useSelector((state) => state.favorites.items);
+  const isFavorite = favoriteItems.some((item) => item.id === prod.id);
+
+  //добавляет или удаляет
+  const handleToggleFavorite = (product) => {
+    dispatch(toggleFavorite(product));
+    console.log(`Состояние избранного для "${product.title}" изменено!`);
+  }
+
+  //Загружает товар
   useEffect(() => {
     if (productId) {
       dispatch(fetchProductById(productId));
     }
   }, [dispatch, productId]);
 
+  //
   const handleQuantityChange = (newQuantity) => {
     if (newQuantity >= 1) {
       setQuantity(newQuantity);
@@ -30,12 +46,10 @@ const ProductByProducts = () => {
   if (status === "failed") return <p>Error: {error}</p>;
   if (!product) return null;
 
+  //рассчет процентa скидки
   const discountPercent = product.discount_price
     ? Math.round(((product.price - product.discount_price) / product.price) * 100)
     : null;
-
-    console.log('Цена:', product.price);
-console.log('Скидка:', product.discount_price);
 
   return (
     <section className="product">
@@ -49,7 +63,6 @@ console.log('Скидка:', product.discount_price);
       </div>
 
       <div className="product__container">
-        {/* Картинка */}
         <div className="product__image-block">
           <img
             src={`http://localhost:3333${product.image}`}
@@ -58,11 +71,15 @@ console.log('Скидка:', product.discount_price);
           />
         </div>
 
-        {/* Информация */}
         <div className="product__info">
           <div className="product__header">
             <h2 className="product__title">{product.title}</h2>
-            <HeartIcon className="product__icon-heart" />
+            <div
+              className={`product__image__icon--heart ${isFavorite ? 'active' : ''}`}
+              onClick={() => handleToggleFavorite(product)}
+            >
+              <HeartIcon />
+            </div>
           </div>
 
           <div className="product__price-row">
@@ -71,9 +88,9 @@ console.log('Скидка:', product.discount_price);
                 <>
                   <span className="product__price-new">${product.discount_price}</span>
                   <span className="product__price-old">${product.price}</span>
-                  <div className="product__price-old-wrapper">    
+                  <div className="product__price-old-wrapper">
                     <span className="product__discount-badge">-{discountPercent}%</span>
-                  </div>                  
+                  </div>
                 </>
               ) : (
                 <span className="product__price">${product.price}</span>

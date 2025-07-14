@@ -25,9 +25,8 @@
 
     .categories__line {
       flex-grow: 1;
-      height: 1px;
-      background-color: var(--secondary-body-color);
-      opacity: 0.2;
+      height: 0.5px;
+      background-color: var(--gray-text-color);
       margin-left: 32px;
     }
 
@@ -35,8 +34,8 @@
       padding: 8px 16px;
       background-color: var(--primary-body-color);
       color: var(--gray-text-color);
-      opacity: 0.8;
-      border: 0.2px solid var(--color-divider);
+      
+      border: 1px solid var(--color-divider);
       border-radius: 6px;
       font-size: 16px;
       font-weight: 500;
@@ -65,8 +64,13 @@
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    height: 392px;
+    overflow: hidden;
     cursor: pointer;
+
+    &:hover .categories__card__image {
+      transform: scale(1.1);
+      border-radius: 12px;
+    }
 
     &__image {
       height: 350px;
@@ -75,11 +79,13 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  
     }
 
+
+
     &__title {
-      margin-top: 16px;
+      margin-top: 20px;
       font-size: 20px;
       font-weight: 500;
       font-family: 'Montserrat', sans-serif;
@@ -250,5 +256,11 @@
         margin-bottom: 25px;
       }
     }
+  }
+}
+
+@media screen and (max-width: 1368px) and (min-width: 1001px) {
+  .categories {
+    padding: 0 20px;
   }
 }

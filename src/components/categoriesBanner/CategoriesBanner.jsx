@@ -33,18 +33,18 @@ const CategoriesBanner = () => {
       <div className="categories__header">
         <h2>Categories</h2>
         <div className="categories__line"></div>
-<button
-  className="categories__button"
-  onClick={() => navigate('/categories')}
->
-  All categories
-</button>
+        <button
+          className="categories__button"
+          onClick={() => navigate('/categories')}
+        >
+          All categories
+        </button>
       </div>
 
       <div className="categories__grid">
         {randomCategories.length > 0 ? (
           randomCategories.map((category) => (
-            <Link
+            <Link 
               key={category.id}
               to={`/categories/${category.id}`}
               className="categories__card"
@@ -55,7 +55,7 @@ const CategoriesBanner = () => {
                   backgroundImage: category.image
                     ? `url(http://localhost:3333${category.image})`
                     : 'none',
-                }}
+                }} 
               />
               <div className="categories__card__title">{category.title}</div>
             </Link>

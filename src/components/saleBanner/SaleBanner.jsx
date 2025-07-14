@@ -13,12 +13,15 @@ const SaleBanner = () => {
   const navigate = useNavigate();
   const cartItems = useSelector((state) => state.cart.items);
 
+  //получение товаров со скидкой
   useEffect(() => {
     if (status === 'idle') {
       dispatch(fetchSaleProducts());
     }
   }, [dispatch, status]);
 
+
+  //продукты, у которых есть discount_price
   const discountedProducts = useMemo(() => {
     const filtered = products.filter(
       (product) => 
@@ -27,16 +30,20 @@ const SaleBanner = () => {
     return filtered.sort(() => 0.5 - Math.random()).slice(0, 4);
   }, [products]);
 
+
+  //добавляет или убирает товар из избранногo
   const handleToggleFavorite = (product) => {
       dispatch(toggleFavorite(product));
       console.log(`Состояние избранного для "${product.title}" изменено!`);
   }
 
+  //добавляет товар в корзину cartSlice
   const handleAddToCart = (product) => {
     dispatch(addToCart(product));
     console.log(`Товар "${product.title}" добавлен в корзину!`, cartItems); 
   };
 
+  //находится ли товар в избранном или в корзине
   if (status === 'loading') return <p>Loading...</p>;
   if (status === 'failed') return <p>Error: {error}</p>;
 
@@ -53,6 +60,7 @@ const SaleBanner = () => {
         </button>
       </div>
 
+        {/*Рендер карточек со скидкой*/}
       <div className="sale__grid">
         {discountedProducts.map((product) => {
           const discountPercent = Math.round(
@@ -67,9 +75,9 @@ const SaleBanner = () => {
               <div
                 className="sale__image"
                 style={{
-                  backgroundImage: `url(http://localhost:3333${product.image})`,
-                  backgroundSize: 'cover',
-                  backgroundPosition: 'center',
+                  backgroundImage: product.image
+                  ? `url(http://localhost:3333${product.image})`
+                  : 'none'
                 }}
               >
                 <span className="sale__badge">-{discountPercent}%</span>
@@ -92,7 +100,7 @@ const SaleBanner = () => {
               <div className="sale__title-secondary">{product.title}</div>
               <div className="sale__price-block">
                 <span className="sale__price-discounted">${product.discount_price}</span>
-                <span className="sale__price-original">${product.price}</span>
+                <span className="sale__price-original">${Math.round(product.price)}</span>
               </div>
             </div>
           );
