@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { useSelector } from "react-redux";
+import { useSelector, useDispatch } from "react-redux";
 import "./header.scss";
 import Logo from "../../assets/images/logo.svg";
 import HeartIcon from "../../icons/HeartIcon";
@@ -11,15 +11,33 @@ import CloseIcon from "../../icons/CloseIcon";
 import SunIcon from "../../icons/SunIcon";
 import MoonIcon from "../../icons/MoonIcon";
 import CartIcon from "../basket/CartIcon";
- 
+import { openProductModal } from "../../features/modalSlice";
  
 
 const Header = () => {
+ const dispatch = useDispatch();
+
+
   const [isOpen, setIsOpen] = useState(false);
   const [isDarkMode, setIsDarkMode] = useState(false);
 
 
  
+const handleOpenProductModal = () => {
+   const fakeProduct = {
+    id: 1,
+    title: "Product",
+    price: 30,
+    oldPrice: 60,
+    
+  };
+    dispatch(openProductModal(fakeProduct))
+
+};
+
+
+
+
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     if (savedTheme === "dark") {
@@ -80,7 +98,7 @@ const Header = () => {
               </button>
             </div>
             <div className="header__discount">
-              <button className="  header__discount-label">1 day discount!</button>
+              <button onClick={handleOpenProductModal} className="  header__discount-label">1 day discount!</button>
             </div>
             <nav className="header__nav nav">
               {/* 

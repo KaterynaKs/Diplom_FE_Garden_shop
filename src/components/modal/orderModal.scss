@@ -1,0 +1,53 @@
+@use '../../scss/mixins' as *;
+
+
+.global-overlay {
+position: fixed;
+top: 0;
+left: 0;
+width: 100vw;
+height: 100vh;
+background: rgba(0, 0, 0, 0.4);
+display: flex;
+justify-content: center;
+align-items: center;
+z-index: 999;
+}
+
+.modal {
+background-color: var(--color-green);
+padding: 40px 48px;
+border-radius: 8px;
+max-width: 548px;
+width: 100%;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+color: #fff;
+font-family: "Montserrat", sans-serif;
+text-align: left;
+position: relative;
+}
+
+.modal h2 {
+font-size: 40px;
+font-weight: 600;
+margin-bottom: 16px;
+}
+
+.modal p {
+font-size: 20px;
+font-weight: 600;
+line-height: 110%;
+margin-bottom: 0;
+}
+
+.modal button {
+position: absolute;
+top: 16px;
+right: 16px;
+background: transparent;
+border: none;
+color: #fff;
+font-size: 28px;
+font-weight: bold;
+cursor: pointer;
+}

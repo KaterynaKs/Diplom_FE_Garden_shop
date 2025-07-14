@@ -1,15 +1,50 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 import { removeFromCart, updateQuantity } from "../../features/cartSlice";
 import { Link } from "react-router-dom";
 import Quantity from "../quantity/Quantity";
 import CloseIcon from "../../icons/CloseIcon";
 import CartOrderForm from "./CartOrderForm";
 import "./cartFull.scss";
+import { closeModal, openOrderModal } from "../../features/modalSlice";
 
 const CartFull = () => {
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart.items);
+
+  const navigate = useNavigate();
+
+ const handleOrder = (e) => {
+e.preventDefault(); // ❗️обязательно, иначе страница перезагрузится
+
+const form = e.target.closest("form");
+const name = form.name.value.trim();
+const phone = form.phone.value.trim();
+const email = form.email.value.trim();
+
+// Простая валидация
+if (!name || !phone || !email) {
+alert("Пожалуйста, заполните все поля.");
+return;
+}
+
+// Сохраняем заказ в localStorage
+const order = {
+name,
+phone,
+email,
+items: cartItems,
+total: totalPrice,
+date: new Date().toISOString()
+};
+
+localStorage.setItem("order", JSON.stringify(order));
+
+// Открываем модалку на 2 секунды и перенаправляем
+dispatch(openOrderModal());
+
+}
 
   const handleRemove = (id) => {
     dispatch(removeFromCart(id));
@@ -116,7 +151,7 @@ const CartFull = () => {
               className="input-control"
               placeholder="Email"
             />
-            <button type="submit" className="primary-button">
+            <button  onClick={handleOrder} type="submit" className="primary-button">
               Order
             </button>
           </form>
