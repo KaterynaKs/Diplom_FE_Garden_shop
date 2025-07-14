@@ -7,14 +7,14 @@
   height: 600px;
   margin: 0 auto;
   overflow: hidden;
- 
+
   &__image {
     width: 100%;
     height: 100%;
     object-fit: cover;
     display: block;
   }
- 
+
   &__bg {
     position: absolute;
     top: 0;
@@ -22,32 +22,30 @@
     height: 100%;
     width: 100%;
     background-color: rgba(0, 0, 0, 0.04); 
-    display: flex;
-    align-items: center;
- 
-    .container {
+    display: grid;
+    place-items: center;
+
+    .main-banner__grid {
+      display: grid;
+      grid-template-rows: auto auto;
+      row-gap: 0;
+      justify-items: start;
+
       width: 100%;
       max-width: 1360px;
-      margin: 0 auto;
       padding: 0 0 190px;
- 
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: flex-start;
+      margin: 0 auto;
     }
- 
-   /*  h1 {
+
+    h1 {
       font-family: "Montserrat", sans-serif;
       font-weight: 700;
       font-size: 92px;
       line-height: 1.2;
       color: var(--secondary-text-color);
-      margin-bottom: 40px;
-    } */
- 
+    }
+
     button {
-      align-self: flex-start;
       padding: 16px 56px;
       font-size: 20px;
       background-color: var(--color-green);
@@ -57,33 +55,35 @@
       font-family: "Montserrat", sans-serif;
       cursor: pointer;
       transition: background-color 0.3s;
- 
+
       &:hover {
         background-color: var(--secondary-body-color);
       }
     }
   }
 }
- 
- @media screen and (max-width: 1000px) {
+
+// === MEDIA QUERIES ===
+
+@media screen and (max-width: 1000px) {
   .main-banner {
     height: 476px;
- 
+
     &__bg {
       padding: 0 20px;
- 
-      .container {
+
+      .main-banner__grid {
         padding: 0;
         max-width: 960px;
         margin: 0 0 120px;
       }
- 
+
       h1 {
         font-size: 86px;
         line-height: 1.2;
         max-width: 960px;
       }
- 
+
       button {
         padding: 16px 56px;
         font-size: 20px;
@@ -91,44 +91,105 @@
     }
   }
 }
- 
+
 @media screen and (max-width: 768px) {
   .main-banner {
     height: 634px;
- 
+
     &__bg {
- 
-      .container {
-        padding: 0;
-        max-width: 728px;
-        margin: 0 auto 326px;
+      display: grid;
+      align-items: start;
+
+      .main-banner__grid {
+        max-width: 100%;
+        margin: 0;
+        align-self: start;
       }
- 
+
       h1 {
-        font-size: 66px;       
+        font-size: 66px;
+        max-width: 680px; 
+        line-height: 1.2;
+        white-space: normal;
       }
     }
   }
 }
- 
+
+///////
+@media screen and (max-width: 768px) and (min-width: 501px) {
+  .main-banner {
+    height: 634px;
+
+    &__bg {
+      display: grid;
+      align-items: start;
+
+      .main-banner__grid {
+        max-width: 100%;
+        margin: 0;
+        align-self: start;
+      }
+
+      h1 {
+        font-size: 66px !important; // принудительно
+        max-width: 640px;
+        line-height: 1.2;
+        white-space: normal;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 500px) {
+  .main-banner {
+    height: 600px;
+
+    &__bg {
+      display: grid;
+      align-items: start;
+      justify-items: start;
+
+      .main-banner__grid {
+        max-width: 100%;
+        margin: 0;
+        align-self: start;
+      }
+
+      h1 {
+        font-size: 60px !important;
+        max-width: 100%;
+        line-height: 1.2;
+        white-space: normal;
+        margin-bottom: 24px;
+      }
+
+      button {
+        font-size: 18px;
+        padding: 14px 60px;
+      }
+    }
+  }
+}
+//////
+
 @media screen and (max-width: 480px) {
   .main-banner {
     height: 640px;
- 
+
     &__bg {
- 
-      .container {
+      .main-banner__grid {
         padding: 0;
         max-width: 500px;
         margin: 0 auto 220px;
       }
- 
+
       h1 {
         font-size: 60px;
         max-width: 100%;
         margin-bottom: 24px;
       }
- 
+
       button {
         padding: 14px 60px;
         font-size: 18px;
@@ -136,28 +197,174 @@
     }
   }
 }
- 
+
+/*
 @media screen and (max-width: 360px) {
   .main-banner {
     height: 640px;
- 
+
     &__bg {
-      .container {
+      .main-banner__grid {
         padding: 0;
         max-width: 320px;
         margin: 0 auto 251px;
       }
- 
+
       h1 {
         font-size: 50px;
       }
- 
+
       button {
         font-size: 16px;
       }
     }
   }
-} 
+}
+  */
+
+@media screen and (max-width: 360px) {
+  .main-banner {
+    height: 640px;
+
+    &__bg {
+      display: grid;
+      align-items: start;
+      justify-items: start;
+
+      .main-banner__grid {
+        max-width: 100%;
+        margin: 0;
+        align-self: start;
+      }
+
+      h1 {
+        font-size: 50px !important; // 🔥 фиксируем
+        max-width: 100%;
+        line-height: 1.2;
+        white-space: normal;
+        margin-bottom: 24px;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 14px 60px;
+      }
+    }
+  }
+}  
+
+@media screen and (max-width: 1370px) {
+  .main-banner {
+    &__bg {
+      padding: 0 20px;
+
+      h1 {
+        font-size: 86px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 1110px) {
+  .main-banner {
+    height: 530px;
+  }
+}
+
+@media screen and (max-width: 1030px) and (min-width: 950px) {
+  .main-banner {
+    height: 476px;
+
+    &__bg {
+      .main-banner__grid {
+        max-width: 960px;
+        margin: 0 0 110px; //если нужно чуть поднять
+      }
+
+      h1 {
+        font-size: 80px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 980px) and (min-width: 801px) {
+  .main-banner {
+    &__bg {
+      .main-banner__grid {
+        max-width: 980px;
+        margin: 0 auto 260px;
+      }
+
+      h1 {
+        font-size: 70px;
+        max-width: 980px;
+        line-height: 1.2;
+        white-space: normal;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 970px) and (min-width: 769px) {
+  .main-banner {
+    &__bg {
+      display: grid;
+      align-items: start; 
+
+      .main-banner__grid {
+        max-width: 100%;
+        margin: 0;
+        align-self: start; 
+      }
+
+      h1 {
+        font-size: 66px;
+      }
+    }
+  }
+}
+
+@media screen and (max-width: 768px) and (min-width: 501px) {
+  .main-banner {
+    height: 634px;
+
+    &__bg {
+      display: grid;
+      align-items: start;
+
+      .main-banner__grid {
+        max-width: 100%;
+        margin: 0;
+        align-self: start;
+      }
+
+      h1 {
+        font-size: 64px !important;
+        max-width: 760px; 
+        line-height: 1.2;
+        white-space: normal;
+      }
+    }
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 /*.main-banner {
   position: relative;

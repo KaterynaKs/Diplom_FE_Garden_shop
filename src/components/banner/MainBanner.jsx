@@ -7,28 +7,28 @@ const MainBanner = () => {
   const navigate = useNavigate();
 
   return (
-    <div className="main-banner">
-      <img
-        src={banner}
-        alt="banner"
-        className="main-banner__image"
-      />
-      <div className="main-banner__bg">
-        <div className="container">
-          <h1>
-            Amazing Discounts<br />
-            on Garden Products!
-          </h1>
-          <button
-            className="main-banner__button"
-            onClick={() => navigate('/shoppingCart')}
-          >
-            Check out
-          </button>
-        </div>
+  <div className="main-banner">
+    <img
+      src={banner}
+      alt="banner"
+      className="main-banner__image"
+    />
+    <div className="main-banner__bg">
+      <div className="main-banner__grid">
+        <h1>
+          Amazing Discounts<br />
+          on Garden Products!
+        </h1>
+        <button
+          className="main-banner__button"
+          onClick={() => navigate('/shoppingCart')}
+        >
+          Check out
+        </button>
       </div>
     </div>
-  );
+  </div>
+);
 };
 
 export default MainBanner;

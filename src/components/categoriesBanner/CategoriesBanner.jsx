@@ -44,7 +44,7 @@ const CategoriesBanner = () => {
       <div className="categories__grid">
         {randomCategories.length > 0 ? (
           randomCategories.map((category) => (
-            <Link
+            <Link 
               key={category.id}
               to={`/categories/${category.id}`}
               className="categories__card"
