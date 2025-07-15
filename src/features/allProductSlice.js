@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 export const fetchAllProducts = createAsyncThunk(
   'all/fetchAllProducts',
   async () => {
-    const res = await fetch('https://exam-server-5c4e.onrender.com/products/all');
+    const res = await fetch('http://localhost:3333/products/all');
     if (!res.ok) {
       throw new Error(`Ошибка загрузки всех товаров: ${res.statusText}`);
     }

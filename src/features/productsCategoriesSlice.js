@@ -38,7 +38,7 @@ export const fetchFilteredProducts = createAsyncThunk(
   }
 );
 
-const productsSlice = createSlice({
+const productsCategoriesSlice = createSlice({
   name: 'products',
   initialState: {
     items: [],         // отображаемые товары (после фильтра)
@@ -86,5 +86,5 @@ const productsSlice = createSlice({
   }
 });
 
-export const { clearProducts } = productsSlice.actions;
-export default productsSlice.reducer;
+export const { clearProducts } = productsCategoriesSlice.actions;
+export default productsCategoriesSlice.reducer;

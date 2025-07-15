@@ -102,6 +102,7 @@ function AllProduct() {
                 <img
                   src={`http://localhost:3333${prod.image}`}
                   alt={prod.title}
+                  style={{ width: "100%", height: "100%", objectFit: "cover"}}
                 />
                 {discountPercent && discountPercent < 100 && (
                   <span className="discount-label">-{discountPercent}%</span>

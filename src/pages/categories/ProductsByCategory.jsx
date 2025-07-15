@@ -5,7 +5,7 @@ import {
   fetchProductsByCategory,
   fetchFilteredProducts,
   clearProducts,
-} from "../../features/productsSlice";
+} from "../../features/productsCategoriesSlice";
 import { addToCart } from "../../features/cartSlice";
 import { toggleFavorite } from "../../features/favorites/favoritesProductSlice";
 
@@ -89,7 +89,7 @@ function ProductsByCategory() {
 
       {/* Товары */}
       <ul className="categories-product__cart">
-        {products.map((prod) => {
+        {products?.map((prod) => {
           const discountPercent =
             prod.discont_price && prod.price
               ? Math.round(((prod.price - prod.discont_price) / prod.price) * 100)
@@ -109,7 +109,7 @@ function ProductsByCategory() {
                   <span className="discount-label">-{discountPercent}%</span>
                 )}
 
-                {/* Кнопка добавления в корзину */}
+                {/* Добавление в корзину */}
                 <button
                   className="primary-button"
                   onClick={() => handleAddToCart(prod)}
@@ -117,7 +117,7 @@ function ProductsByCategory() {
                   Add to cart
                 </button>
 
-                {/* Иконка избранного */}
+                {/* Иконка фавориты */}
                 <div
                   className={`product-card__image__icon--heart ${
                     isFavorite ? "active" : ""

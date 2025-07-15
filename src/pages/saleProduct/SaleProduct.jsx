@@ -5,7 +5,7 @@ import {
   fetchSaleProducts,
   fetchFilteredSaleProducts,
   clearSaleProducts,
-} from "../../features/productSaleSlice";
+} from "../../features/saleSlice";
 import { addToCart } from "../../features/cartSlice";
 import { toggleFavorite } from "../../features/favorites/favoritesProductSlice";
 

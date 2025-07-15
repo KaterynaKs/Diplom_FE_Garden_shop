@@ -28,24 +28,25 @@
 
   &__cart {
     display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(316px, 1fr)); 
-  gap: 32px;
-  justify-content: start;
+    grid-template-columns: repeat(auto-fill, minmax(316px, 1fr));
+    gap: 32px;
+    justify-content: start;
 
     li.product-card {
       background-color: var(--secondary-text-color);
-    border: 1px solid var(--color-divider);
-    border-radius: 12px;
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    max-width: 316px; 
+      border: 1px solid var(--color-divider);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      max-width: 316px;
 
       .product-card__image {
         position: relative;
         width: 100%;
-        aspect-ratio: 316 / 284;
+        max-width: 316px;
+        height: 100%;
 
         img {
           width: 100%;
@@ -124,12 +125,12 @@
           letter-spacing: 0;
           gap: 16px;
           padding: 0 32px 16px 32px;
-          display: -webkit-box;
-          -webkit-box-orient: vertical;
+          // display: -webkit-box;
+          // -webkit-box-orient: vertical;
           overflow: hidden;
           text-overflow: ellipsis;
           line-height: 1.4;
-          webkit-line-clamp: 1;
+          // webkit-line-clamp: 1;
           max-height: calc(1.4em * 1);
         }
 

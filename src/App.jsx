@@ -10,6 +10,7 @@ import Categories from "./pages/categories/Categories";
 import ProductByProducts from "./pages/product/ProductByProducts";
 import AllProduct from "./pages/AllProduct/AllProduct.jsx";
 import SaleProduct from "./pages/saleProduct/SaleProduct.jsx";
+import Favorites from "./pages/favorites/Favorites.jsx";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
           <Route path="products" element={<AllProduct />} />
           <Route path="products/:productId" element={<ProductByProducts />} />
           <Route path="sale" element={<SaleProduct />} />
+          <Route path="favorites" element={<Favorites />} />
           <Route path="cart" element={<Cart />} />
           <Route path="*" element={<NotFoundBlock />} />
           </Route>
