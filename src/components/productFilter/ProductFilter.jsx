@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import "./ProductFilter.scss";
 
-function ProductFilter({ filters, onFilterChange }) {
+function ProductFilter({ filters, onFilterChange, isSalePage = false }) {
   const [localFilters, setLocalFilters] = useState(filters);
   const priceToRef = useRef(null);
 
@@ -74,15 +74,18 @@ function ProductFilter({ filters, onFilterChange }) {
         </div>
       </div>
 
-      <label className="product-filter__checkbox">
-        <input
-          type="checkbox"
-          name="discountOnly"
-          checked={localFilters.discountOnly}
-          onChange={handleChange}
-        />
-        Discount items only
-      </label>
+      {/* Условный рендеринг для чекбокса "Discount items only" */}
+      {!isSalePage && (
+        <label className="product-filter__checkbox">
+          <input
+            type="checkbox"
+            name="discountOnly"
+            checked={localFilters.discountOnly}
+            onChange={handleChange}
+          />
+          Discount items only
+        </label>
+      )}
 
       <div className="product-filter__sort">
         <label htmlFor="sortOrder">Sorted:</label>
@@ -92,11 +95,11 @@ function ProductFilter({ filters, onFilterChange }) {
           value={localFilters.sortOrder}
           onChange={handleChange}
         >
-          <option value="">by default </option>          
+          <option value="">by default</option>
           <option value="desc">Price: high-low</option>
-          <option value="asc">price: low-high</option>
-          <option value="az">A–Z</option> 
-          <option value="za">Z–A</option> 
+          <option value="asc">Price: low-high</option>
+          <option value="az">A–Z</option>
+          <option value="za">Z–A</option>
         </select>
       </div>
     </div>

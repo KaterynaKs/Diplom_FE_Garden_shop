@@ -10,8 +10,6 @@ import { addToCart } from "../../features/cartSlice";
 import { toggleFavorite } from "../../features/favorites/favoritesProductSlice";
 
 import "../../scss/index.scss";
-import "./AllProduct.scss";
-
 import HeartIcon from "../../icons/HeartIcon";
 import BasketIcon from "../../icons/BasketIcon";
 import ProductFilter from "../../components/productFilter/ProductFilter";

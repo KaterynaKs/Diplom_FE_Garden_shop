@@ -2,7 +2,7 @@ import { configureStore } from "@reduxjs/toolkit";
 import cartReducer from '../features/cartSlice';
 import productsReducer from '../features/productsSlice'
 import categoriesReducer from '../features/categories/categoriesSlice';
-import saleReducer from '../features/saleSlice';
+import saleReducer from '../features/productSaleSlice';
 import favoritesReducer from '../features/favorites/favoritesProductSlice'
 import productReducer from '../features/productSlice';
 import allReduser from '../features/allProductSlice';
@@ -17,8 +17,8 @@ const store = configureStore({
         sale: saleReducer,
         favorites: favoritesReducer,  
         all: allReduser,      
-        modal: modalReducer   
-
+        modal: modalReducer ,  
+        sale: saleReducer,
     }
 })
 
