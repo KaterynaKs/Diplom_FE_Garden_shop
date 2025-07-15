@@ -15,7 +15,7 @@ function BasketIcon({ className = "", ...props }) {
       <path
         d="M10 15H38L41 43H7L10 15Z"
         stroke="currentColor"
-        strokeWidth="2"
+        strokeWidth="1.5"
         strokeLinejoin="miter"
       />
       <path
