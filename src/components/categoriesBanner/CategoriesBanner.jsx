@@ -47,7 +47,7 @@ const CategoriesBanner = () => {
             <Link 
               key={category.id}
               to={`/categories/${category.id}`}
-              className="categories__card"
+              className="categories__card__image"
             >
               <div
                 className="categories__card__image"

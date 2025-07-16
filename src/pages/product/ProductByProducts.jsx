@@ -6,9 +6,10 @@ import Quantity from "../../components/quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
 import "./ProductByProducts.scss";
 import { toggleFavorite } from '../../features/favorites/favoritesProductSlice';
+import { addToCart } from "../../features/cartSlice";
 
 const ProductByProducts = () => {
-  const dispatch = useDispatch(); 
+  const dispatch = useDispatch();
   const navigate = useNavigate();
   const { productId } = useParams();
 
@@ -17,10 +18,11 @@ const ProductByProducts = () => {
 
   //
   const [quantity, setQuantity] = useState(1);
+  const cartItems = useSelector((state) => state.cart.items);
 
   //есть ли товар в избранном
   const favoriteItems = useSelector((state) => state.favorites.items);
-  const isFavorite = favoriteItems.some((item) => item.id === prod.id);
+  const isFavorite = favoriteItems.some((item) => item.id === product.id);
 
   //добавляет или удаляет
   const handleToggleFavorite = (product) => {
@@ -42,6 +44,11 @@ const ProductByProducts = () => {
     }
   };
 
+  // 
+  const handleAddToCart = (product) => {
+    dispatch(addToCart(product));
+  };
+
   if (status === "loading") return <p>Loading...</p>;
   if (status === "failed") return <p>Error: {error}</p>;
   if (!product) return null;
@@ -55,19 +62,20 @@ const ProductByProducts = () => {
     <section className="product">
       <div className="product__nav__wrapper">
         <div className="product__nav">
-          <button onClick={() => navigate("/")}>Main page</button>
-          <button onClick={() => navigate("/categories")}>Categories</button>
-          <button onClick={() => navigate("/products")}>Tools and equipment</button>
-          <button disabled>{product.title}</button>
+          <button className="back-link" onClick={() => navigate("/")}>Main page</button>
+          <button className="back-link" onClick={() => navigate("/categories")}>Categories</button>
+          <button className="back-link" onClick={() => navigate("/products")}>Tools and equipment</button>
+          <button className="back-link" disabled>{product.title}</button>
         </div>
       </div>
 
       <div className="product__container">
-        <div className="product__image-block">
+        <div className="product__image-block"> 
           <img
             src={`http://localhost:3333${product.image}`}
             alt={product.title}
             className="product__image"
+            //////
           />
         </div>
 
@@ -86,14 +94,18 @@ const ProductByProducts = () => {
             <div className="product__price-info">
               {product.discount_price ? (
                 <>
-                  <span className="product__price-new">${product.discount_price}</span>
-                  <span className="product__price-old">${product.price}</span>
-                  <div className="product__price-old-wrapper">
-                    <span className="product__discount-badge">-{discountPercent}%</span>
+                  <span className="product__price-new">${Math.round(product.discount_price)}</span>
+                  <span className="product__price-old">${Math.round(product.price)}</span>
+                  <div className="product__price-oldes">
+                    <span className="discount-label">
+                      -{discountPercent || 0}%
+                    </span>
                   </div>
                 </>
               ) : (
-                <span className="product__price">${product.price}</span>
+                <span className="product__price-original">
+                  ${Math.round(product.price)}
+                </span>
               )}
             </div>
           </div>
@@ -102,13 +114,19 @@ const ProductByProducts = () => {
             <div className="product__quantity-block">
               <Quantity value={quantity} onChange={handleQuantityChange} />
             </div>
-            <button className="product__add-to-cart">Add to cart</button>
+            <button
+              type="button"
+              className="primary-button"
+              onClick={() => handleAddToCart(product)}
+            >
+              Add to cart
+            </button>
           </div>
 
           <div className="product__description">
             <h3>Description</h3>
             <p>{product.description}</p>
-            <button className="product__read-more">Read more</button>
+            <span className="product__read-more">Read more</span>
           </div>
         </div>
       </div>

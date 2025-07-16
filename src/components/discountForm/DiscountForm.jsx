@@ -9,26 +9,17 @@ const DiscountForm = () => {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    const today = new Date().toDateString();
-    const lastVisit = localStorage.getItem('discountVisit');
+    // Очищаем localStorage при каждом обновлении страницы
+    localStorage.removeItem('discountName');
+    localStorage.removeItem('discountPhone');
+    localStorage.removeItem('discountEmail');
+    localStorage.removeItem('discountSubmitted');
 
-    if (lastVisit !== today) {
-      localStorage.removeItem('discountName');
-      localStorage.removeItem('discountPhone');
-      localStorage.removeItem('discountEmail');
-      localStorage.removeItem('discountSubmitted');
-      localStorage.setItem('discountVisit', today);
-    }
-
-    const storedName = localStorage.getItem('discountName') || '';
-    const storedPhone = localStorage.getItem('discountPhone') || '';
-    const storedEmail = localStorage.getItem('discountEmail') || '';
-    const wasSubmitted = localStorage.getItem('discountSubmitted') === 'true';
-
-    setName(storedName);
-    setPhone(storedPhone);
-    setEmail(storedEmail);
-    setSubmitted(wasSubmitted);
+    // Если нужно сохранять только на текущую сессию, можно не восстанавливать данные
+    setName('');
+    setPhone('');
+    setEmail('');
+    setSubmitted(false);
   }, []);
 
   const handleSubmit = (e) => {
@@ -85,8 +76,7 @@ const DiscountForm = () => {
                 />
                 <button
                   type="submit"
-                  className={`discount-form__button ${submitted ? 'discount-form__button--submitted' : ''
-                    }`}
+                  className={`discount-form__button-input ${submitted ? 'discount-form__button-input--submitted' : ''}`}
                   disabled={submitted}
                 >
                   {submitted ? 'Request submitted' : 'Get a discount'}
@@ -97,7 +87,7 @@ const DiscountForm = () => {
         </div>
       </div>
     </section>
-  )
+  );
 };
 
 export default DiscountForm;
