@@ -3,14 +3,16 @@ import { Routes, Route } from "react-router-dom";
 import Cart from "./components/basket/Cart";
 import Home from "./pages/Home/Home";
 import Layout from './components/Layout.jsx'
-import Sale from "./pages/Sale";
+// import Sale from "./pages/Sale";
 import NotFoundBlock from "./pages/NotFoundBlock/NotFoundBlock";
 import ProductsByCategory from "./pages/categories/ProductsByCategory";
 import Categories from "./pages/categories/Categories";
 import ProductByProducts from "./pages/product/ProductByProducts";
-import AllProduct from "./pages/AllProduct/AllProduct.jsx";
-import SaleProduct from "./pages/saleProduct/SaleProduct.jsx";
-import Favorites from "./pages/favorites/Favorites.jsx";
+// import AllProduct from "./pages/allProduct/AllProduct";
+import SaleProduct from "./pages/saleProduct/SaleProduct";
+import Favorites from "./pages/favorites/Favorites";
+// import AllProduct from "./pages/AllProduct/AllProduct.jsx";
+import AllProduct from "./pages/allProduct/AllProduct.jsx"
 
 function App() {
   return (

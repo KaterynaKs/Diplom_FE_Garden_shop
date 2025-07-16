@@ -223,6 +223,22 @@ a {
   }
 }
 
+.category-product {
+  background-color: var(--primary-body-color);
+  color: var(--primary-text-color);
+}
+
+.dark-mode .category-product {
+  background-color: var(--secondary-body-color);
+  color: var(--secondary-text-color);
+
+  .product-card__info {
+    background-color: var(--triarity-body-color);
+  }
+}
+
+
+
 //--dark-body: #424436;
 // --body-text-home: #fffff1;
 // --text-home: #dddddd;
