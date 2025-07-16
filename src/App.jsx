@@ -7,8 +7,9 @@ import NotFoundBlock from "./pages/NotFoundBlock/NotFoundBlock";
 import ProductsByCategory from "./pages/categories/ProductsByCategory";
 import Categories from "./pages/categories/Categories";
 import ProductByProducts from "./pages/product/ProductByProducts";
-import AllProduct from "./pages/AllProduct/AllProduct";
+import AllProduct from "./pages/allProduct/AllProduct";
 import SaleProduct from "./pages/saleProduct/SaleProduct";
+import Favorites from "./pages/favorites/Favorites"
 
 function App() {
   return (
