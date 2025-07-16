@@ -102,8 +102,12 @@ function AllProduct() {
                 <img
                   src={`http://localhost:3333${prod.image}`}
                   alt={prod.title}
+<<<<<<< HEAD
+                  style={{ width: "100%", height: "100%", objectFit: "cover"}}
+=======
                   onClick={() => navigate(`/products/${prod.id}`)}
                   style={{ cursor: "pointer" }}
+>>>>>>> 52068496e5bf6c3fc4c5b69a8c4d50c528afbf5f
                 />
                 {discountPercent && discountPercent < 100 && (
                   <span className="discount-label">-{discountPercent}%</span>

@@ -19,11 +19,10 @@ import Sceleton from "../sceletons/SceletonCategory";
   }, [status, dispatch]);
  
   return (
-    <div className="categories-product">
+    <div className="category-product">
       <h2>Categories</h2>
-      <ul className="categories-product__cart">
+      <ul className="category-product__cart">
         {status === 'loading' ? (
-
 
           [...new Array(5)].map((_, index) => <Sceleton key={index} />)
 
@@ -31,16 +30,14 @@ import Sceleton from "../sceletons/SceletonCategory";
             /*   ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. 
           */
 
-
-
         ) : (
           categories.map((cat) => (
-            <li key={cat.id} className="categories-product__cart__item">
-              <Link to={`/categories/${cat.id}`} className="categories-product__cart__link">
+            <li key={cat.id} className="category-product__cart__item">
+              <Link to={`/categories/${cat.id}`} className="category-product__cart__link">
                 <img
                   src={`http://localhost:3333${cat.image}`}
                   alt={cat.title}
-                  className="categories-product__cart__img"
+                  className="category-product__cart__img"
                 />
                 <p>{cat.title}</p>
               </Link>
