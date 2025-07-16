@@ -294,6 +294,21 @@ a {
   color: var(--body-text-home);
 }
 
+.dark-mode .product,
+.dark-mode .product__nav__wrapper,
+.dark-mode .product__container,
+.dark-mode .product__info {
+  background-color: var(--dark-body);
+}
+
+.dark-mode .product__description,
+.dark-mode .product__read-more{
+  color: var(--text-home);
+}
+
+
+
+
 .visible-xs {
   display: none;
 
