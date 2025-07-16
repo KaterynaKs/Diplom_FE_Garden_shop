@@ -34,7 +34,7 @@
       padding: 8px 16px;
       background-color: var(--primary-body-color);
       color: var(--gray-text-color);
-      
+
       border: 1px solid var(--color-divider);
       border-radius: 6px;
       font-size: 16px;
@@ -66,11 +66,7 @@
     justify-content: space-between;
     overflow: hidden;
     cursor: pointer;
-
-    &:hover .categories__card__image {
-      transform: scale(1.1);
-      border-radius: 12px;
-    }
+    border-radius: 12px;
 
     &__image {
       height: 350px;
@@ -79,10 +75,7 @@
       background-size: cover;
       background-position: center;
       background-repeat: no-repeat;
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);  
     }
-
-
 
     &__title {
       margin-top: 20px;

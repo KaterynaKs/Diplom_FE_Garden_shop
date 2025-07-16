@@ -54,7 +54,7 @@ const SaleBanner = () => {
         <div className="sale__line"></div>
         <button
           className="sale__button"
-          onClick={() => navigate('/sales')}
+          onClick={() => navigate('/sale')}
         >
           All sales
         </button>
@@ -79,6 +79,8 @@ const SaleBanner = () => {
                   ? `url(http://localhost:3333${product.image})`
                   : 'none'
                 }}
+                onClick={() => navigate(`/products/${product.id}`)}
+                
               >
                 <span className="sale__badge">-{discountPercent}%</span>
 

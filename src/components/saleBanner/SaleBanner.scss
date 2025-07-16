@@ -1,4 +1,6 @@
 .sale {
+  position: relative;
+  z-index: 1;
   max-width: 1360px;
   width: 100%;
   position: relative;
@@ -73,6 +75,7 @@
     background-size: cover;
     background-position: center;
     border-radius: 12px 12px 0 0;
+    cursor: pointer;
   }
 
   &__badge {
