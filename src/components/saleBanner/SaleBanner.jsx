@@ -102,7 +102,7 @@ const SaleBanner = () => {
               <div className="sale__title-secondary">{product.title}</div>
               <div className="sale__price-block">
                 <span className="sale__price-discounted">${product.discount_price}</span>
-                <span className="sale__price-original">${Math.round(product.price)}</span>
+                <span className="sale__price-original">${product.price}</span>
               </div>
             </div>
           );
