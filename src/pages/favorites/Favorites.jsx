@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useMediaQuery } from "react-responsive";
 
 import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
@@ -23,6 +24,9 @@ function Favorites() {
 
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
+
+  // Логика показа навигации в зависимости от ширины экрана
+  const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 768px)" });
 
   const filteredFavorites = favoriteItems
     .filter((p) => {
@@ -52,21 +56,23 @@ function Favorites() {
   };
 
   return (
-    <div className="categories-product">
-      {/* Навигация */}
-      <div className="categories-product__nav-wrapper">
-        <div className="categories-product__nav">
-          <button className="back-link" onClick={() => navigate("/")}>
-            Main page
-          </button>
-          <span className="categories-product__connector__line"></span>
-          <button className="back-link" onClick={() => navigate("/categories")}>
-            Categories
-          </button>
-          <span className="categories-product__connector__line"></span>
-          <button className="back-link">Favorites</button>
+    <div className="categories-product container">
+      {/* Навигация - показываем только если ширина экрана больше 768px */}
+      {!isTabletOrSmaller && (
+        <div className="categories-product__nav-wrapper">
+          <div className="categories-product__nav">
+            <button className="back-link" onClick={() => navigate("/")}>
+              Main page
+            </button>
+            <span className="categories-product__connector__line"></span>
+            <button className="back-link" onClick={() => navigate("/categories")}>
+              Categories
+            </button>
+            <span className="categories-product__connector__line"></span>
+            <button className="back-link">Favorites</button>
+          </div>
         </div>
-      </div>
+      )}
 
       <h2>Favorites</h2>
 
@@ -83,9 +89,7 @@ function Favorites() {
           {filteredFavorites.map((prod) => {
             const discountPercent =
               prod.discont_price && prod.price
-                ? Math.round(
-                    ((prod.price - prod.discont_price) / prod.price) * 100
-                  )
+                ? Math.round(((prod.price - prod.discont_price) / prod.price) * 100)
                 : null;
 
             const isFavorite = true;
@@ -141,9 +145,7 @@ function Favorites() {
                         <strong className="new-price">
                           {Math.round(prod.discont_price)}$
                         </strong>
-                        <span className="old-price">
-                          {Math.round(prod.price)}$
-                        </span>
+                        <span className="old-price">{Math.round(prod.price)}$</span>
                       </>
                     ) : (
                       <span className="price">{Math.round(prod.price)}$</span>
