@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, useNavigate } from "react-router-dom";
-import { fetchProductById } from "../../features/productSlice";
+import { fetchProductById } from "../../store/features/productSlice";
 import Quantity from "../../components/quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
 import "./ProductByProducts.scss";
-import { toggleFavorite } from '../../features/favorites/favoritesProductSlice';
-import { addToCart } from "../../features/cartSlice";
+import { toggleFavorite } from '../../store/features/favorites/favoritesProductSlice';
+import { addToCart } from "../../store/features/cartSlice";
 
 const ProductByProducts = () => {
   const dispatch = useDispatch();

@@ -11,7 +11,7 @@ import CloseIcon from "../../icons/CloseIcon";
 import SunIcon from "../../icons/SunIcon";
 import MoonIcon from "../../icons/MoonIcon";
 import CartIcon from "../basket/CartIcon";
-import { openProductModal } from "../../features/modalSlice";
+import { openProductModal } from "../../store/features/modalSlice";
  
 
 const Header = () => {

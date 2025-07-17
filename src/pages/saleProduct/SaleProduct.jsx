@@ -5,9 +5,9 @@ import {
   fetchSaleProducts,
   fetchFilteredSaleProducts,
   clearSaleProducts,
-} from "../../features/saleSlice";
-import { addToCart } from "../../features/cartSlice";
-import { toggleFavorite } from "../../features/favorites/favoritesProductSlice";
+} from "../../store/features/saleSlice";
+import { addToCart } from "../../store/features/cartSlice";
+import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
 import "../../scss/index.scss";
 import HeartIcon from "../../icons/HeartIcon";

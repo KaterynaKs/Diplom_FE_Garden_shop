@@ -5,9 +5,9 @@ import {
   fetchProductsByCategory,
   fetchFilteredProducts,
   clearProducts,
-} from "../../features/productsCategoriesSlice";
-import { addToCart } from "../../features/cartSlice";
-import { toggleFavorite } from "../../features/favorites/favoritesProductSlice";
+} from "../../store/features/productsCategoriesSlice";
+import { addToCart } from "../../store/features/cartSlice";
+import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
 import "../../scss/index.scss";
 import "./ProductsByCategory.scss";
