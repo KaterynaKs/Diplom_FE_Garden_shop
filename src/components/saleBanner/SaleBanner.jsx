@@ -1,11 +1,11 @@
 import React, { useEffect, useMemo } from 'react';
 import './SaleBanner.scss';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchSaleProducts, toggleFavorite } from '../../features/saleSlice';
+import { fetchSaleProducts, toggleFavorite } from '../../store/features/saleSlice';
 import BasketIcon from "../../icons/BasketIcon";
 import HeartIcon from "../../icons/HeartIcon";
 import { useNavigate } from 'react-router';
-import { addToCart } from "../../features/cartSlice";
+import { addToCart } from "../../store/features/cartSlice";
 
 const SaleBanner = () => {
   const dispatch = useDispatch();

@@ -2,8 +2,8 @@ import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 
-import { addToCart } from "../../features/cartSlice";
-import { toggleFavorite } from "../../features/favorites/favoritesProductSlice";
+import { addToCart } from "../../store/features/cartSlice";
+import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
 import "../../scss/index.scss";
 import HeartIcon from "../../icons/HeartIcon";

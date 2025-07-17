@@ -1,7 +1,7 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { closeModal } from "../../features/modalSlice";
-import { addToCart } from "../../features/cartSlice";
+import { closeModal } from "../../store/features/modalSlice";
+import { addToCart } from "../../store/features/cartSlice";
 import CloseIcon from "../../icons/CloseIcon";
 import "./productModal.scss";
 

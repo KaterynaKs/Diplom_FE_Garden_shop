@@ -2,8 +2,8 @@
 import React from "react";
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { closeModal } from "../../features/modalSlice";
-import { clearCart } from "../../features/cartSlice";
+import { closeModal } from "../../store/features/modalSlice";
+import { clearCart } from "../../store/features/cartSlice";
 import './orderModal.scss';
 
 const OrderModal = () => {

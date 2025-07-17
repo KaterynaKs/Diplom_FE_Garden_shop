@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch } from "react-redux";
-import { clearCart } from "../../features/cartSlice";
+import { clearCart } from "../../store/features/cartSlice";
 import OrderModal from "../modal/OrderModal";
 
 const CartOrderForm = ({ totalPrice }) => {
