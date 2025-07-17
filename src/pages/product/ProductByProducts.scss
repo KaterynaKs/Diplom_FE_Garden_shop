@@ -1,5 +1,5 @@
 .product {
-  padding: 40px 0;
+  padding: 0;
   background-color: var(--primary-body-color);
   font-family: 'Montserrat', sans-serif;
   max-width: 1360px;
@@ -128,7 +128,7 @@
     .discount-label {
       position: absolute;
       top: 0;
-      right: 200px;
+      right: 50px;
       font-size: 20px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;

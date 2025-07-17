@@ -94,8 +94,8 @@ const ProductByProducts = () => {
             <div className="product__price-info">
               {product.discount_price ? (
                 <>
-                  <span className="product__price-new">${Math.round(product.discount_price)}</span>
-                  <span className="product__price-old">${Math.round(product.price)}</span>
+                  <span className="product__price-new">${product.discount_price}</span>
+                  <span className="product__price-old">${product.price}</span>
                   <div className="product__price-oldes">
                     <span className="discount-label">
                       -{discountPercent || 0}%
