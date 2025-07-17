@@ -1,13 +1,13 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { removeFromCart, updateQuantity } from "../../features/cartSlice";
+import { removeFromCart, updateQuantity } from "../../store/features/cartSlice";
 import { Link } from "react-router-dom";
 import Quantity from "../quantity/Quantity";
 import CloseIcon from "../../icons/CloseIcon";
 import CartOrderForm from "./CartOrderForm";
 import "./cartFull.scss";
-import { closeModal, openOrderModal } from "../../features/modalSlice";
+import { closeModal, openOrderModal } from "../../store/features/modalSlice";
 
 const CartFull = () => {
   const dispatch = useDispatch();
