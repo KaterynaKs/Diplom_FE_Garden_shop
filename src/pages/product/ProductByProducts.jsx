@@ -94,8 +94,8 @@ const ProductByProducts = () => {
             <div className="product__price-info">
               {product.discount_price ? (
                 <>
-                  <span className="product__price-new">${product.discount_price}</span>
-                  <span className="product__price-old">${product.price}</span>
+                  <span className="product__price-new">${product.discount_price.toFixed(2)}</span>
+                  <span className="product__price-old">${product.price.toFixed(2)}</span>
                   <div className="product__price-oldes">
                     <span className="discount-label">
                       -{discountPercent || 0}%
@@ -104,7 +104,7 @@ const ProductByProducts = () => {
                 </>
               ) : (
                 <span className="product__price-original">
-                  ${Math.round(product.price)}
+                  ${product.price.toFixed(2)}
                 </span>
               )}
             </div>
