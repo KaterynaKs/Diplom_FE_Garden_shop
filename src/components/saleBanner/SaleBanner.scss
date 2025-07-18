@@ -1,11 +1,11 @@
 .sale {
   position: relative;
   z-index: 1;
-  max-width: 1360px;
+  max-width: 1440px;
   width: 100%;
   position: relative;
   margin: 0 auto;
-  padding: 0;
+  padding: 0 40px;
   background-color: var(--primary-body-color);
 
   &__header {
@@ -78,18 +78,12 @@
     cursor: pointer;
   }
 
-  &__badge {
+  .discount-label {
     position: absolute;
     top: 16px;
     left: 16px;
-    background-color: #FF6D2F;
-    color: white;
-    font-size: 16px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    border: 0.5px solid var(--color-divider);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
+    font-size: 20px;
+    white-space: nowrap;
   }
 
   .sale__image__icon--heart,
@@ -316,7 +310,7 @@
     .sale__image__icon--heart,
     .sale__image__icon--bag {
       width: 48px;
-      height: 48px; 
+      height: 48px;
     }
 
     &__title-secondary {
