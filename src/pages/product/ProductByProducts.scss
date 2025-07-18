@@ -1,18 +1,17 @@
 .product {
-  padding: 0;
+  padding: 40px;
   background-color: var(--primary-body-color);
   font-family: 'Montserrat', sans-serif;
-  max-width: 1360px;
+  max-width: 1440px;
   margin: 0 auto;
   
-//////
   &__nav__wrapper {
-    margin-bottom: 20px;
+    margin-bottom: 40px;
 
     .product__nav {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
 
       .product__connector__line {
         width: 8px;
@@ -32,11 +31,14 @@
 
   &__image-block {
     flex: 1;
+    width: 100%;
     max-width: 780px;
+    background-color: var(--color-write);
 
     .product__image {
       width: 100%;
-      height: auto;
+      max-width: 780px;
+      height: 572px;
       object-fit: contain;
       display: block;
       border-radius: 12px;
@@ -46,12 +48,12 @@
 
   &__info {
     flex: 1;
-    max-width: 548px;
+    max-width: 578px;
     object-fit: contain;
     display: flex;
     display: block;
     flex-direction: column;
-    gap: 16px;
+    gap: 32px;
   }
 
   &__header {
@@ -70,12 +72,13 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+      gap: 16px;
     }
 
     .product__image__icon--heart {
       position: absolute;
       top: 0;
-      right: 6px;
+      right: 0;
       width: 44px;
       height: 44px;
       cursor: pointer;
@@ -108,8 +111,9 @@
     position: relative;
     display: flex;
     align-items: baseline;
-    gap: 32px;
     min-height: 64px;
+    max-width: 359px;
+    
 
     .product__price-new {
       font-size: 64px;
@@ -128,11 +132,12 @@
     .discount-label {
       position: absolute;
       top: 0;
-      right: 50px;
+      right: 0;
       font-size: 20px;
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       padding: 4px 8px;
+
     }
 
     .product__price-original {
@@ -155,10 +160,11 @@
   }
 
   .primary-button {
-    width: 350px;
+    width: 100%;
   }
 
   &__description {
+    position: relative;
     padding: 40px 0;
 
     h3 {
@@ -177,12 +183,16 @@
       color: var(--primary-text-color);
       margin: 0;
       max-height: 227px;
+      height: 100%;
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     ///regular
     .product__read-more {
+      position: absolute;
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
       display: inline-flex;
@@ -195,7 +205,6 @@
       cursor: pointer;
       font-size: 16px;
 
-
       &:hover {
         text-decoration: underline;
       }
@@ -203,13 +212,8 @@
   }
 }
 
-@media (max-width: 768px) {
-  .product__container {
-    flex-direction: column;
-  }
-
-  .product__image-block,
-  .product__info {
-    max-width: 100%;
+@media (max-width: 1000px) {
+  .product {
+    padding: 20px;
   }
 }
