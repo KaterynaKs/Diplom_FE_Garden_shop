@@ -3,7 +3,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   isOpen: false,
   type: null, // 'order' или 'product'
-  data: null, // сюда будем передавать product если нужно
+  data: null, // сюда будем передавать product 
 };
 
 const modalSlice = createSlice({

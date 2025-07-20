@@ -4,6 +4,7 @@
   max-width: 1440px;
   height: 600px;
   margin: 0 auto;
+  padding: 0;
   overflow: hidden;
 
   &__image {
@@ -30,8 +31,8 @@
       row-gap: 20px;
       justify-items: start;
       width: 100%;
-      max-width: 1360px;
-      padding: 0 0 190px;
+      max-width: 1440px;
+      padding: 0 40px 190px;
       margin: 0 auto;
 
       h1 {
@@ -61,7 +62,7 @@
       }
     }
 
-    @media (max-width: 1370px) {
+    @media (max-width: 1000px) {
       .main-banner__grid {
         padding-left: 20px;
       }
@@ -69,7 +70,7 @@
 
     @media (max-width: 480px) {
       .main-banner__grid h1 {
-        max-width: 90%;
+        max-width: 80%;
       }
     }
   }
@@ -77,12 +78,12 @@
 
 @media (max-width: 360px) {
   .main-banner__grid h1 {
-    font-size: clamp(50px, 10vw, 65px); 
+    //font-size: clamp(30px, 5vw, 35px); 
     max-width: 90%;
   }
 
   .main-banner__grid button {
     font-size: 14px;
-    padding: 10px 20px;
+    padding: 8px 16px;
   }
 }

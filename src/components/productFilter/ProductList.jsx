@@ -5,7 +5,10 @@ import { fetchAllProducts, fetchFilteredProducts } from './allProductSlice';
 
 function ProductList() {
   const dispatch = useDispatch();
-  const products = useSelector(state => state.all.items);
+  const {list: products, status} = useSelector(state => state.all);
+
+  console.log();
+  
   const [filters, setFilters] = useState({
     discountOnly: false,
     priceFrom: '',
