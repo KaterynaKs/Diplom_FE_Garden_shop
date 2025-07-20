@@ -12,6 +12,7 @@ import SunIcon from "../../icons/SunIcon";
 import MoonIcon from "../../icons/MoonIcon";
 import CartIcon from "../basket/CartIcon";
 import { openProductModal } from "../../store/features/modalSlice";
+import { fetchAllProducts } from "../../store/features/allProductSlice";
 
 const Header = () => {
   /*   const products = useSelector((state) => state.all.items);
@@ -32,6 +33,7 @@ const Header = () => {
 
     if (!allProducts || allProducts.length === 0) {
       console.warn("products not in the cartBasket");
+      return;
     }
 
     const saved = JSON.parse(localStorage.getItem("productOfTheDay"));
@@ -60,6 +62,11 @@ const Header = () => {
     const randomIndex = Math.floor(Math.random() * allProducts.length);
     const selected = allProducts[randomIndex];
 
+    if (!selected || typeof selected.price !== 'number') {
+      console.warn("Selected product is invalid or missing price"), selected;
+      return;
+    }
+
     const discounted = {
       ...selected,
       discount_price: Math.round(selected.price * 0.5),
@@ -76,6 +83,12 @@ const Header = () => {
 
     dispatch(openProductModal(discounted));
   };
+
+  useEffect(() => {
+  if (!allProducts || allProducts.length === 0) {
+    dispatch(fetchAllProducts());
+  }
+}, [allProducts, dispatch]);
 
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
@@ -107,11 +120,10 @@ const Header = () => {
           </a>
           <button
             type="button"
-            className={`header__theme-toggle ${
-              isDarkMode
+            className={`header__theme-toggle ${isDarkMode
                 ? "header__theme-toggle--dark"
                 : "header__theme-toggle--light"
-            }`}
+              }`}
             onClick={toggleTheme}
           >
             <SunIcon />
@@ -119,14 +131,12 @@ const Header = () => {
           </button>
         </div>
         <div
-          className={`header__bg-mobile ${
-            isOpen ? "header__bg-mobile--visible" : ""
-          }`}
+          className={`header__bg-mobile ${isOpen ? "header__bg-mobile--visible" : ""
+            }`}
         ></div>
         <div
-          className={`header__nav-wrap ${
-            isOpen ? "header__nav-wrap--open" : ""
-          }`}
+          className={`header__nav-wrap ${isOpen ? "header__nav-wrap--open" : ""
+            }`}
         >
           <div className="header__nav-inner">
             <div className="header__button-close-wrap">
