@@ -1,9 +1,8 @@
 .sale {
   position: relative;
   z-index: 1;
-  max-width: 1360px;
+  max-width: 1440px;
   width: 100%;
-  position: relative;
   margin: 0 auto;
   padding: 0;
   background-color: var(--primary-body-color);
@@ -12,7 +11,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 80px;
+    padding: 80px 40px 0;
 
     h2 {
       font-family: 'Montserrat', sans-serif;
@@ -55,7 +54,8 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(286px, 1fr));
     gap: 32px;
-    padding-bottom: 80px;
+    padding: 0 40px;
+    margin-bottom: 100px;
   }
 
   &__card {
@@ -78,18 +78,12 @@
     cursor: pointer;
   }
 
-  &__badge {
+  .discount-label {
     position: absolute;
     top: 16px;
     left: 16px;
-    background-color: #FF6D2F;
-    color: white;
-    font-size: 16px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    border: 0.5px solid var(--color-divider);
-    font-family: 'Montserrat', sans-serif;
-    font-weight: 600;
+    font-size: 20px;
+    white-space: nowrap;
   }
 
   .sale__image__icon--heart,
@@ -169,7 +163,7 @@
     padding: 20px;
 
     &__header {
-      padding-top: 60px;
+      padding: 40px 0 0;
 
       h2 {
         font-size: 64px;
@@ -183,9 +177,10 @@
     }
 
     &__grid {
-      gap: 20px;
-      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
-      margin-bottom: -40px;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      padding: 0;
+      margin-bottom: 80px;
     }
 
 
@@ -316,7 +311,7 @@
     .sale__image__icon--heart,
     .sale__image__icon--bag {
       width: 48px;
-      height: 48px; 
+      height: 48px;
     }
 
     &__title-secondary {
@@ -339,7 +334,7 @@
 @media screen and (max-width: 360px) {
   .sale {
     position: relative;
-    margin-bottom: 56px;
+    margin-bottom: 90px;
 
     &__header {
       display: flex;
@@ -348,7 +343,7 @@
 
       .sale__button {
         position: absolute;
-        bottom: 5px; // ниже сетки
+        bottom: -60px; // ниже сетки
         left: 50%;
         transform: translateX(-50%);
         z-index: 2;
@@ -403,12 +398,6 @@
         padding-top: 18px;
       }
     }
-  }
-}
-
-@media screen and (max-width: 1368px) and (min-width: 1001px) {
-  .sale {
-    padding: 0 20px;
   }
 }
 

@@ -1,9 +1,11 @@
 .discount {
+  max-width: 1440px;
+  padding: 0;
 
   .discount-form {
     width: 100%;
     background-color: var(--primary-body-color);
-    padding: 0;
+    padding: 0 40px;
 
     &__content {
       max-width: 1360px;
@@ -110,8 +112,17 @@
 
   @media screen and (max-width: 1000px) {
     .discount-form {
+      padding:  0 20px;
+
+       &__title {
+        font-size: 56px;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      
       &__content-wrapper {
-        padding: 0 20px;
+        padding: 0;
       }
 
       &__content {
@@ -301,8 +312,3 @@
   }
 }
 
-@media screen and (max-width: 1368px) and (min-width: 1001px) {
-  .discount {
-    padding: 20px;
-  }
-}

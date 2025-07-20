@@ -82,7 +82,7 @@ const SaleBanner = () => {
                 onClick={() => navigate(`/products/${product.id}`)}
                 
               >
-                <span className="sale__badge">-{discountPercent}%</span>
+                <span className="discount-label">-{discountPercent}%</span>
 
                 <div
                   className={`sale__image__icon--heart ${isFavorite ? 'active' : ''}`}
@@ -101,8 +101,8 @@ const SaleBanner = () => {
 
               <div className="sale__title-secondary">{product.title}</div>
               <div className="sale__price-block">
-                <span className="sale__price-discounted">${product.discount_price}</span>
-                <span className="sale__price-original">${product.price}</span>
+                <span className="sale__price-discounted">${product.discount_price.toFixed(2)}</span>
+                <span className="sale__price-original">${product.price.toFixed(2)}</span>
               </div>
             </div>
           );
