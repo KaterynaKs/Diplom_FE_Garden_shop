@@ -15,36 +15,41 @@ const CartFull = () => {
 
   const navigate = useNavigate();
 
- const handleOrder = (e) => {
-e.preventDefault(); // ❗️обязательно, иначе страница перезагрузится
+  const handleOrder = (e) => {
+    e.preventDefault(); // ❗️обязательно, иначе страница перезагрузится
 
-const form = e.target.closest("form");
-const name = form.name.value.trim();
-const phone = form.phone.value.trim();
-const email = form.email.value.trim();
+    const form = e.target.closest("form");
+    const name = form.name.value.trim();
+    const phone = form.phone.value.trim();
+    const email = form.email.value.trim();
 
-// Простая валидация
-if (!name || !phone || !email) {
-alert("Пожалуйста, заполните все поля.");
-return;
-}
+    // Простая валидация
+    if (!name || !phone || !email) {
+      alert("Пожалуйста, заполните все поля.");
+      return;
+    }
 
-// Сохраняем заказ в localStorage
-const order = {
-name,
-phone,
-email,
-items: cartItems,
-total: totalPrice,
-date: new Date().toISOString()
-};
+    // Сохраняем заказ в localStorage
+    const order = {
+      name,
+      phone,
+      email,
+      items: cartItems,
+      total: totalPrice,
+      date: new Date().toISOString()
+    };
 
-localStorage.setItem("order", JSON.stringify(order));
+    localStorage.setItem("order", JSON.stringify(order));
 
-// Открываем модалку на 2 секунды и перенаправляем
-dispatch(openOrderModal());
+    // Удаляем скидку после первого использования
+    if (localStorage.getItem("discountEligible") === "true") {
+      localStorage.removeItem("discountEligible");
+    }
 
-}
+    // Открываем модалку на 2 секунды и перенаправляем
+    dispatch(openOrderModal());
+
+  }
 
   const handleRemove = (id) => {
     dispatch(removeFromCart(id));
@@ -54,10 +59,18 @@ dispatch(openOrderModal());
     dispatch(updateQuantity({ id, quantity: Number(newQuantity) }));
   };
 
-  const totalPrice = cartItems.reduce((sum, item) => {
+  const rawTotal = cartItems.reduce((sum, item) => {
     const price = item.discont_price || item.price;
     return sum + price * item.quantity;
   }, 0);
+
+  // Проверка: есть ли скидка в localStorage
+  const hasDiscount = localStorage.getItem("discountEligible") === "true";
+
+  // Итоговая сумма: со скидкой или без
+  const totalPrice = hasDiscount
+    ? +(rawTotal * 0.95).toFixed(2)
+    : +rawTotal.toFixed(2);
 
   return (
     <div className="basket container">
@@ -151,7 +164,7 @@ dispatch(openOrderModal());
               className="input-control"
               placeholder="Email"
             />
-            <button  onClick={handleOrder} type="submit" className="primary-button">
+            <button onClick={handleOrder} type="submit" className="primary-button">
               Order
             </button>
           </form>

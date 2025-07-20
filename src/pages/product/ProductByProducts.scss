@@ -1,9 +1,23 @@
 .product__nav__wrapper {
-  margin-bottom: 40px;
+  padding: 40px 0;
+  justify-content: unset;
 }
 
+.product__nav {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    //padding-bottom: 40px;
+  }
+
+  .product__connector__line {
+    width: 16px;
+    height: 1px;
+    background-color: var(--color-divider, #DDDDDD);
+  }
+
 .product {
-  padding: 40px;
+  padding: 0 40px;
   background-color: var(--primary-body-color);
   font-family: 'Montserrat', sans-serif;
   max-width: 1440px;
@@ -12,15 +26,15 @@
   &__container {
     display: flex;
     flex-wrap: wrap;
-    gap: 40px;
+    gap: 32px;
     align-items: flex-start;
     background-color: var(--primary-body-color);
     border-radius: 8px;
   }
 
   &__image-block {
-    flex: 1;
-    width: 100%;
+    flex: 1 1 clamp(360px, 50%, 780px); // <-- сжатие
+    max-width: clamp(360px, 50%, 780px);
     max-width: 780px;
     height: 594px;
     min-height: 594px;
@@ -28,13 +42,13 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    padding: 20px;
     box-sizing: border-box;
 
     .product__image {
       width: auto;
       height: 100%;
       max-height: 100%;
+      max-width: 100%;
       object-fit: contain;
       display: block;
       border-radius: 12px;
@@ -43,8 +57,8 @@
   }
 
   &__info {
-    flex: 1;
-    max-width: 578px;
+    flex: 1 1 clamp(300px, 45%, 578px); // <-- сжатие
+    max-width: clamp(300px, 45%, 578px);
     object-fit: contain;
     display: flex;
     flex-direction: column;
@@ -151,7 +165,7 @@
       position: absolute;
       top: 0;
       right: -70px;
-      font-size: clamp(14px, 1.5vw, 20px);
+      font-size: clamp(18px, 1.5vw, 20px);
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       padding: 4px 8px;
@@ -173,7 +187,7 @@
       //max-width: 210px;
       flex-shrink: 0;
 
-       width: clamp(120px, 18vw, 210px); // адаптивная ширина
+      width: clamp(120px, 18vw, 210px); // адаптивная ширина
     }
 
     .primary-button {
@@ -181,18 +195,6 @@
       max-width: 260px;
       height: 48px;
       font-size: 16px;
-
-      @media screen and (max-width: 1200px) {
-        max-width: 220px;
-        height: 44px;
-        font-size: 14px;
-      }
-
-      @media screen and (max-width: 1000px) {
-        max-width: 180px;
-        height: 40px;
-        font-size: 14px;
-      }
     }
   }
 
@@ -239,6 +241,10 @@
 }
 
 @media screen and (max-width: 1000px) {
+  .product__nav__wrapper {
+  padding-top: 20px;
+  max-width: 100%;
+}
   .product {
     padding: 0 20px;
   }

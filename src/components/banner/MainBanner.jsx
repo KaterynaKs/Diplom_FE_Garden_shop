@@ -1,7 +1,7 @@
 import React from 'react';
 import banner from '../../assets/images/banner.svg';
 import './MainBanner.scss';
-import { useNavigate } from 'react-router-dom'; // лучше использовать 'react-router-dom'
+import { useNavigate } from 'react-router-dom';
 
 const MainBanner = () => {
   const navigate = useNavigate();
@@ -21,7 +21,7 @@ const MainBanner = () => {
         </h1>
         <button
           className="main-banner__button"
-          onClick={() => navigate('/shoppingCart')}
+          onClick={() => navigate('cart')} 
         >
           Check out
         </button>

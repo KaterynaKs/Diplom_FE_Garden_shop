@@ -9,29 +9,23 @@ const DiscountForm = () => {
   const [submitted, setSubmitted] = useState(false);
 
   useEffect(() => {
-    // Очищаем localStorage при каждом обновлении страницы
-    localStorage.removeItem('discountName');
-    localStorage.removeItem('discountPhone');
-    localStorage.removeItem('discountEmail');
-    localStorage.removeItem('discountSubmitted');
-
-    // Если нужно сохранять только на текущую сессию, можно не восстанавливать данные
-    setName('');
-    setPhone('');
-    setEmail('');
-    setSubmitted(false);
-  }, []);
+  const isSubmitted = localStorage.getItem('discountSubmitted') === 'true';
+  setSubmitted(isSubmitted);
+}, []);
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
-    localStorage.setItem('discountName', name);
-    localStorage.setItem('discountPhone', phone);
-    localStorage.setItem('discountEmail', email);
-    localStorage.setItem('discountSubmitted', 'true');
+    // Сохраняем
+  localStorage.setItem('discountSubmitted', 'true');
+  localStorage.setItem('discountEligible', 'true');
 
-    setSubmitted(true);
-  };
+  localStorage.setItem('discountName', name);
+  localStorage.setItem('discountPhone', phone);
+  localStorage.setItem('discountEmail', email);
+
+  setSubmitted(true);
+};
 
   return (
     <section className='discount'>

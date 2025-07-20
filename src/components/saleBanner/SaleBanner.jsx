@@ -1,7 +1,8 @@
 import React, { useEffect, useMemo } from 'react';
 import './SaleBanner.scss';
 import { useDispatch, useSelector } from 'react-redux';
-import { fetchSaleProducts, toggleFavorite } from '../../store/features/saleSlice';
+import { fetchSaleProducts } from '../../store/features/saleSlice';
+import { toggleFavorite } from '../../store/features/favorites/favoritesProductSlice';
 import BasketIcon from "../../icons/BasketIcon";
 import HeartIcon from "../../icons/HeartIcon";
 import { useNavigate } from 'react-router';
@@ -9,9 +10,15 @@ import { addToCart } from "../../store/features/cartSlice";
 
 const SaleBanner = () => {
   const dispatch = useDispatch();
-  const { items: products, status, error, favorites } = useSelector((state) => state.sale);
+  const { items: products, status, error } = useSelector((state) => state.sale);
   const navigate = useNavigate();
   const cartItems = useSelector((state) => state.cart.items);
+  const favoriteItems = useSelector((state) => state.favorites.items);
+
+  const handleToggleFavorite = (product) => {
+    dispatch(toggleFavorite(product));
+    console.log(`Состояние избранного для "${product.title}" изменено!`);
+  }
 
   //получение товаров со скидкой
   useEffect(() => {
@@ -20,27 +27,18 @@ const SaleBanner = () => {
     }
   }, [dispatch, status]);
 
-
   //продукты, у которых есть discount_price
   const discountedProducts = useMemo(() => {
     const filtered = products.filter(
-      (product) => 
+      (product) =>
         product.discount_price !== null && product.discount_price !== undefined
     );
     return filtered.sort(() => 0.5 - Math.random()).slice(0, 4);
   }, [products]);
 
-
-  //добавляет или убирает товар из избранногo
-  const handleToggleFavorite = (product) => {
-      dispatch(toggleFavorite(product));
-      console.log(`Состояние избранного для "${product.title}" изменено!`);
-  }
-
   //добавляет товар в корзину cartSlice
   const handleAddToCart = (product) => {
     dispatch(addToCart(product));
-    console.log(`Товар "${product.title}" добавлен в корзину!`, cartItems); 
   };
 
   //находится ли товар в избранном или в корзине
@@ -60,14 +58,14 @@ const SaleBanner = () => {
         </button>
       </div>
 
-        {/*Рендер карточек со скидкой*/}
+      {/*Рендер карточек со скидкой*/}
       <div className="sale__grid">
         {discountedProducts.map((product) => {
           const discountPercent = Math.round(
             ((product.price - product.discount_price) / product.price) * 100
           );
-
-          const isFavorite = favorites.some((item) => item.id === product.id);
+          
+          const isFavorite = favoriteItems.some((item) => item.id === product.id);
           const isInCart = cartItems.some((item) => item.id === product.id);
 
           return (
@@ -76,33 +74,39 @@ const SaleBanner = () => {
                 className="sale__image"
                 style={{
                   backgroundImage: product.image
-                  ? `url(http://localhost:3333${product.image})`
-                  : 'none'
+                    ? `url(http://localhost:3333${product.image})`
+                    : 'none'
                 }}
                 onClick={() => navigate(`/products/${product.id}`)}
-                
+
               >
                 <span className="discount-label">-{discountPercent}%</span>
 
                 <div
                   className={`sale__image__icon--heart ${isFavorite ? 'active' : ''}`}
-                  onClick={() => handleToggleFavorite(product)}
+                  onClick={(e) => {
+                     e.stopPropagation(); // не даём всплыть sale__img
+                     handleToggleFavorite(product);
+                  }}
                 >
                   <HeartIcon />
                 </div>
-                
+
                 <div
-                  className={`sale__image__icon--bag ${isInCart ? 'active' : ''}`} 
-                  onClick={() => handleAddToCart(product)}
+                  className={`sale__image__icon--bag ${isInCart ? 'active' : ''}`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    handleAddToCart(product);
+                  }}
                 >
                   <BasketIcon />
                 </div>
-                </div>
+              </div>
 
               <div className="sale__title-secondary">{product.title}</div>
               <div className="sale__price-block">
-                <span className="sale__price-discounted">${product.discount_price.toFixed(2)}</span>
-                <span className="sale__price-original">${product.price.toFixed(2)}</span>
+                <span className="sale__price-discounted">${Math.round(product.discount_price)}</span>
+                <span className="sale__price-original">${Math.round(product.price)}</span>
               </div>
             </div>
           );
