@@ -70,12 +70,12 @@ const ProductByProducts = () => {
       </div>
 
       <div className="product__container">
-        <div className="product__image-block"> 
+        <div className="product__image-block">
           <img
             src={`http://localhost:3333${product.image}`}
             alt={product.title}
             className="product__image"
-            //////
+          //////
           />
         </div>
 
@@ -94,13 +94,15 @@ const ProductByProducts = () => {
             <div className="product__price-info">
               {product.discount_price ? (
                 <>
-                  <span className="product__price-new">${product.discount_price.toFixed(2)}</span>
-                  <span className="product__price-old">${product.price.toFixed(2)}</span>
-                  <div className="product__price-oldes">
-                    <span className="discount-label">
-                      -{discountPercent || 0}%
-                    </span>
+                  <div className="product__price-new">${product.discount_price.toFixed(2)}</div>
+
+                  <div className="product__price-old-wrapper">
+                    <span className="product__price-old">${product.price.toFixed(2)}</span>
                   </div>
+                  <span className="discount-label">
+                    -{discountPercent || 0}%
+                  </span>
+
                 </>
               ) : (
                 <span className="product__price-original">
