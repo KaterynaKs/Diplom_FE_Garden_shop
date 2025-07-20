@@ -25,7 +25,7 @@ const ProductByProducts = () => {
   const isFavorite = favoriteItems.some((item) => item.id === product.id);
 
   //добавляет или удаляет
-  const handleToggleFavorite = (product) => {
+  const handleToggleFavorite = (product) => { 
     dispatch(toggleFavorite(product));
     console.log(`Состояние избранного для "${product.title}" изменено!`);
   }
@@ -66,7 +66,7 @@ const ProductByProducts = () => {
           <span className="product__connector__line"></span>
           <button className="back-link" onClick={() => navigate("/categories")}>Categories</button>
           <span className="product__connector__line"></span>
-          <button className="back-link" onClick={() => navigate("/products")}>Tools and equipment</button>
+          <button className="back-link" onClick={() => navigate(`/categories/${product.categoryId}`)}>Tools and equipment</button>
           <span className="product__connector__line"></span>
           <button className="back-link" disabled>{product.title}</button>
         </div>
