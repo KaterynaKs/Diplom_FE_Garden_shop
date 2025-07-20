@@ -8,7 +8,7 @@ const Categories = () => {
   const navigate = useNavigate(); // инициализация навигатора
 
   return (
-    <div className="category__container__wraper">
+    <div className="category__container__wraper container">
       <div className="category__nav">
         <button
           className="back-link"
