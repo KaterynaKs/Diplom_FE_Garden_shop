@@ -1,14 +1,7 @@
 .product-filter {
   display: flex;
-  align-items: center;
   gap: 40px;
   padding-bottom: 40px;
-  font-family: Montserrat;
-  font-weight: 600;
-  font-style: SemiBold;
-  font-size: 20px;
-  line-height: 130%;
-  letter-spacing: 0%;
   align-items: center;
   flex-wrap: wrap;
 
@@ -49,8 +42,6 @@
       -webkit-appearance: none;
       margin: 0;
     }
-
-    // -moz-appearance: textfield; // Firefox
   }
 }
 
@@ -95,7 +86,7 @@
 }
   select {
     position: relative;
-  z-index: 1000;
+    z-index: 1000;
     margin-left: 16px;
     height: 36px;
     padding: 0 12px;
