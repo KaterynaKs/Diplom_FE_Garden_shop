@@ -170,8 +170,10 @@
     gap: 20px;
 
     .product__quantity-block {
-      max-width: 210px;
+      //max-width: 210px;
       flex-shrink: 0;
+
+       width: clamp(120px, 18vw, 210px); // адаптивная ширина
     }
 
     .primary-button {
