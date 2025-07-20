@@ -6,8 +6,6 @@
 .product__nav {
     display: flex;
     align-items: center;
-    gap: 0;
-    //padding-bottom: 40px;
   }
 
   .product__connector__line {
@@ -184,9 +182,7 @@
     gap: 20px;
 
     .product__quantity-block {
-      //max-width: 210px;
       flex-shrink: 0;
-
       width: clamp(120px, 18vw, 210px); // адаптивная ширина
     }
 
@@ -211,7 +207,7 @@
 
     p {
       font-size: clamp(14px, 1.6vw, 16px);
-      color: var(--primary-text-color);
+      color: var(--gray-text-color);
       margin: 0;
       max-height: clamp(160px, 18vw, 227px);
       height: 100%;
@@ -225,7 +221,7 @@
       display: inline-flex;
       font-family: 'Montserrat', sans-serif;
       font-weight: 400;
-      box-shadow: 0 2px 0 0 var(--color-divider);
+      box-shadow: 0 1.5px 0 0 var(--primary-text-color);
       margin-top: 20px;
       background: none;
       border: none;
@@ -242,10 +238,14 @@
 
 @media screen and (max-width: 1000px) {
   .product__nav__wrapper {
-  padding-top: 20px;
+  padding: 20px 0;
   max-width: 100%;
 }
   .product {
     padding: 0 20px;
+
+    &__container {   
+    gap: 20px;
+    }
   }
 }

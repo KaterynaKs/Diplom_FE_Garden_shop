@@ -14,41 +14,46 @@ const ProductByProducts = () => {
   const { productId } = useParams();
 
   //берёт товар, статус загрузки и ошибку из Redux-хранилища.
-  const { item: product, status, error } = useSelector((state) => state.product);
+  const { item: product, status, error } = useSelector((state) => state.product);  
 
-  //
-  const [quantity, setQuantity] = useState(1);
-  const cartItems = useSelector((state) => state.cart.items);
+  //добавляет или удаляет
+  const handleToggleFavorite = (product) => {
+    dispatch(toggleFavorite(product));
+    console.log(`Состояние избранного для "${product.title}" изменено!`);
+  }
 
   //есть ли товар в избранном
   const favoriteItems = useSelector((state) => state.favorites.items);
   const isFavorite = favoriteItems.some((item) => item.id === product.id);
 
-  //добавляет или удаляет
-  const handleToggleFavorite = (product) => { 
-    dispatch(toggleFavorite(product));
-    console.log(`Состояние избранного для "${product.title}" изменено!`);
-  }
-
-  //Загружает товар
+  //загружает товар
   useEffect(() => {
     if (productId) {
       dispatch(fetchProductById(productId));
     }
   }, [dispatch, productId]);
 
-  //
+  const [quantity, setQuantity] = useState(1);
+
+  //счётчик
   const handleQuantityChange = (newQuantity) => {
     if (newQuantity >= 1) {
       setQuantity(newQuantity);
     }
   };
 
-  // 
+  //добавление в корзину
   const handleAddToCart = (product) => {
     dispatch(addToCart(product));
   };
 
+  //вызов текста
+  const [isExpanded, setIsExpanded] = useState(false);
+  const toggleReadMore = () => {
+    setIsExpanded(!isExpanded);
+  };
+
+  //рендер
   if (status === "loading") return <p>Loading...</p>;
   if (status === "failed") return <p>Error: {error}</p>;
   if (!product) return null;
@@ -57,7 +62,7 @@ const ProductByProducts = () => {
   const discountPercent = product.discount_price
     ? Math.round(((product.price - product.discount_price) / product.price) * 100)
     : null;
-
+  
   return (
     <section className="product">
       <div className="product__nav__wrapper">
@@ -129,9 +134,16 @@ const ProductByProducts = () => {
           </div>
 
           <div className="product__description">
-            <h3>Description</h3>
-            <p>{product.description}</p>
-            <span className="product__read-more">Read more</span>
+            <h3>Description</h3>            
+            <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
+              {product.description}
+            </p>
+            <span
+              className="product__read-more"
+              onClick={toggleReadMore}
+            >
+              {isExpanded ? 'Hide' : 'Read more'}
+            </span>
           </div>
         </div>
       </div>
