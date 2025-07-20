@@ -63,8 +63,11 @@ const ProductByProducts = () => {
       <div className="product__nav__wrapper">
         <div className="product__nav">
           <button className="back-link" onClick={() => navigate("/")}>Main page</button>
+          <span className="product__connector__line"></span>
           <button className="back-link" onClick={() => navigate("/categories")}>Categories</button>
+          <span className="product__connector__line"></span>
           <button className="back-link" onClick={() => navigate("/products")}>Tools and equipment</button>
+          <span className="product__connector__line"></span>
           <button className="back-link" disabled>{product.title}</button>
         </div>
       </div>
