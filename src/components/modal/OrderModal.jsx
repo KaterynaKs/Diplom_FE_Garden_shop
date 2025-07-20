@@ -4,6 +4,7 @@ import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { closeModal } from "../../store/features/modalSlice";
 import { clearCart } from "../../store/features/cartSlice";
+import CloseIcon from "../../icons/CloseIcon";
 import './orderModal.scss';
 
 const OrderModal = () => {
@@ -19,7 +20,7 @@ const OrderModal = () => {
   return (
     <div className="global-overlay" onClick={handleClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button onClick={handleClose}>×</button>
+        <button onClick={handleClose}><CloseIcon /></button>
         <h2>Congratulations!</h2>
         <p>Your order has been successfully placed on the website.</p>
         <p>A manager will contact you shortly to confirm your order.</p>
