@@ -87,57 +87,71 @@ const ProductByProducts = () => {
           />
         </div>
 
-<div className="product__info-wrapper">
-        <div className="product__info">
-          <div className="product__header">
-            <h2 className="product__title">{product.title}</h2>
-            <div
-              className={`product__image__icon--heart ${isFavorite ? 'active' : ''}`}
-              onClick={() => handleToggleFavorite(product)}
-            >
-              <HeartIcon />
-            </div>
-          </div>
-
-          <div className="product__price-row">
-            <div className="product__price-info">
-              {product.discount_price ? (
-                <>
-                  <div className="product__price-new">${product.discount_price.toFixed(2)}</div>
-
-                  <div className="product__price-old-wrapper">
-                    <span className="product__price-old">${product.price.toFixed(2)}</span>
-                  </div>
-                  <span className="discount-label">
-                    -{discountPercent || 0}%
-                  </span>
-
-                </>
-              ) : (
-                <span className="product__price-original">
-                  ${product.price.toFixed(2)}
-                </span>
-              )}
-            </div>
-          </div>
-
-          <div className="product__purchase-row">
-            <div className="product__quantity-block">
-              <Quantity value={quantity} onChange={handleQuantityChange} />
-            </div>
-            <div className="product__button-wrapper">
-              <button
-                type="button"
-                className="primary-button"
-                onClick={() => handleAddToCart(product)}
+        <div className="product__info-wrapper">
+          <div className="product__info">
+            <div className="product__header">
+              <h2 className="product__title">{product.title}</h2>
+              <div
+                className={`product__image__icon--heart ${isFavorite ? 'active' : ''}`}
+                onClick={() => handleToggleFavorite(product)}
               >
-                Add to cart
-              </button>
+                <HeartIcon />
+              </div>
             </div>
+
+            <div className="product__price-row">
+              <div className="product__price-info">
+                {product.discount_price ? (
+                  <>
+                    <div className="product__price-new">${product.discount_price.toFixed(2)}</div>
+
+                    <div className="product__price-old-wrapper">
+                      <span className="product__price-old">${product.price.toFixed(2)}</span>
+                    </div>
+                    <span className="discount-label">
+                      -{discountPercent || 0}%
+                    </span>
+
+                  </>
+                ) : (
+                  <span className="product__price-original">
+                    ${product.price.toFixed(2)}
+                  </span>
+                )}
+              </div>
+            </div>
+
+            <div className="product__purchase-row">
+              <div className="product__quantity-block">
+                <Quantity value={quantity} onChange={handleQuantityChange} />
+              </div>
+              <div className="product__button-wrapper">
+                <button
+                  type="button"
+                  className="primary-button"
+                  onClick={() => handleAddToCart(product)}
+                >
+                  Add to cart
+                </button>
+              </div>
+            </div>
+          </div>
+                 {/* для 1440px */}
+          <div className="product__description--two">
+            <h3>Description</h3>
+            <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
+              {product.description}
+            </p>
+            <span
+              className="product__read-more"
+              onClick={toggleReadMore}
+            >
+              {isExpanded ? 'Hide' : 'Read more'}
+            </span>
           </div>
         </div>
-
-        <div className="product__description">
+                {/* для 768px */}
+        <div className="product__description--one">
           <h3>Description</h3>
           <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
             {product.description}
@@ -148,7 +162,6 @@ const ProductByProducts = () => {
           >
             {isExpanded ? 'Hide' : 'Read more'}
           </span>
-        </div>
         </div>
       </div>
     </section>
