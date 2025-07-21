@@ -4,15 +4,15 @@
 }
 
 .product__nav {
-    display: flex;
-    align-items: center;
-  }
+  display: flex;
+  align-items: center;
+}
 
-  .product__connector__line {
-    width: 16px;
-    height: 1px;
-    background-color: var(--color-divider);
-  }
+.product__connector__line {
+  width: 16px;
+  height: 1px;
+  background-color: var(--color-divider);
+}
 
 .product {
   padding: 0 40px;
@@ -51,7 +51,7 @@
       max-width: 100%;
       object-fit: contain;
       display: block;
-      
+
     }
   }
 
@@ -180,18 +180,24 @@
   .product__purchase-row {
     display: flex;
     align-items: center;
-    gap: 20px;
+    gap: 32px;
 
     .product__quantity-block {
+      background-color: var(--color-write);
       flex-shrink: 0;
       width: clamp(120px, 18vw, 210px); // адаптивная ширина
     }
 
-    .primary-button {
+    .product__button-wrapper {
       width: 100%;
-      max-width: 260px;
-      height: 48px;
-      font-size: 16px;
+      max-width: 330px;
+
+
+      .primary-button {
+        width: 100%;
+        height: 56px;
+        font-size: 20px;
+      }
     }
   }
 
@@ -239,14 +245,15 @@
 
 @media screen and (max-width: 1000px) {
   .product__nav__wrapper {
-  padding: 20px 0;
-  max-width: 100%;
-}
+    padding: 20px 0;
+    max-width: 100%;
+  }
+
   .product {
     padding: 0 20px;
 
-    &__container {   
-    gap: 20px;
+    &__container {
+      gap: 20px;
     }
   }
 }

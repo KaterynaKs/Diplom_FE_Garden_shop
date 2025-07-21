@@ -14,7 +14,7 @@ const ProductByProducts = () => {
   const { productId } = useParams();
 
   //берёт товар, статус загрузки и ошибку из Redux-хранилища.
-  const { item: product, status, error } = useSelector((state) => state.product);  
+  const { item: product, status, error } = useSelector((state) => state.product);
 
   //добавляет или удаляет
   const handleToggleFavorite = (product) => {
@@ -62,7 +62,7 @@ const ProductByProducts = () => {
   const discountPercent = product.discount_price
     ? Math.round(((product.price - product.discount_price) / product.price) * 100)
     : null;
-  
+
   return (
     <section className="product">
       <div className="product__nav__wrapper">
@@ -124,17 +124,19 @@ const ProductByProducts = () => {
             <div className="product__quantity-block">
               <Quantity value={quantity} onChange={handleQuantityChange} />
             </div>
-            <button
-              type="button"
-              className="primary-button"
-              onClick={() => handleAddToCart(product)}
-            >
-              Add to cart
-            </button>
+            <div className="product__button-wrapper">
+              <button
+                type="button"
+                className="primary-button"
+                onClick={() => handleAddToCart(product)}
+              >
+                Add to cart
+              </button>
+            </div>
           </div>
 
           <div className="product__description">
-            <h3>Description</h3>            
+            <h3>Description</h3>
             <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
               {product.description}
             </p>
