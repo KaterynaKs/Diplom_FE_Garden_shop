@@ -182,7 +182,7 @@
     align-items: center;
     gap: 32px;
 
-    .product__quantity-block {
+    .product__quantity {
       background-color: var(--color-write);
       flex-shrink: 0;
       width: clamp(120px, 18vw, 210px); // адаптивная ширина
@@ -190,8 +190,7 @@
 
     .product__button-wrapper {
       width: 100%;
-      max-width: 330px;
-
+      max-width: 332px;
 
       .primary-button {
         width: 100%;
@@ -257,3 +256,8 @@
     }
   }
 }
+
+.dark-mode .discount-label {
+    background-color: var(--color-green);
+    border: 1px solid var(--color-green);
+    }

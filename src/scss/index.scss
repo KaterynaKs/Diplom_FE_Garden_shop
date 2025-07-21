@@ -254,7 +254,7 @@ a {
 }
 
 .dark-mode .categories__line {
-  color: var(--text-home);    
+  color: var(--text-home);
 }
 
 .dark-mode .categories__button {
@@ -277,6 +277,7 @@ a {
 .dark-mode .sale__line {
   color: var(--text-home);
 }
+
 .dark-mode .sale__button {
   background-color: var(--dark-body);
 }
@@ -302,12 +303,25 @@ a {
 }
 
 .dark-mode .product__description,
-.dark-mode .product__read-more{
+.dark-mode .product__read-more {
   color: var(--text-home);
 }
 
+.dark-mode .primary-button {
+  &:hover {
+    background-color: var(--color-green);
+  }
 
+  &:active {
+    background-color: transparent;
+    border: 1px solid var(--color-green);
+  }
+}
 
+.dark-mode .discount-label {
+  background-color: var(--color-green);
+  border: 1px solid var(--color-green);
+}
 
 .visible-xs {
   display: none;
