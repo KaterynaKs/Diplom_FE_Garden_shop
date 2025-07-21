@@ -87,6 +87,7 @@ const ProductByProducts = () => {
           />
         </div>
 
+<div className="product__info-wrapper">
         <div className="product__info">
           <div className="product__header">
             <h2 className="product__title">{product.title}</h2>
@@ -134,19 +135,20 @@ const ProductByProducts = () => {
               </button>
             </div>
           </div>
+        </div>
 
-          <div className="product__description">
-            <h3>Description</h3>
-            <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
-              {product.description}
-            </p>
-            <span
-              className="product__read-more"
-              onClick={toggleReadMore}
-            >
-              {isExpanded ? 'Hide' : 'Read more'}
-            </span>
-          </div>
+        <div className="product__description">
+          <h3>Description</h3>
+          <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
+            {product.description}
+          </p>
+          <span
+            className="product__read-more"
+            onClick={toggleReadMore}
+          >
+            {isExpanded ? 'Hide' : 'Read more'}
+          </span>
+        </div>
         </div>
       </div>
     </section>

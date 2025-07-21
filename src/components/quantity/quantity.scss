@@ -2,7 +2,9 @@
 
 .quantity {
   display: flex;
+  align-self: flex-start;
   width: 100%;
+  min-width: 210px;
   height: 58px;
   border: 0.2px solid var(--color-divider);
   background-color: var(--color-write);
@@ -36,7 +38,7 @@
 
   &__input {
     text-align: center;
-    width: 100%;
+    width: 92px;
     padding: 0;
 
     border: none;
