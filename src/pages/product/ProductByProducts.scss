@@ -257,7 +257,33 @@
   }
 }
 
-.dark-mode .discount-label {
-    background-color: var(--color-green);
-    border: 1px solid var(--color-green);
-    }
+.dark-mode .product__title,
+.dark-mode .product__price-new {
+  color: var(--text-home);
+}
+
+.dark-mode .product__image__icon--heart {
+        svg {
+          fill: var(--dark-body);
+          stroke: var(--text-home);
+        }
+      &:hover svg {
+        fill: var(--primary-body-color);
+      }
+
+      &.active svg {
+        fill: var(--color-green);
+        stroke: var(--color-green);
+      }
+}
+
+.dark-mode .product__description {
+  h3 {
+    color: var(--text-home);
+  }
+}
+
+.dark-mode .product__read-more {
+  color: var(--text-home);
+  box-shadow: 0 1.5px 0 0 var(--text-home);
+}
