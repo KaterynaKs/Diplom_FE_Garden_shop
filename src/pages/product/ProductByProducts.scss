@@ -6,6 +6,10 @@
 .product__nav {
   display: flex;
   align-items: center;
+
+  .back-link-title {
+    
+  }
 }
 
 .product__connector__line {
@@ -289,5 +293,6 @@
 }
 
 .dark-mode .product__connector__line {
-  background-color: var(--dark-body);
+  background-color: var(--primary-body-color);
+  opacity: 0.6;
 }
