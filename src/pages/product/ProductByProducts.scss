@@ -11,7 +11,7 @@
 .product__connector__line {
   width: 16px;
   height: 1px;
-  background-color: var(--color-divider);
+  background-color: var(--primary-body-color);
 }
 
 .product {
@@ -286,4 +286,8 @@
 .dark-mode .product__read-more {
   color: var(--text-home);
   box-shadow: 0 1.5px 0 0 var(--text-home);
+}
+
+.dark-mode .product__connector__line {
+  background-color: var(--dark-body);
 }
