@@ -10,7 +10,7 @@
     align-items: center;    
     gap: 16px;
   }
-
+  
   &__price {
   display: flex;
   flex-direction: row;
@@ -50,12 +50,10 @@
   align-items: center;
   gap: 12px;
   cursor: pointer;
-  font-size: var(--size-xs);
   font-size: 20px;
 
   input[type="checkbox"] {
     appearance: none;
-    -webkit-appearance: none;
     width: 36px;
     height: 36px;
     border: 2px solid var(--color-divider);
@@ -86,17 +84,14 @@
 }
   select {
     position: relative;
-    z-index: 1000;
     margin-left: 16px;
     height: 36px;
     padding: 0 12px;
     border-radius: 6px;
     border: 2px solid var(--color-divider);
     display: inline-block;
-    font-size: var(--size-xs);
-    border-radius: 6px;
+    font-size: var(--size-xs);    
     cursor: pointer;
-    border: 1px solid var(--color-divider);
     background-color: var(--primary-body-color);
     line-height: var(--line-height-xs);
     white-space: nowrap;
@@ -106,8 +101,6 @@
 
   button {
     padding: 12px 24px;
-    // height: 36px;
-    // padding: 0 16px;
     background-color: var(--color-green);
     color: var(--primary-body-color);
     border: none;

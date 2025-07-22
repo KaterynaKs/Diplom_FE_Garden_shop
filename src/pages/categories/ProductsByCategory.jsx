@@ -35,7 +35,7 @@ function ProductsByCategory() {
   const favoriteItems = useSelector((state) => state.favorites.items);
 
   // Хук для отслеживания ширины экрана
-  const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 768px)" });
+  const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 700px)" });
 
   useEffect(() => {
     dispatch(fetchProductsByCategory(categoryId));
@@ -63,7 +63,7 @@ function ProductsByCategory() {
   return (
     <div className="categories-product container">
 
-      {/* Навигация — показывается только при ширине > 768px */}
+      {/* Навигация — показывается только при ширине > 700px */}
       {!isTabletOrSmaller && (
         <div className="categories-product__nav-wrapper">
           <div className="categories-product__nav">
@@ -113,9 +113,9 @@ function ProductsByCategory() {
                   <span className="discount-label">-{discountPercent}%</span>
                 )}
 
-                <button className="primary-button" onClick={() => handleAddToCart(prod)}>
+                {/* <button className="primary-button" onClick={() => handleAddToCart(prod)}>
                   Add to cart
-                </button>
+                </button> */}
 
                 <div
                   className={`product-card__image__icon--heart ${isFavorite ? "active" : ""}`}
