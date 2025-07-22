@@ -2,69 +2,78 @@
 
 .quantity {
   display: flex;
-  width: 100%;
+  align-items: center;
+  justify-content: center;
   height: 58px;
-  border: 0.2px solid var(--color-divider);
-  border-radius: 6px;
+  width: 100%;
+  gap: 0; // важно
 
   @include media(xs) {
     height: 48px;
   }
 
   &__button {
-    border: none;
+    width: 58px;
+    height: 58px;
+    box-sizing: border-box;
+    padding: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 58px;
-    background-color: transparent;
-    padding: 16px;
-    cursor: pointer;
-    flex-shrink: 0;
-    color: var(--gray-text-color);
-    transition: all ease .3s;
-
-    @include media(xs) {
-      width: 48px;
-    }
+    border: 1px solid var(--gray-text-color);
+    background-color: var(--color-write);
+    border-radius: 0; // обнуляешь тут, задаёшь только на плюс/минус
+    flex-shrink: 0; // не даёт флексу сжимать
 
     svg {
-      display: block;
+      width: 20px;
+      height: 20px;
+      stroke: var(--dark-body);
+    }
+
+    &:hover {
+      background-color: var(--color-write);
+    }
+
+    &--minus {
+      border-radius: 6px;
+      border-bottom-left-radius: 6px;
+    }
+
+    &--plus {
+      border-radius: 6px;
+      border-bottom-right-radius: 6px;
     }
   }
 
   &__input {
-    text-align: center;
     width: 100%;
-    padding: 0;
-
-    border: none;
-    box-shadow: inset 2px 0 var(--color-divider), inset -1px 0 var(--color-divider);
-    margin: 0;
-    color: var(--primary-text-color);
+    height: 58px;
+    border-top: 1px solid var(--gray-text-color);
+    border-bottom: 1px solid var(--gray-text-color);
+    border-left: none;
+    border-right: none;
+    background-color: var(--color-write);
+    text-align: center;
+    font-size: 20px;
     font-weight: 600;
-    font-size: var(--size-sm);
-    box-sizing: border-box;
-    background-color: transparent;
+    font-family: 'Montserrat', sans-serif;
+    color: var(--primary-text-color);
+    pointer-events: none;
   }
 }
 
-.dark-mode {
-  .quantity {
-    &::after {
-      border-color: var(--gray-text-color);
-    }
 
-    &__input {
-      color: var(--text-color-default);
-    }
 
-    &__button {
-      border-color: var(--gray-text-color);
 
-      &:hover {
-        border-color: var(--color-green);
-      }
-    }
-  }
+.dark-mode .quantity__input {
+  background-color: var(--dark-body);
+  color: var(--text-home);
+  border: 1px solid var(--color-write);
+}
+
+.dark-mode .quantity__button {
+  background-color: var(--dark-body);
+  color: var(--text-home);
+  border: 1px solid var(--color-write);
 }

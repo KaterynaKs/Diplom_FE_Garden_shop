@@ -39,7 +39,6 @@
         font-family: "Montserrat", sans-serif;
         font-weight: 700;
         font-size: clamp(65px, 6vw, 100px); 
-        line-height: 1.2;
         color: var(--secondary-text-color);
         max-width: clamp(800px, 80vw, 1100px); 
         word-break: break-word;
@@ -52,7 +51,6 @@
         color: var(--secondary-text-color);
         border: none;
         border-radius: 6px;
-        font-family: "Montserrat", sans-serif;
         cursor: pointer;
         transition: background-color 0.3s;
 

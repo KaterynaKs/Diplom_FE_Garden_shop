@@ -4,20 +4,22 @@
 }
 
 .product__nav {
-    display: flex;
-    align-items: center;
-    gap: 0;
-    //padding-bottom: 40px;
-  }
+  display: flex;
+  align-items: center;
 
-  .product__connector__line {
-    width: 16px;
-    height: 1px;
-    background-color: var(--color-divider, #DDDDDD);
+  .back-link-title {
+    color: var(--primary-text-color);
   }
+}
+
+.product__connector__line {
+  width: 16px;
+  height: 1px;
+  background-color: var(--color-divider);
+}
 
 .product {
-  padding: 0 40px;
+  padding: 0 40px 80px;
   background-color: var(--primary-body-color);
   font-family: 'Montserrat', sans-serif;
   max-width: 1440px;
@@ -27,22 +29,26 @@
     display: flex;
     flex-wrap: wrap;
     gap: 32px;
-    align-items: flex-start;
+    align-items: stretch;
     background-color: var(--primary-body-color);
     border-radius: 8px;
+    padding-bottom: 60px;
   }
 
   &__image-block {
-    flex: 1 1 clamp(360px, 50%, 780px); // <-- сжатие
+    order: 1;
+    flex: 1 1 clamp(360px, 50%, 780px);
     max-width: clamp(360px, 50%, 780px);
     max-width: 780px;
-    height: 594px;
-    min-height: 594px;
+    height: 578px;
+    min-height: 578px;
     background-color: var(--color-write);
     display: flex;
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
+    border-radius: 12px;
+    border: 1px solid var(--color-divider);
 
     .product__image {
       width: auto;
@@ -52,13 +58,19 @@
       object-fit: contain;
       display: block;
       border-radius: 12px;
-      border: 1px solid var(--color-divider);
     }
   }
 
-  &__info {
-    flex: 1 1 clamp(300px, 45%, 578px); // <-- сжатие
+  .product__info-wrapper {
+    order: 2;
+    flex: 1 1 clamp(300px, 45%, 578px);
     max-width: clamp(300px, 45%, 578px);
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+  }
+
+  &__info {
     object-fit: contain;
     display: flex;
     flex-direction: column;
@@ -72,7 +84,7 @@
 
     .product__title {
       padding-right: 40px;
-      font-size: clamp(28px, 2.8vw, 40px);
+      font-size: clamp(30px, 4vw, 40px);
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
       line-height: 1.2;
@@ -81,7 +93,7 @@
       overflow: hidden;
       text-overflow: ellipsis;
       display: -webkit-box;
-      -webkit-line-clamp: 2;
+      -webkit-line-clamp: 1;
       -webkit-box-orient: vertical;
       max-height: 100px;
     }
@@ -118,7 +130,7 @@
   }
 
   &__price-row {
-    margin-bottom: 32px;
+    padding-bottom: 40px;
     display: flex;
     align-items: center;
     min-height: 64px;
@@ -127,11 +139,11 @@
       position: relative;
       display: flex;
       align-items: flex-end;
-      gap: 16px;
+      gap: 20px;
     }
 
     .product__price-new {
-      font-size: clamp(40px, 4.2vw, 60px);
+      font-size: clamp(48px, 5vw, 64px);
       font-weight: 700;
       color: var(--primary-text-color);
       line-height: 1;
@@ -140,13 +152,15 @@
     .product__price-old-wrapper {
       display: flex;
       align-items: center;
+      font-weight: 700;
 
       .product__price-old {
-        font-size: clamp(24px, 2.6vw, 40px);
+        font-size: clamp(24px, 2.8vw, 40px);
         color: var(--gray-text-color);
         position: relative;
         text-decoration: none;
         line-height: 1;
+        font-weight: 500;
 
         &::after {
           content: "";
@@ -164,15 +178,15 @@
     .discount-label {
       position: absolute;
       top: 0;
-      right: -70px;
+      right: -80px;
       font-size: clamp(18px, 1.5vw, 20px);
       font-family: 'Montserrat', sans-serif;
       font-weight: 700;
-      padding: 4px 8px;
+      padding: 4px 12px;
     }
 
     .product__price-original {
-      font-size: 40px;
+      font-size: clamp(48px, 5vw, 64px);
       font-weight: 700;
       color: var(--primary-text-color);
     }
@@ -180,72 +194,374 @@
 
   .product__purchase-row {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 20px;
 
-    .product__quantity-block {
-      //max-width: 210px;
-      flex-shrink: 0;
+    .product__quantity {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      height: 50px;
 
-      width: clamp(120px, 18vw, 210px); // адаптивная ширина
+      flex-shrink: 0;
+      max-width: 210px;
     }
 
-    .primary-button {
+    .product__button-wrapper {
       width: 100%;
-      max-width: 260px;
-      height: 48px;
-      font-size: 16px;
+      max-width: 100%;
+
+      .primary-button {
+        width: 100%;
+        min-width: 316px;
+        height: 60px;
+        font-size: clamp(18px, 1.5vw, 20px);
+      }
     }
   }
 
-  &__description {
-    padding: 40px 0;
 
-    h3 {
-      font-size: clamp(14px, 1.6vw, 16px);
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 700;
-      color: var(--primary-text-color);
-      margin-bottom: 30px;
+  //768px и ниже
+  .description--one {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  //1440 до 768px из wrapper
+  .description--two {
+    display: none;
+  }
+
+  @media screen and (max-width: 768px) {
+    .product__description--one {
+      display: flex;
     }
 
-    p {
-      font-size: clamp(14px, 1.6vw, 16px);
-      color: var(--primary-text-color);
-      margin: 0;
-      max-height: clamp(160px, 18vw, 227px);
-      height: 100%;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      overflow: hidden;
-      text-overflow: ellipsis;
+    .product__description--two {
+      display: none;
+    }
+  }
+
+  @media screen and (min-width: 769px) {
+    .product__description--one {
+      display: none;
     }
 
-    .product__read-more {
-      display: inline-flex;
-      font-family: 'Montserrat', sans-serif;
-      font-weight: 400;
-      box-shadow: 0 2px 0 0 var(--color-divider);
-      margin-top: 20px;
-      background: none;
-      border: none;
-      color: var(--primary-text-color);
-      font-size: clamp(14px, 1.5vw, 16px);
-      cursor: pointer;
+    .product__description--two {
+      display: block;
+    }
+  }
+}
 
-      &:hover {
-        text-decoration: underline;
-      }
+.product__description--two,
+.product__description--one {
+  order: unset;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+
+  h3 {
+    font-size: clamp(10px, 1.4vw, 16px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    color: var(--primary-text-color);
+    width: 100%;
+  }
+
+  p {
+    font-size: clamp(10px, 1.4vw, 16px);
+    color: var(--gray-text-color);
+    margin-bottom: 10px;
+    max-height: clamp(160px, 18vw, 180px);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .product__read-more {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    box-shadow: 0 1.5px 0 0 var(--secondary-text-color);
+    margin-top: 10px;
+    background: none;
+    border: none;
+    color: var(--primary-text-color);
+    font-size: clamp(14px, 1.5vw, 16px);
+    cursor: pointer;
+    line-height: 1.6;
+
+    &:hover {
+      text-decoration: underline;
     }
   }
 }
 
 @media screen and (max-width: 1000px) {
   .product__nav__wrapper {
-  padding-top: 20px;
-  max-width: 100%;
-}
+    padding: 40px 0;
+    max-width: 100%;
+  }
+
   .product {
     padding: 0 20px;
+
+    &__container {
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    &__image-block {
+      height: 572px;
+      min-height: 572px;
+      width: 100%;
+    }
+
+    &__purchase-row {
+      flex-direction: row;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .product__price-info {
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      gap: 10px;
+    }
+
+    .product__price-new {
+      font-size: clamp(50px, 5vw, 64px);
+      font-weight: 700;
+      color: var(--primary-text-color);
+      line-height: 1;
+    }
+
+    .product__price-old {
+      font-size: clamp(26px, 3vw, 40px)
+    }
+
+    .discount-label {
+      position: absolute;
+      top: 0;
+      right: -70px;
+      font-size: clamp(18px, 1.5vw, 20px);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      padding: 4px 12px;
+    }
+
+    .product__price-original {
+      font-size: clamp(50px, 5vw, 64px);
+    }
+
+    .quantity {
+      min-width: 160px;
+      height: 58px;
+
+      &__button {
+        width: 46px;
+      }
+
+      &__input {
+        width: 70px;
+        font-size: clamp(14px, 2vw, 16px);
+      }
+    }
+
+    &__button-wrapper {
+      flex-grow: 1;
+      min-width: clamp(200px, 60%, 260px);
+      display: flex;
+      justify-content: flex-start;
+      margin-right: 20px;
+
+      .primary-button {
+        width: 100%;
+        font-size: clamp(18px, 2vw, 20px);
+        height: 48px;
+        margin-right: 20px;
+      }
+    }
+
+    &__description {
+      align-self: stretch;
+
+      p {
+        flex-shrink: 1;
+      }
+    }
   }
+}
+
+@media screen and (max-width: 768px) {
+  .product__nav__wrapper {
+    padding: 32px 0;
+  }
+
+  .product {
+    &__container {
+      gap: 20px;
+      //flex-wrap: wrap;
+      display: flex;
+      align-content: flex-start;
+    }
+
+    &__image-block {
+      flex: 1 1 clamp(300px, 48%, 100%);
+      height: 286px;
+      min-height: unset;
+      width: 100%;
+    }
+
+    .product__info-wrapper {
+      flex: 1 1 clamp(300px, 48%, 100%);
+      display: flex;
+      flex-direction: column;
+      flex-wrap: wrap;
+      width: 100%;
+      gap: 0;
+    }
+
+    &__info {}
+
+    &__purchase-row {
+      flex-direction: column;
+      padding-bottom: 20px;
+    }
+
+    .product__price-row {
+      .product__price-old {
+        font-size: clamp(16px, 5vw, 24px);
+      }
+
+      .product__price-original {
+        font-size: clamp(36px, 5vw, 46px);
+      }
+
+      .product__price-new {
+        font-size: clamp(36px, 5vw, 46px);
+      }
+
+      .discount-label {
+        top: -10px;
+        right: -70px;
+        font-size: clamp(18px, 1.5vw, 20px);
+        padding: 4px 12px;
+      }
+    }
+
+    .quantity {
+      min-width: 160px;
+      height: 52px;
+
+      &__button {
+        width: 58px;
+      }
+
+      &__input {
+        width: 85px;
+        font-size: clamp(18px, 2vw, 20px);
+      }
+    }
+
+    &__button-wrapper {
+      width: 100%;
+      max-width: 100%;
+      flex-grow: 1;
+      display: flex;
+      justify-content: flex-start;
+      padding-top: 10px;
+
+      .primary-button {
+        width: 100%;
+        font-size: clamp(16px, 2vw, 18px);
+        height: 46px;
+      }
+    }
+
+    &__description--one {
+      order: 3;
+      width: 100%;
+      padding-top: 0;
+      align-self: stretch;
+      display: flex;
+      flex-direction: column;
+
+      h3 {
+        margin-bottom: 12px;
+      }
+
+      p {
+        flex-shrink: 1;
+        max-height: clamp(120px, 18vw, 180px);
+      }
+
+      .product__read-more {
+        margin-top: 10px;
+      }
+    }
+  }
+}
+
+
+.dark-mode .product__nav__wrapper {
+  background-color: var(--dark-body); // при необходимости
+  color: var(--text-home);
+}
+
+.product__nav {
+  .back-link-title {
+    color: var(--text-home);
+  }
+}
+
+.dark-mode .product__image-block {
+  background-color: var(--dark-body)
+}
+
+.dark-mode .product__title,
+.dark-mode .product__price-new {
+  color: var(--text-home);
+}
+
+.dark-mode .product__image__icon--heart {
+  svg {
+    fill: var(--dark-body);
+    stroke: var(--text-home);
+  }
+
+  &:hover svg {
+    fill: var(--primary-body-color);
+  }
+
+  &.active svg {
+    fill: var(--color-green);
+    stroke: var(--color-green);
+  }
+}
+
+.dark-mode .product__description--two,
+.dark-mode .product__description--one {
+  h3 {
+    color: var(--text-home);
+  }
+}
+
+.dark-mode .product__read-more {
+  color: var(--text-home);
+  box-shadow: 0 1.5px 0 0 var(--text-home);
+}
+
+.dark-mode .product__connector__line {
+  background-color: var(--primary-body-color);
+  opacity: 0.6;
+}
+
+.dark-mode .product__quantity-block {
+  background-color: var(--dark-body);
 }
