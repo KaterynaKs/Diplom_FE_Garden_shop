@@ -1,0 +1,67 @@
+  .modal-card {
+    background-color: var(--color-green);
+    border-radius: 12px;
+    max-width: 580px;
+    width: 100%;
+    color: var(--secondary-text-color);
+    text-align: left;
+    margin: 0 20px;
+
+
+    .modal-card__image {
+      position: relative;
+
+
+      img {
+        width: 100%;
+      }
+
+      &__icon--heart {
+        position: absolute;
+        top: 18px;
+        right: 18px;
+
+        svg {
+          width: 100%;
+          height: 100%;
+          fill: var(--primary-body-color);
+          stroke: var(--secondary-body-color);
+          stroke-width: 2;
+          transition: fill 0.3s ease;
+        }
+
+        &:hover svg {
+          fill: var(--secondary-body-color);
+        }
+
+        &.active svg {
+          fill: var(--color-green);
+        }
+      }
+
+
+      .modal-card__discount-label {
+        position: absolute;
+        top: 20px;
+        left: 24px;
+        white-space: nowrap;
+
+      }
+    }
+
+    .modal-card__image__icon--heart {}
+  }
+
+
+
+
+  .price-wrapper {}
+
+  .new-price {}
+
+  .old-price {}
+
+
+  .product-description {}
+
+  .primary-button {}

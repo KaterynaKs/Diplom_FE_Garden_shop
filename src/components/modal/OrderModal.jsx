@@ -19,7 +19,7 @@ const OrderModal = () => {
 
   return (
     <div className="global-overlay" onClick={handleClose}>
-      <div className="modal" onClick={(e) => e.stopPropagation()}>
+      <div className="modal order-modal" onClick={(e) => e.stopPropagation()}>
         <button onClick={handleClose}><CloseModalIcon /></button>
         <h2>Congratulations!</h2>
         <p>Your order has been successfully placed on the website.</p>

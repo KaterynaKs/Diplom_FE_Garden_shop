@@ -72,7 +72,7 @@ dispatch(openOrderModal());
       <div className="basket__details">
         <div className="basket__items">
           {cartItems.map((item) => {
-            const finalPrice = item.discont_price || item.price;
+            const finalPrice = item.discount_price || item.price;
             return (
               <div className="basket__item" key={item.id}>
                 <div className="basket-cart">
@@ -101,7 +101,7 @@ dispatch(openOrderModal());
                           ${finalPrice * item.quantity}
                         </div>
 
-                        {item.discont_price && (
+                        {item.discount_price && (
                           <div className="basket-cart__compare-price">
                             <s>${item.price * item.quantity}</s>
                           </div>
