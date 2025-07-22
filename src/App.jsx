@@ -10,6 +10,7 @@ import ProductByProducts from "./pages/product/ProductByProducts";
 import AllProduct from "./pages/allProduct/AllProduct";
 import SaleProduct from "./pages/saleProduct/SaleProduct";
 import Favorites from "./pages/favorites/Favorites"
+import ProductModal from "./components/modal/ProductModal.jsx";
 
 function App() {
   return (
@@ -28,7 +29,7 @@ function App() {
           <Route path="*" element={<NotFoundBlock />} />
           </Route>
         </Routes>
-      
+      <ProductModal />
     </>
   );
 }
