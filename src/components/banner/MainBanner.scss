@@ -36,11 +36,9 @@
       margin: 0 auto;
 
       h1 {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 700;
         font-size: clamp(65px, 6vw, 100px); 
         color: var(--secondary-text-color);
-        max-width: clamp(800px, 80vw, 1100px); 
+        //max-width: clamp(800px, 80vw, 1100px); 
         word-break: break-word;
       }
 
@@ -75,9 +73,8 @@
 }
 
 @media (max-width: 360px) {
-  .main-banner__grid h1 {
-    //font-size: clamp(30px, 5vw, 35px); 
-    max-width: 90%;
+  .main-banner__grid h1 { 
+    
   }
 
   .main-banner__grid button {
