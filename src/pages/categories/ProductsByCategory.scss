@@ -7,6 +7,10 @@
   background-color: var(--primary-body-color);
   box-sizing: border-box;
   padding-top: 40px;
+
+  @include media(sm) {
+    padding-top: 32px;
+  }
  
   &__nav-wrapper {
     width: 100%;
@@ -32,25 +36,8 @@
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
     gap: 32px;
-    // justify-content: start;
-  //   grid-template-columns: repeat(1, 320px);
-
-  // @media (min-width: 480px) {
-  //   grid-template-columns: repeat(2, 210px);
-  // }
-
-  // @media (min-width: 768px) {
-  //   grid-template-columns: repeat(2, 354px);
-  // }
-
-  // @media (min-width: 1000px) {
-  //   grid-template-columns: repeat(4, 225px);
-  // }
-
-  // @media (min-width: 1440px) {
-  //   grid-template-columns: repeat(4, 316px);
-  // }
-     
+    justify-content: start;
+       
     .product-card {
       background-color: var(--secondary-text-color);
       border: 1px solid var(--color-divider);
@@ -59,18 +46,31 @@
       display: flex;
       flex-direction: column;
       width: 100%;
-      max-width: 300px;
- 
+      h2 {
+      font-size: 64px;
+
+
+      @include media(sm) {
+        font-size: 58px;
+      }
+
+      @include media(xs) {
+        font-size: 56px;
+      }
+
+      @include media(xxs) {
+        font-size: 40px;
+      }
+    }
+      
       .product-card__image {
         position: relative;
-        // width: 100%;
-        // max-width: 316px;
-        // height: 100%;
+        width: 100%;
+        height: 284px; 
  
         img {
           width: 100%;
-          height: 100%;
-          height: 284px;
+          height: 100%;          
           object-fit: cover;
           display: block;
           border-bottom: 1px solid var(--color-divider);
@@ -81,6 +81,15 @@
           bottom: 12px;
           left: 12px;
           padding: 16px 32px;
+
+          @include media (xs) {
+        padding: 12px 52px;
+
+      }
+
+      @include media (xxs) {
+        padding: 10px 48px;
+      }
         }
  
         .discount-label {
@@ -132,27 +141,50 @@
       }
  
       .product-card__info {
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        flex-grow: 1;
+    
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+        // display: flex;
+        // flex-direction: column;
+        // justify-content: space-between;
+        // flex-grow: 1;
  
-        .product-card__title {           
+        .product-card__title {    
+          margin: 0;       
           padding: 20px 32px 16px 32px;          
           overflow: hidden;
+
+          @include media(sm) {
+      font-size: 32px;
+      // line-height: var(--line-height-sm);
+    }
+
+    @include media(xs) {
+      font-size: 28px;
+    }
         }
  
         .product-card__price {
           margin: 0;
           padding-bottom: 32px;
+          font-size: 40px;
+
+          @include media(sm) {
+      font-size: 32px;
+      // line-height: var(--line-height-sm);
+    }
+
+    @include media(xs) {
+      font-size: 28px;
+    }
  
           .old-price {
             text-decoration: line-through;
             color: var(--gray-text-color);
             font-size: 20px;
             padding-left: 32px;
-            padding-bottom: 16px;
-            
+            padding-bottom: 16px;            
           }
  
           .new-price,

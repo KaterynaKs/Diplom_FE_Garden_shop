@@ -69,12 +69,12 @@ function Favorites() {
               Categories
             </button>
             <span className="categories-product__connector__line"></span>
-            <button className="back-link">Favorites</button>
+            <button className="back-link">Liked products</button>
           </div>
         </div>
       )}
 
-      <h2>Favorites</h2>
+      <h2>Liked products</h2>
 
       {/* Фильтр */}
       <div className="category-product__filter">

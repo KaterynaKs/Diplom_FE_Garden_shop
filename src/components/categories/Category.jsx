@@ -6,7 +6,6 @@ import "./Category.scss";
 import "../../scss/index.scss";
 import Sceleton from "../sceletons/SceletonCategory";
 
-
  function Category() {
 
   const dispatch = useDispatch();
@@ -25,10 +24,6 @@ import Sceleton from "../sceletons/SceletonCategory";
         {status === 'loading' ? (
 
           [...new Array(5)].map((_, index) => <Sceleton key={index} />)
-
-
-            /*   ...spread превращает пустой массив из слотов в обычный массив из undefined, который можно перебирать. 
-          */
 
         ) : (
           categories.map((cat) => (
