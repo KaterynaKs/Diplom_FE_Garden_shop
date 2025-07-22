@@ -5,8 +5,12 @@
   align-items: center;
   justify-content: center;
   height: 58px;
-  max-width: 210px;
+  width: 100%;
   gap: 0; // важно
+
+  @include media(xs) {
+    height: 48px;
+  }
 
   &__button {
     width: 58px;
@@ -62,30 +66,14 @@
 
 
 
-.dark-mode {
-  .quantity {
-    &::after {
-      border-color: var(--gray-text-color);
-    }
+.dark-mode .quantity__input {
+  background-color: var(--dark-body);
+  color: var(--text-home);
+  border: 1px solid var(--color-write);
+}
 
-    svg {
-      color: var(--color-write)
-    }
-
-    &__input {
-      color: var(--text-color-default);
-    }
-
-    &__button {
-      border-color: var(--gray-text-color);
-
-      &:hover {
-        border-color: var(--color-green);
-
-        @include media(xs) {
-          height: 48px;
-        }
-      }
-    }
-  }
+.dark-mode .quantity__button {
+  background-color: var(--dark-body);
+  color: var(--text-home);
+  border: 1px solid var(--color-write);
 }
