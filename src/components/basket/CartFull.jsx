@@ -5,7 +5,6 @@ import { removeFromCart, updateQuantity } from "../../store/features/cartSlice";
 import { Link } from "react-router-dom";
 import Quantity from "../quantity/Quantity";
 import CloseIcon from "../../icons/CloseIcon";
-import CartOrderForm from "./CartOrderForm";
 import "./cartFull.scss";
 import { closeModal, openOrderModal } from "../../store/features/modalSlice";
 
@@ -35,7 +34,7 @@ const CartFull = () => {
       phone,
       email,
       items: cartItems,
-      total: totalPrice,
+      total: Number(totalPrice),
       date: new Date().toISOString()
     };
 
@@ -46,8 +45,7 @@ const CartFull = () => {
       localStorage.removeItem("discountEligible");
     }
 
-    // Открываем модалку на 2 секунды и перенаправляем
-    dispatch(openOrderModal());
+     dispatch(openOrderModal());
 
   }
 
@@ -60,7 +58,9 @@ const CartFull = () => {
   };
 
   const rawTotal = cartItems.reduce((sum, item) => {
-    const price = item.discont_price || item.price;
+
+    const price = item.discount_price || item.price;
+
     return sum + price * item.quantity;
   }, 0);
 
@@ -69,6 +69,7 @@ const CartFull = () => {
 
   // Итоговая сумма: со скидкой или без
   const totalPrice = hasDiscount
+
     ? +(rawTotal * 0.95).toFixed(2)
     : +rawTotal.toFixed(2);
 

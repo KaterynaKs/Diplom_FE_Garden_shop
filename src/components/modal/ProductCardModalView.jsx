@@ -6,14 +6,12 @@ import ProductModal from "./ProductModal";
 import HeartIcon from "../../icons/HeartIcon";
 import CloseModalIcon from "../../icons/CloseModalIcon";
 import SaleBanner from "../saleBanner/SaleBanner";
-import FavoriteIcon from "../favorites/FavoriteIcon";
-/* import { addToCart } from "../../store/features/cartSlice";
- */
+import FavoriteIcon from "../favorites/FavoriteIcon"; 
 
 const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
   const discountedProduct = {
     ...product,
-    discount_price: Number((product.price * 0.5).toFixed(2)),
+    discount_price: Number((product.price * 0.5).toFixed(2))
   };
 
   const dispatch = useDispatch();
@@ -31,9 +29,6 @@ const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
     console.log(`Состояние избранного для "${product.title}" изменено!`);
   };
 
-  const discountPercent = Math.round(
-    ((product.price - product.discount_price) / product.price) * 100
-  );
 
   return (
     <>
@@ -67,7 +62,7 @@ const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
           <div className="modal__title">{product.title}</div>
           <div className="sale__price-block">
             <span className="sale__price-discount">
-              ${product.discount_price.toFixed(2)}
+              ${product.discount_price?.toFixed(2)}
             </span>
             <span className="sale__price-original">
               ${product.price.toFixed(2)}
