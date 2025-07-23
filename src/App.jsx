@@ -12,10 +12,15 @@ import SaleProduct from "./pages/saleProduct/SaleProduct";
 import Favorites from "./pages/favorites/Favorites"
 import FavoritesSync from "./components/helpers/FavoritesSync.jsx";
 
+import ProductModal from "./components/modal/ProductModal.jsx";
+import CartSync from "./components/helpers/CartSync.jsx";
+
+
 function App() {
   return (
     <>   
     <FavoritesSync/>
+    <CartSync />
         <Routes>
           <Route path="/" element={<Layout/>} >
           <Route index element={<Home />} /> {/* main page in Layout */}
@@ -30,7 +35,7 @@ function App() {
           <Route path="*" element={<NotFoundBlock />} />
           </Route>
         </Routes>
-      
+      <ProductModal />
     </>
   );
 }

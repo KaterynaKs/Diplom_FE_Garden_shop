@@ -487,6 +487,7 @@ a {
   &:hover {
     background-color: var(--primary-text-color);
     border-color: var(--primary-text-color);
+    color: var(--secondary-text-color);
     transform: translate(-2px);
   }
 

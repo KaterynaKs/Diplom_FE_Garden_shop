@@ -23,7 +23,7 @@ const CounterBadge = ({ count }) => {
         overflow: "hidden",
         backgroundColor: "rgba(146, 161, 52, 1)",
         fontWeight: "500",
-      }}
+      }} 
     >
       {count}
     </span>
