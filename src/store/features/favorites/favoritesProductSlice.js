@@ -20,6 +20,8 @@ const favoritesProductSlice = createSlice({
         // Если нет в избранном, добавляем
         state.items.push(product);
       }
+
+      localStorage.setItem("favoriteItems", JSON.stringify(state.items))
     },
   },
 });

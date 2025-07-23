@@ -11,10 +11,12 @@ import AllProduct from "./pages/allProduct/AllProduct";
 import SaleProduct from "./pages/saleProduct/SaleProduct";
 import Favorites from "./pages/favorites/Favorites"
 import ProductModal from "./components/modal/ProductModal.jsx";
+import CartSync from "./components/helpers/CartSync.jsx";
 
 function App() {
   return (
     <>   
+    <CartSync />
         <Routes>
           <Route path="/" element={<Layout/>} >
           <Route index element={<Home />} /> {/* main page in Layout */}
