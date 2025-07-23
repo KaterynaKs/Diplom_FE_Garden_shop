@@ -111,12 +111,12 @@ function Favorites() {
                     <span className="discount-label">-{discountPercent}%</span>
                   )}
 
-                  <button
+                  {/* <button
                     className="primary-button"
                     onClick={() => handleAddToCart(prod)}
                   >
                     Add to cart
-                  </button>
+                  </button> */}
 
                   <div
                     className={`product-card__image__icon--heart ${

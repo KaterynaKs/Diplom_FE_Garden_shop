@@ -11,8 +11,9 @@ function HeartIcon({ isFavorite = false, className = "", onClick, ...props }) {
       height="41"
       viewBox="0 0 48 41"
       fill={isFavorite ? activeColor : "none"}
-      stroke={isFavorite ? activeColor : inactiveColor}
-      strokeWidth="2"
+      // stroke={isFavorite ? activeColor : inactiveColor}
+      strokeWidth="1.5"
+      stroke="currentColor"
       strokeLinecap="round"
       strokeLinejoin="round"
       xmlns="http://www.w3.org/2000/svg"
