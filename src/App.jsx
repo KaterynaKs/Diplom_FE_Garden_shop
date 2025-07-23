@@ -10,10 +10,12 @@ import ProductByProducts from "./pages/product/ProductByProducts";
 import AllProduct from "./pages/allProduct/AllProduct";
 import SaleProduct from "./pages/saleProduct/SaleProduct";
 import Favorites from "./pages/favorites/Favorites"
+import FavoritesSync from "./components/helpers/FavoritesSync.jsx";
 
 function App() {
   return (
     <>   
+    <FavoritesSync/>
         <Routes>
           <Route path="/" element={<Layout/>} >
           <Route index element={<Home />} /> {/* main page in Layout */}

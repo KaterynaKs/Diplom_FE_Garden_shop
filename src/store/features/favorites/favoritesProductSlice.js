@@ -1,7 +1,9 @@
 import { createSlice } from '@reduxjs/toolkit';
 
+
+const saveFavorite = localStorage.getItem('favorites')
 const initialState = {
-  items: [], // Массив для хранения избранных товаров
+  items: saveFavorite ? JSON.parse(saveFavorite) : [],
 };
 
 const favoritesProductSlice = createSlice({
@@ -20,6 +22,7 @@ const favoritesProductSlice = createSlice({
         // Если нет в избранном, добавляем
         state.items.push(product);
       }
+        localStorage.setItem('favorites', JSON.stringify(state.items))
     },
   },
 });

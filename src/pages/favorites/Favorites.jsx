@@ -2,7 +2,6 @@ import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
-
 import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
@@ -110,13 +109,6 @@ function Favorites() {
                   {discountPercent && discountPercent < 100 && (
                     <span className="discount-label">-{discountPercent}%</span>
                   )}
-
-                  {/* <button
-                    className="primary-button"
-                    onClick={() => handleAddToCart(prod)}
-                  >
-                    Add to cart
-                  </button> */}
 
                   <div
                     className={`product-card__image__icon--heart ${
