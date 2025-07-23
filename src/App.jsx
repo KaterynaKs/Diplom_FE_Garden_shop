@@ -14,6 +14,7 @@ import FavoritesSync from "./components/helpers/FavoritesSync.jsx";
 
 import ProductModal from "./components/modal/ProductModal.jsx";
 import CartSync from "./components/helpers/CartSync.jsx";
+import FavoritesSync from "./components/helpers/FavoritesSync.jsx";
 
 
 function App() {
