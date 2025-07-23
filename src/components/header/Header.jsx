@@ -69,7 +69,7 @@ const Header = () => {
 
     const discounted = {
       ...selected,
-      discount_price: Math.round(selected.price * 0.5),
+      discount_price:(selected.price * 0.5).toFixed(2),
     };
 
     // Сохраняем в localStorage

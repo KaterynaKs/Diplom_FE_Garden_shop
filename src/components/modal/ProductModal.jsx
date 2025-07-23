@@ -1,8 +1,8 @@
 import React from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { closeModal } from "../../store/features/modalSlice";
-import { addToCart } from "../../store/features/cartSlice";
-import ProductCardModalView from "../modal/ProductCardModalView";
+ import { addToCart } from "../../store/features/cartSlice";
+ import ProductCardModalView from "../modal/ProductCardModalView";
 import "./productModal.scss";
 
 const ProductModal = () => {
@@ -23,16 +23,11 @@ const ProductModal = () => {
   return (
     <div className="global-overlay" onClick={handleClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
-        <button className="modal__close" onClick={handleClose}>
-          ✖
-        </button>
-        <ProductCardModalView product={product} />
-        <button
-          className="primary-button"
-          onClick={handleAddToCart}
-        >
-          Добавить в корзину
-        </button>
+        
+        <ProductCardModalView product={product} 
+        onAddToCart={(product)=> dispatch(addToCart(product))}
+        onClose={() => dispatch(closeModal())}/>
+        
       </div>
     </div>
   );

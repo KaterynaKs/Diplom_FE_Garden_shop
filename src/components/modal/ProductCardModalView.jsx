@@ -1,27 +1,83 @@
 import React from "react";
+import "./productCardModalView.scss";
+import { useDispatch, useSelector } from "react-redux";
+import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
+import ProductModal from "./ProductModal";
+import HeartIcon from "../../icons/HeartIcon";
+import CloseModalIcon from "../../icons/CloseModalIcon";
+import SaleBanner from "../saleBanner/SaleBanner";
+import FavoriteIcon from "../favorites/FavoriteIcon"; 
 
-const ProductCardModalView = ({ product }) => {
-    console.log("product for Modal:", product);
-    
+const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
+  const discountedProduct = {
+    ...product,
+    discount_price: Number((product.price * 0.5).toFixed(2))
+  };
+
+  const dispatch = useDispatch();
+  const favorites = useSelector((state) => state.favorites.items);
+  const cartItems = useSelector((state) => state.cart.items);
   if (!product) return null;
 
+  const isFavorite = favorites.some((item) => item.id === product.id);
+
+  //добавляет или убирает товар из избранногo
+  const handleToggleFavorite = () => {
+    console.log("add to favorites:", discountedProduct);
+
+    dispatch(toggleFavorite(discountedProduct));
+    console.log(`Состояние избранного для "${product.title}" изменено!`);
+  };
+
+
   return (
-    <div className="product-card modal-version">
-      <img
-        src={`http://localhost:3333${product?.image || ""}`}
-        alt={product?.title || "Product"}
-        className="modal-product-image"
-      />
-      <h3>{product?.title}</h3>
-      <div className="price-wrapper">
-        <strong className="new-price">${product?.discount_price}</strong>
-        <span className="old-price">${product?.price}</span>
+    <>
+      <button className="modal__close" onClick={onClose}>
+        <CloseModalIcon />
+      </button>
+      <h3>50% discount on product of the day!</h3>
+      <div className="modal-card">
+        <div className="modal-card__image">
+          <img
+            src={`http://localhost:3333${product?.image || ""}`}
+            alt={product?.title || "Product"}
+          />
+          <span className="discount-label modal-card__discount-label">
+            -50%
+          </span>
+
+          <div
+            className="modal-card__image-icon-heart-wrapper"
+            onClick={handleToggleFavorite}
+          >
+            <HeartIcon
+              className={`modal-card__image__icon--heart  
+                ${isFavorite ? "active" : ""
+              }`}
+            />
+          </div>
+
+        </div>
+        <div className="modal-card__info">
+          <div className="modal__title">{product.title}</div>
+          <div className="sale__price-block">
+            <span className="sale__price-discount">
+              ${product.discount_price?.toFixed(2)}
+            </span>
+            <span className="sale__price-original">
+              ${product.price.toFixed(2)}
+            </span>
+          </div>
+        </div>
+      
       </div>
-      <span className="discount-label">-50%</span>
-      <p className="product-description">
-        {product?.description || "Описание недоступно"}
-      </p>
-    </div>
+        <button
+          className=" primary-button modal-card__primary-button"
+          onClick={() => onAddToCart(discountedProduct)}
+        >
+          Add to cart
+        </button>
+    </>
   );
 };
 
