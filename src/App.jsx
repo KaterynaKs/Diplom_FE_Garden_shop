@@ -11,10 +11,8 @@ import AllProduct from "./pages/allProduct/AllProduct";
 import SaleProduct from "./pages/saleProduct/SaleProduct";
 import Favorites from "./pages/favorites/Favorites"
 import FavoritesSync from "./components/helpers/FavoritesSync.jsx";
-
 import ProductModal from "./components/modal/ProductModal.jsx";
 import CartSync from "./components/helpers/CartSync.jsx";
-import FavoritesSync from "./components/helpers/FavoritesSync.jsx";
 
 
 function App() {
