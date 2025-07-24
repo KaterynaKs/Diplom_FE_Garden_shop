@@ -45,7 +45,7 @@ const CartFull = () => {
       localStorage.removeItem("discountEligible");
     }
 
-     dispatch(openOrderModal());
+    dispatch(openOrderModal());
 
   }
 
@@ -98,7 +98,13 @@ const CartFull = () => {
                   </div>
 
                   <div className="basket-cart__content">
-                    <h4 className="basket-cart__link">{item.title}</h4>
+                    <h4
+                      className="basket-cart__link"
+                      onClick={() => navigate(`/products/${item.id}`)}
+                      style={{ cursor: 'pointer' }}
+                    >
+                      {item.title}
+                    </h4>
                     <div className="basket-cart__quantity-summary">
                       <div className="basket-cart__quantity">
                         <Quantity

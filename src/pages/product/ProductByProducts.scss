@@ -337,13 +337,22 @@
     width: 100%;
   }
 
-  p {
+  p.product__text {
     font-size: 16px;
     color: var(--gray-text-color);
     margin-bottom: 10px;
     font-weight: 400;
     overflow: hidden;
     text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3; 
+    transition: all 0.3s ease;
+  }
+
+  p.product__text.expanded {
+    -webkit-line-clamp: unset;
+    display: block; 
   }
 
   .product__read-more {
