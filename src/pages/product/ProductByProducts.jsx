@@ -24,7 +24,7 @@ const ProductByProducts = () => {
 
   //есть ли товар в избранном
   const favoriteItems = useSelector((state) => state.favorites.items);
-  const isFavorite = favoriteItems.some((item) => item.id === product.id);
+  const isFavorite = favoriteItems.some((item) => item.id === product?.id);
 
   //загружает товар
   useEffect(() => {
@@ -73,6 +73,7 @@ const ProductByProducts = () => {
           <span className="product__connector__line"></span>
           <button className="back-link" onClick={() => navigate(`/categories/${product.categoryId}`)}>Tools and equipment</button>
           <span className="product__connector__line"></span>
+          <button className="back-link-title" disabled>{product?.title}</button>
           <button className="back-link--title" disabled>{product.title}</button>
         </div>
       </div>
@@ -90,8 +91,8 @@ const ProductByProducts = () => {
       <div className="product__container">
         <div className="product__image-block">
           <img
-            src={`http://localhost:3333${product.image}`}
-            alt={product.title}
+            src={`http://localhost:3333${product?.image}`}
+            alt={product?.title}
             className="product__image"
           />
           <span className="discount-label--one">
@@ -101,8 +102,8 @@ const ProductByProducts = () => {
 
         <div className="product__info-wrapper">
           <div className="product__info">
-            <div className="product__header--two">
-              <h2 className="product__title">{product.title}</h2>
+            <div className="product__header">
+              <h2 className="product__title">{product?.title}</h2>
               <div
                 className={`product__image__icon--heart ${isFavorite ? 'active' : ''}`}
                 onClick={() => handleToggleFavorite(product)}
@@ -113,12 +114,12 @@ const ProductByProducts = () => {
 
             <div className="product__price-row">
               <div className="product__price-info">
-                {product.discount_price ? (
+                {product?.discount_price ? (
                   <>
-                    <div className="product__price-new">${product.discount_price.toFixed(2)}</div>
+                    <div className="product__price-new">${product?.discount_price.toFixed(2)}</div>
 
                     <div className="product__price-old-wrapper">
-                      <span className="product__price-old">${product.price.toFixed(2)}</span>
+                      <span className="product__price-old">${product?.price.toFixed(2)}</span>
                     </div>
                     <span className="discount-label--two">
                       -{discountPercent || 0}%
@@ -126,7 +127,7 @@ const ProductByProducts = () => {
                   </>
                 ) : (
                   <span className="product__price-original">
-                    ${product.price.toFixed(2)}
+                    ${product?.price.toFixed(2)}
                   </span>
                 )}
               </div>
@@ -165,7 +166,7 @@ const ProductByProducts = () => {
         <div className="product__description--one">
           <h3>Description</h3>
           <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
-            {product.description}
+            {product?.description}
           </p>
           <span
             className="product__read-more"
