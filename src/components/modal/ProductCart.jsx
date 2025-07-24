@@ -1,5 +1,5 @@
 import React from 'react';
-import './ProductCard.scss';
+//import './ProductCard.scss';
 
 const ProductCart = ({ image, title, onClose }) => {
   return (
