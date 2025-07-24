@@ -4,7 +4,7 @@ import { fetchCategories } from "../../store/features/categories/categoriesSlice
 import { Link } from "react-router-dom";
 import "./Category.scss";
 import "../../scss/index.scss";
-import Sceleton from "../sceletons/SceletonCategory";
+import SceletonCategory from "../sceletons/SceletonCategory";
 
  function Category() {
 
@@ -23,7 +23,7 @@ import Sceleton from "../sceletons/SceletonCategory";
       <ul className="category-product__cart">
         {status === 'loading' ? (
 
-          [...new Array(5)].map((_, index) => <Sceleton key={index} />)
+          [...new Array(5)].map((_, index) => <SceletonCategory key={index} />)
 
         ) : (
           categories.map((cat) => (

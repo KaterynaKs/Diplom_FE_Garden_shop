@@ -1,6 +1,7 @@
 import React from "react";
 import "./productCardModalView.scss";
 import { useDispatch, useSelector } from "react-redux";
+import { Link } from "react-router-dom";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 import ProductModal from "./ProductModal";
 import HeartIcon from "../../icons/HeartIcon";
@@ -71,12 +72,14 @@ const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
         </div>
       
       </div>
-        <button
+        <Link to="/"
           className=" primary-button modal-card__primary-button"
-          onClick={() => onAddToCart(discountedProduct)}
+          onClick={() => {onAddToCart(discountedProduct);
+            onClose()
+          }}
         >
           Add to cart
-        </button>
+        </Link>
     </>
   );
 };
