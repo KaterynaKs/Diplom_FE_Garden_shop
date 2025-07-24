@@ -132,10 +132,10 @@ function Favorites() {
                 <div className="product-card__info">
                   <p className="product-card__title">{prod.title}</p>
                   <p className="product-card__price">
-                    {prod.discont_price ? (
+                    {prod.discount_price ? (
                       <>
                         <strong className="new-price">
-                          {Math.round(prod.discont_price)}$
+                          {Math.round(prod.discount_price)}$
                         </strong>
                         <span className="old-price">{Math.round(prod.price)}$</span>
                       </>
