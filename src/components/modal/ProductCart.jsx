@@ -1,7 +1,6 @@
 import React from 'react';
-//import './ProductCard.scss';
 
-const ProductCart = ({ image, title, onClose }) => {
+const ProductCard = ({ image, title, onClose }) => {
   return (
     <div className="image-modal" onClick={onClose}>
       <div className="image-modal__content" onClick={(e) => e.stopPropagation()}>
@@ -11,4 +10,4 @@ const ProductCart = ({ image, title, onClose }) => {
   );
 };
 
-export default ProductCart;
+export default ProductCard;
