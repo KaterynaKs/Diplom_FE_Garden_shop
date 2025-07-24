@@ -5,16 +5,20 @@ import { fetchProductById } from "../../store/features/productSlice";
 import Quantity from "../../components/quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
 import "./ProductByProducts.scss";
-import { toggleFavorite } from '../../store/features/favorites/favoritesProductSlice';
+import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
+import ProductCard from "../../components/modal/Productcart";
 
 const ProductByProducts = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { productId } = useParams();
 
-  //берёт товар, статус загрузки и ошибку из Redux-хранилища.
+  //берёт товар, статус загрузки и ошибку из Redux-хранилища
   const { item: product, status, error } = useSelector((state) => state.product);
+
+  //модальное окно
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   //добавляет или удаляет
   const handleToggleFavorite = (product) => {
@@ -93,6 +97,8 @@ const ProductByProducts = () => {
             src={`http://localhost:3333${product.image}`}
             alt={product.title}
             className="product__image"
+            onClick={() => setIsModalOpen(true)} // добавить это!
+            style={{ cursor: 'zoom-in' }}
           />
           <span className="discount-label--one">
             -{discountPercent || 0}%
@@ -174,6 +180,14 @@ const ProductByProducts = () => {
             {isExpanded ? 'Hide' : 'Read more'}
           </span>
         </div>
+
+         {isModalOpen && (
+    <ProductCard
+      image={`http://localhost:3333${product.image}`}
+      title={product.title}
+      onClose={() => setIsModalOpen(false)}
+    />
+  )}
       </div>
     </section>
   );
