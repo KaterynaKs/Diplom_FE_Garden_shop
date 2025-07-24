@@ -12,8 +12,24 @@
       display: flex;
       align-items: center;
 
-      .back-link-title {     //нет тире, иначе портит темную тему
-        color: var(--primary-text-color);
+      .back-link__title {
+        display: inline-block;
+        font-size: var(--size-xs);
+        border-radius: 6px;
+        cursor: pointer;
+        background-color: var(--primary-body-color);
+        border: 1px solid var(--color-divider);
+        color: var(--dark-body);
+        padding: 8px 16px;
+        line-height: var(--line-height-xs);
+        white-space: nowrap;
+        transition: all ease .3s;
+        font-weight: 500;
+
+        &:hover {
+          color: var(--color-green);
+          border-color: var(--color-green);
+        }
       }
     }
 
@@ -40,7 +56,7 @@
     justify-content: center;
     align-items: center;
     box-sizing: border-box;
-    border-radius: 12px;
+    border-radius: 8px;
     border: 1px solid var(--color-divider);
     position: relative;
 
@@ -49,13 +65,18 @@
       max-width: 100%;
       object-fit: contain;
       display: block;
-      border-radius: 12px;
+      border-radius: 8px;
     }
 
     .discount-label--one {
-      position: absolute;
-      right: 100%;
-      top: 100%;
+      display: inline-block;
+      background-color: var(--color-orange-sale);
+      color: var(--secondary-text-color);
+      border: 1px solid var(--color-orange-sale);
+      font-size: var(--size-sm);
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
     }
   }
 
@@ -169,6 +190,15 @@
       position: absolute;
       left: 100%;
       bottom: 60%;
+      display: inline-block;
+      background-color: var(--color-orange-sale);
+      color: var(--secondary-text-color);
+      border: 1px solid var(--color-orange-sale);
+      font-size: var(--size-sm);
+      font-weight: 600;
+      padding: 4px 8px;
+      border-radius: 6px;
+
     }
 
     .product__price-original {
@@ -567,16 +597,9 @@
   }
 }
 
-
-.dark-mode .product__nav__wrapper {
-  background-color: var(--dark-body); // при необходимости
-  color: var(--text-home);
-}
-
-.dark-mode {
-  .back-link--title{
-    color: var(--color-write);
-  }
+.dark-mode .product__nav__wrapper .product__nav .back-link__title {
+  color: var(--color-write);
+  background-color: var(--dark-body);
 }
 
 .dark-mode .product__title,
@@ -624,8 +647,8 @@
   opacity: 0.6;
 }
 
-.discount-label--one,
-.discount-label--two {
+.dark-mode .product__image-block .discount-label--one,
+.dark-mode .product__price-row .discount-label--two {
   background-color: var(--color-green);
   border: 1px solid var(--color-green);
 }
