@@ -2,6 +2,7 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useMediaQuery } from "react-responsive";
+import SceletonCategory from "../../components/sceletons/SceletonCategory";
 
 import {
   fetchAllProducts,
@@ -10,7 +11,7 @@ import {
 import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
-import NavigationMenu from "../../components/navigationMenu/NavigationMenu"; 
+import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
 import ProductFilter from "../../components/productFilter/ProductFilter";
 import ProductList from "../../components/productList/ProductList";
 
@@ -20,7 +21,6 @@ import "../../scss/index.scss";
 function AllProduct() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
   const { items: products, status, error } = useSelector((state) => state.all);
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
@@ -54,7 +54,15 @@ function AllProduct() {
   const handleToggleFavorite = (product) => dispatch(toggleFavorite(product));
   const handleProductClick = (product) => navigate(`/products/${product.id}`);
 
-  if (status === "loading") return <p>Загрузка товаров...</p>;
+  if (status === "loading") {
+    return (
+      <ul className="categories-product__cart">
+        {[...new Array(12)].map((_, index) => (
+          <SceletonCategory key={index} />
+        ))}
+      </ul>
+    );
+  }
   if (status === "failed") return <p>Ошибка: {error}</p>;
   if (!filteredProducts || filteredProducts.length === 0)
     return <p>No products found for this filter.</p>;
@@ -64,14 +72,11 @@ function AllProduct() {
       {!isTabletOrSmaller && (
         <NavigationMenu breadcrumbs={breadcrumbs} isVisible={true} />
       )}
-
-      <h2>All Products</h2>
-
+        <h2>All Products</h2>
       <div className="category-product__filter">
         <ProductFilter filters={filters} onFilterChange={handleFilterChange} />
       </div>
-
-      <ProductList
+        <ProductList
         products={filteredProducts}
         favoriteItems={favoriteItems}
         cartItems={cartItems}
@@ -79,6 +84,7 @@ function AllProduct() {
         onAddToCart={handleAddToCart}
         onClickImage={handleProductClick}
       />
+ 
     </div>
   );
 }
