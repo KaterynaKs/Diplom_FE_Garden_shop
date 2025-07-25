@@ -2,7 +2,7 @@ import React, { useEffect, useMemo } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { fetchCategories } from '../../store/features/categories/categoriesSlice';
 import { Link, useNavigate } from 'react-router-dom';
-import './CategoriesBanner.scss';
+import './categoriesBanner.scss';
 
 const CategoriesBanner = () => {
   const dispatch = useDispatch();

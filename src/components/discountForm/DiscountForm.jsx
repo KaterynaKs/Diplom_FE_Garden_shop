@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import './DiscountForm.scss';
+import './discountForm.scss';
 import discount from '../../assets/images/discount.svg';
 
 const STORAGE_KEY = 'discount'; // единый ключ
