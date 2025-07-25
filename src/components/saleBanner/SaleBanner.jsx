@@ -55,7 +55,7 @@ const SaleBanner = () => {
         cartItems={cartItems}
         onToggleFavorite={handleToggleFavorite}
         onAddToCart={handleAddToCart}
-        onProductClick={handleProductClick}
+        onClickImage={handleProductClick}
       />
     </section>
   );

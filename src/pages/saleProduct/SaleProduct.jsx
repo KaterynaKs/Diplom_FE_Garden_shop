@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
-
+import SceletonCategory from "../../components/sceletons/SceletonCategory";
 import {
   fetchSaleProducts,
   fetchFilteredSaleProducts,
