@@ -379,8 +379,7 @@ a {
   }
 }
 
-.back-link,
-.back-link-title {
+.back-link {
   display: inline-block;
   font-size: var(--size-xs);
   border-radius: 6px;
@@ -406,8 +405,7 @@ a {
 }
 
 .dark-mode {
-  .back-link,
-  .back-link-title{
+  .back-link {
     color: var(--gray-text-color);
     border-color: var(--gray-text-color);
     background-color: var(--secondary-body-color);
@@ -417,10 +415,6 @@ a {
       border-color: var(--color-green);
     }
   }
-}
-
-.dark-mode .back-link-title{
-    color: var(--color-write);
 }
 
 .heading-page {
@@ -532,7 +526,6 @@ a {
 
   @include media(xs) {
     font-size: 18px;
-
   }
 }
 

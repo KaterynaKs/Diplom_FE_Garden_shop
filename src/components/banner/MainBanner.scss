@@ -36,17 +36,14 @@
       margin: 0 auto;
 
       h1 {
-        font-family: "Montserrat", sans-serif;
-        font-weight: 700;
-        font-size: clamp(65px, 6vw, 100px); 
+        font-size: clamp(75px, 6vw, 100px);
         color: var(--secondary-text-color);
-        max-width: clamp(800px, 80vw, 1100px); 
         word-break: break-word;
       }
 
       button {
-        padding: clamp(10px, 1.5vw, 16px) clamp(28px, 4vw, 56px);
-        font-size: clamp(15px, 1.5vw, 20px);
+        padding: 16px 56px;
+        font-size: 20px;
         background-color: var(--color-green);
         color: var(--secondary-text-color);
         border: none;
@@ -67,21 +64,40 @@
     }
 
     @media (max-width: 480px) {
-      .main-banner__grid h1 {
-        max-width: 80%;
+      .main-banner {
+        height: 100%;
+      }
+
+      .main-banner__grid {
+        padding: 0 20px 240px;
+
+        h1 {
+          max-width: 80%;
+          margin-bottom: 10px;
+          font-size: 65px;
+        }
       }
     }
   }
 }
 
 @media (max-width: 360px) {
-  .main-banner__grid h1 {
-    //font-size: clamp(30px, 5vw, 35px); 
-    max-width: 90%;
-  }
+  .main-banner__bg {
+    .main-banner__grid {
+      row-gap: 12px; 
 
-  .main-banner__grid button {
-    font-size: 14px;
-    padding: 8px 16px;
+      h1 {
+        overflow-wrap: normal; 
+        white-space: normal;
+        max-width: min(18ch, 100%); // 3–4 строки
+        font-size: 50px;
+        margin: 0;
+      }
+
+      button {
+        font-size: 16px;
+        padding: 12px 46px;
+      }
+    }
   }
 }

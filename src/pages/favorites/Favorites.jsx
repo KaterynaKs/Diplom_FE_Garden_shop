@@ -73,7 +73,7 @@ function Favorites() {
               onToggleFavorite={handleToggleFavorite}
               onAddToCart={handleAddToCart}
             />
-          ))}
+          ))}         
         </ul>
       )}
     </div>

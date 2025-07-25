@@ -5,16 +5,20 @@ import { fetchProductById } from "../../store/features/productSlice";
 import Quantity from "../../components/quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
 import "./ProductByProducts.scss";
-import { toggleFavorite } from '../../store/features/favorites/favoritesProductSlice';
+import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
+import ProductCard from "../../components/modal/Productcart";
 
 const ProductByProducts = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { productId } = useParams();
 
-  //берёт товар, статус загрузки и ошибку из Redux-хранилища.
+  //берёт товар, статус загрузки и ошибку из Redux-хранилища
   const { item: product, status, error } = useSelector((state) => state.product);
+
+  //модальное окно
+  const [isModalOpen, setIsModalOpen] = useState(false);
 
   //добавляет или удаляет
   const handleToggleFavorite = (product) => {
@@ -73,7 +77,17 @@ const ProductByProducts = () => {
           <span className="product__connector__line"></span>
           <button className="back-link" onClick={() => navigate(`/categories/${product.categoryId}`)}>Tools and equipment</button>
           <span className="product__connector__line"></span>
-          <button className="back-link-title" disabled>{product.title}</button>
+          <button className="back-link__title" disabled>{product.title}</button>
+        </div>
+      </div>
+
+      <div className="product__header--one">
+        <h2 className="product__title">{product.title}</h2>
+        <div
+          className={`product__image__icon--heart ${isFavorite ? 'active' : ''}`}
+          onClick={() => handleToggleFavorite(product)}
+        >
+          <HeartIcon />
         </div>
       </div>
 
@@ -83,13 +97,17 @@ const ProductByProducts = () => {
             src={`http://localhost:3333${product.image}`}
             alt={product.title}
             className="product__image"
-          //////
+            onClick={() => setIsModalOpen(true)} // добавить это!
+            style={{ cursor: 'zoom-in' }}
           />
+          <span className="discount-label--one">
+            -{discountPercent || 0}%
+          </span>
         </div>
 
         <div className="product__info-wrapper">
           <div className="product__info">
-            <div className="product__header">
+            <div className="product__header--two">
               <h2 className="product__title">{product.title}</h2>
               <div
                 className={`product__image__icon--heart ${isFavorite ? 'active' : ''}`}
@@ -108,10 +126,9 @@ const ProductByProducts = () => {
                     <div className="product__price-old-wrapper">
                       <span className="product__price-old">${product.price.toFixed(2)}</span>
                     </div>
-                    <span className="discount-label">
+                    <span className="discount-label--two">
                       -{discountPercent || 0}%
                     </span>
-
                   </>
                 ) : (
                   <span className="product__price-original">
@@ -136,7 +153,7 @@ const ProductByProducts = () => {
               </div>
             </div>
           </div>
-                 {/* для 1440px */}
+          {/* для 1440px */}
           <div className="product__description--two">
             <h3>Description</h3>
             <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
@@ -150,7 +167,7 @@ const ProductByProducts = () => {
             </span>
           </div>
         </div>
-                {/* для 768px */}
+        {/* для 768px */}
         <div className="product__description--one">
           <h3>Description</h3>
           <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
@@ -163,6 +180,14 @@ const ProductByProducts = () => {
             {isExpanded ? 'Hide' : 'Read more'}
           </span>
         </div>
+
+         {isModalOpen && (
+    <ProductCard
+      image={`http://localhost:3333${product.image}`}
+      title={product.title}
+      onClose={() => setIsModalOpen(false)}
+    />
+  )}
       </div>
     </section>
   );
