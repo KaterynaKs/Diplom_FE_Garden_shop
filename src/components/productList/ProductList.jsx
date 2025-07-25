@@ -2,7 +2,7 @@ import React from 'react';
 import ProductCard from '../productCard/ProductCard';
 import './productList.scss';
 
-function ProductList({ products, favoriteItems, cartItems, onToggleFavorite, onAddToCart, onProductClick }) {
+function ProductList({ products, favoriteItems, cartItems, onToggleFavorite, onAddToCart, onClickImage }) {
   if (!products.length) return <p>No products found.</p>;
 
   return (
@@ -15,7 +15,8 @@ function ProductList({ products, favoriteItems, cartItems, onToggleFavorite, onA
           isInCart={cartItems.some(item => item.id === prod.id)}
           onToggleFavorite={() => onToggleFavorite(prod)}
           onAddToCart={() => onAddToCart(prod)}
-          onClickImage={() => onProductClick(prod)}
+          onClickImage={() => onClickImage(prod)}
+          
         />
       ))}
     </ul>

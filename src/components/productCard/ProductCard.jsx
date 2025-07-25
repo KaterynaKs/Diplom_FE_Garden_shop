@@ -1,12 +1,16 @@
 import React from "react";
 import HeartIcon from "../../icons/HeartIcon";
 import BasketIcon from "../../icons/BasketIcon";
-// import './productCard.scss'
 
 function ProductCard({ product, isFavorite, isInCart, onToggleFavorite, onAddToCart, onClickImage }) {
   if (!product) return null;
 
-  const discountPrice = product.discount_price ?? product.discont_price;
+  // Если товар дня — цена со скидкой ровно 50%
+  const discountPrice = product.isDealOfDay
+    ? product.price * 0.5
+    : product.discount_price ?? product.discont_price;
+
+  // Считаем % скидки на основе цены и discountPrice
   const discountPercent = discountPrice && product.price
     ? Math.round(((product.price - discountPrice) / product.price) * 100)
     : null;
@@ -18,25 +22,25 @@ function ProductCard({ product, isFavorite, isInCart, onToggleFavorite, onAddToC
           src={`http://localhost:3333${product.image}`}
           alt={product.title}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
-          onClick={onClickImage}
+          onClick={() => onClickImage(product)}
         />
-        {discountPercent && discountPercent < 100 && (
+        {discountPercent && discountPercent > 0 && discountPercent < 100 && (
           <span className="discount-label">-{discountPercent}%</span>
         )}
 
         <div
-  className={`product-card__image__icon--heart ${isFavorite ? "active" : ""}`}
-  onClick={() => onToggleFavorite(product)}
->
-  <HeartIcon />
-</div>
+          className={`product-card__image__icon--heart ${isFavorite ? "active" : ""}`}
+          onClick={() => onToggleFavorite(product)}
+        >
+          <HeartIcon />
+        </div>
 
-<div
-  className={`product-card__image__icon--bag ${isInCart ? "active" : ""}`}
-  onClick={() => onAddToCart(product)}
->
-  <BasketIcon />
-</div>
+        <div
+          className={`product-card__image__icon--bag ${isInCart ? "active" : ""}`}
+          onClick={() => onAddToCart(product)}
+        >
+          <BasketIcon />
+        </div>
       </div>
 
       <div className="product-card__info">
