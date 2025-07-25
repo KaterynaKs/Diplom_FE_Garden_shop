@@ -28,7 +28,7 @@ const ProductByProducts = () => {
 
   //есть ли товар в избранном
   const favoriteItems = useSelector((state) => state.favorites.items);
-  const isFavorite = favoriteItems.some((item) => item.id === product.id);
+  const isFavorite = product?.id && favoriteItems.some((item) => item?.id === product.id);
 
   //загружает товар
   useEffect(() => {

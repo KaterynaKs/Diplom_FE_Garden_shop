@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useMediaQuery } from "react-responsive";
@@ -6,7 +6,6 @@ import SceletonCategory from "../../components/sceletons/SceletonCategory";
 
 import {
   fetchAllProducts,
-  fetchFilteredProducts,
   clearProducts,
 } from "../../store/features/allProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
@@ -14,54 +13,46 @@ import { toggleFavorite } from "../../store/features/favorites/favoritesProductS
 
 import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
 import ProductFilter from "../../components/productFilter/ProductFilter";
+import ProductList from "../../components/productList/ProductList";
 
-import HeartIcon from "../../icons/HeartIcon";
-import BasketIcon from "../../icons/BasketIcon";
-
+import { useFilteredProducts } from "../../hooks/useFilteredProducts"; // ⬅️ Подключаем хук
 import "../../scss/index.scss";
 
 function AllProduct() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
-
-  const breadcrumbs = [
-    { label: "Main page", onClick: (navigate) => navigate("/") },
-    { label: "All products", onClick: (navigate) => navigate("/products") },
-  ];
-  const isVisible = true;
-
-  const [filters, setFilters] = useState({
-    priceFrom: "",
-    priceTo: "",
-    discountOnly: false,
-    sortOrder: "",
-  });
-
   const { items: products, status, error } = useSelector((state) => state.all);
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
 
   const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 700px)" });
 
+  const breadcrumbs = [
+  { label: "Main page", onClick: () => navigate("/") },
+  { label: <span className="breadcrumb-active">All products</span> },
+];
+
   useEffect(() => {
     dispatch(fetchAllProducts());
-    return () => {
-      dispatch(clearProducts());
-    };
+    return () => dispatch(clearProducts());
   }, [dispatch]);
 
-  const handleFilterChange = (newFilters) => {
-    setFilters(newFilters);
-    dispatch(fetchFilteredProducts(newFilters));
-  };
+  // ✅ Используем хук фильтрации
+  const {
+    filteredProducts,
+    filters,
+    setFilters,
+  } = useFilteredProducts(products, {
+    priceFrom: "",
+    priceTo: "",
+    discountOnly: false,
+    sortOrder: "",
+  });
 
-  const handleAddToCart = (product) => {
-    dispatch(addToCart(product));
-  };
-
-  const handleToggleFavorite = (product) => {
-    dispatch(toggleFavorite(product));
-  };
+  const handleFilterChange = (newFilters) => setFilters(newFilters);
+  const handleAddToCart = (product) => dispatch(addToCart(product));
+  const handleToggleFavorite = (product) => dispatch(toggleFavorite(product));
+  const handleProductClick = (product) => navigate(`/products/${product.id}`);
 
   if (status === "loading") {
     return (
@@ -73,86 +64,27 @@ function AllProduct() {
     );
   }
   if (status === "failed") return <p>Ошибка: {error}</p>;
-  if (!products || products.length === 0)
+  if (!filteredProducts || filteredProducts.length === 0)
     return <p>No products found for this filter.</p>;
 
   return (
     <div className="categories-product container">
       {!isTabletOrSmaller && (
-        <NavigationMenu breadcrumbs={breadcrumbs} isVisible={isVisible} />
+        <NavigationMenu breadcrumbs={breadcrumbs} isVisible={true} />
       )}
-
-      <h2>All Products</h2>
-
+        <h2>All Products</h2>
       <div className="category-product__filter">
         <ProductFilter filters={filters} onFilterChange={handleFilterChange} />
       </div>
-
-      <ul className="categories-product__cart">
-        {products.map((prod) => {
-          const discountPercent =
-            prod.discont_price && prod.price
-              ? Math.round(
-                  ((prod.price - prod.discont_price) / prod.price) * 100
-                )
-              : null;
-
-          const isFavorite = favoriteItems.some((item) => item.id === prod.id);
-          const isInCart = cartItems.some((item) => item.id === prod.id);
-
-          return (
-            <li key={prod.id} className="product-card">
-              <div className="product-card__image">
-                <img
-                  src={`http://localhost:3333${prod.image}`}
-                  alt={prod.title}
-                  style={{ width: "100%", height: "100%", objectFit: "cover" }}
-                  onClick={() => navigate(`/products/${prod.id}`)}
-                />
-                {discountPercent && discountPercent < 100 && (
-                  <span className="discount-label">-{discountPercent}%</span>
-                )}
-
-                <div
-                  className={`product-card__image__icon--heart ${
-                    isFavorite ? "active" : ""
-                  }`}
-                  onClick={() => handleToggleFavorite(prod)}
-                >
-                  <HeartIcon />
-                </div>
-
-                <div
-                  className={`product-card__image__icon--bag ${
-                    isInCart ? "active" : ""
-                  }`}
-                  onClick={() => handleAddToCart(prod)}
-                >
-                  <BasketIcon />
-                </div>
-              </div>
-
-              <div className="product-card__info">
-                <p className="product-card__title">{prod.title}</p>
-                <p className="product-card__price">
-                  {prod.discont_price ? (
-                    <>
-                      <strong className="new-price">
-                        {prod.discont_price.toFixed(2)}$
-                      </strong>
-                      <span className="old-price">
-                        {prod.price.toFixed(2)}$
-                      </span>
-                    </>
-                  ) : (
-                    <span className="price">{prod.price.toFixed(2)}$</span>
-                  )}
-                </p>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+        <ProductList
+        products={filteredProducts}
+        favoriteItems={favoriteItems}
+        cartItems={cartItems}
+        onToggleFavorite={handleToggleFavorite}
+        onAddToCart={handleAddToCart}
+        onClickImage={handleProductClick}
+      />
+ 
     </div>
   );
 }
