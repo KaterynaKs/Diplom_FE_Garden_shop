@@ -7,95 +7,93 @@
 
   &__fix-price {
     display: flex;
-    align-items: center;    
+    align-items: center;
     gap: 16px;
   }
-  
+
   &__price {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  
-  label {
-    padding-right: 16px;
-  }
+    display: flex;
+    flex-direction: row;
+    align-items: center;
 
-  input {
-    display: inline-block;
-    font-size: var(--size-xs);
-    width: 112px;
-    height: 36px;
-    border-radius: 6px;
-    // cursor: pointer;
-    border: 1px solid var(--color-divider);
-    background-color: var(--primary-body-color);
-    line-height: var(--line-height-xs);
-    white-space: nowrap;
-    transition: all ease .3s;
-    font-weight: 500;
-    padding: 8px 16px;
-    gap: 10px;
+    label {
+      padding-right: 16px;
+    }
 
-    // 👇 Удаляем стрелки
-    &::-webkit-outer-spin-button,
-    &::-webkit-inner-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
+    input {
+      display: inline-block;
+      font-size: var(--size-xs);
+      width: 112px;
+      height: 36px;
+      border-radius: 6px;
+      border: 1px solid var(--color-divider);
+      background-color: var(--primary-body-color);
+      line-height: var(--line-height-xs);
+      white-space: nowrap;
+      transition: all ease 0.3s;
+      font-weight: 500;
+      padding: 8px 16px;
+      gap: 10px;
+
+      // Убираем стрелки для числовых инпутов
+      &::-webkit-outer-spin-button,
+      &::-webkit-inner-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+      }
     }
   }
-}
 
   &__checkbox {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  cursor: pointer;
-  font-size: 20px;
-
-  input[type="checkbox"] {
-    appearance: none;
-    width: 36px;
-    height: 36px;
-    border: 2px solid var(--color-divider);
-    border-radius: 4px;
-    background-color: var(--primary-body-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
     cursor: pointer;
-    position: relative;
-    transition: background-color 0.3s ease;
+    font-size: 20px;
 
-    &:checked {
-      background-color: var(--color-green);
-      border-color: var(--color-green);
-    }
+    input[type="checkbox"] {
+      appearance: none;
+      width: 36px;
+      height: 36px;
+      border: 2px solid var(--color-divider);
+      border-radius: 4px;
+      background-color: var(--primary-body-color);
+      cursor: pointer;
+      position: relative;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
 
-    // Галочка
-    &:checked::after {
-      content: "";
-      position: absolute;
-      left: 13px;
-      top: 9px;
-      width: 5px;
-      height: 10px;
-      border: solid var(--primary-body-color);
-      border-width: 0 2px 2px 0;
-      transform: rotate(45deg);
+      &:checked {
+        background-color: var(--color-green);
+        border-color: var(--color-green);
+      }
+
+      // Галочка
+      &:checked::after {
+        content: "";
+        position: absolute;
+        left: 13px;
+        top: 9px;
+        width: 5px;
+        height: 10px;
+        border: solid var(--primary-body-color);
+        border-width: 0 2px 2px 0;
+        transform: rotate(45deg);
+      }
     }
   }
-}
+
   select {
-    position: relative;
     margin-left: 16px;
     height: 36px;
     padding: 0 12px;
     border-radius: 6px;
     border: 2px solid var(--color-divider);
-    display: inline-block;
-    font-size: var(--size-xs);    
+    font-size: var(--size-xs);
     cursor: pointer;
     background-color: var(--primary-body-color);
     line-height: var(--line-height-xs);
     white-space: nowrap;
-    transition: all ease .3s;
+    transition: all ease 0.3s;
     z-index: 1;
   }
 
@@ -106,6 +104,7 @@
     border: none;
     border-radius: 6px;
     cursor: pointer;
+    transition: background-color 0.3s ease;
 
     &:hover {
       background-color: var(--secondary-body-color);

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
+import { useDispatch, useSelector } from "react-redux";
 import { useMediaQuery } from "react-responsive";
 
 import {
@@ -11,14 +11,23 @@ import {
 import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
-import "../../scss/index.scss";
+import NavigationMenu from "../../components/navigationMenu/NavigationMenu"; 
+import ProductFilter from "../../components/productFilter/ProductFilter";
+
 import HeartIcon from "../../icons/HeartIcon";
 import BasketIcon from "../../icons/BasketIcon";
-import ProductFilter from "../../components/productFilter/ProductFilter";
+
+import "../../scss/index.scss";
 
 function AllProduct() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
+
+  const breadcrumbs = [
+  { label: "Main page", onClick: (navigate) => navigate("/") },  
+  { label: "All products", onClick: (navigate) => navigate("/products") }
+];
+  const isVisible = true;
 
   const [filters, setFilters] = useState({
     priceFrom: "",
@@ -27,16 +36,10 @@ function AllProduct() {
     sortOrder: "",
   });
 
-  const {
-    items: products,
-    status,
-    error,
-  } = useSelector((state) => state.all);
-
+  const { items: products, status, error } = useSelector((state) => state.all);
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
 
-  // Проверка ширины экрана
   const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 700px)" });
 
   useEffect(() => {
@@ -61,36 +64,21 @@ function AllProduct() {
 
   if (status === "loading") return <p>Загрузка товаров...</p>;
   if (status === "failed") return <p>Ошибка: {error}</p>;
-  if (!products || products.length === 0) return <p>No products found for this filter.</p>;
+  if (!products || products.length === 0)
+    return <p>No products found for this filter.</p>;
 
   return (
     <div className="categories-product container">
-
-      {/* Навигация — показывается только при ширине > 700px */}
       {!isTabletOrSmaller && (
-        <div className="categories-product__nav-wrapper">
-          <div className="categories-product__nav">
-            <button className="back-link" onClick={() => navigate("/")}>
-              Main page
-            </button>
-            <span className="categories-product__connector__line"></span>
-            <button className="back-link" onClick={() => navigate("/categories")}>
-              Categories
-            </button>
-            <span className="categories-product__connector__line"></span>
-            <button className="back-link">All Products</button>
-          </div>
-        </div>
+        <NavigationMenu breadcrumbs={breadcrumbs} isVisible={isVisible} />
       )}
 
       <h2>All Products</h2>
 
-      {/* Фильтр */}
       <div className="category-product__filter">
         <ProductFilter filters={filters} onFilterChange={handleFilterChange} />
       </div>
 
-      {/* Товары */}
       <ul className="categories-product__cart">
         {products.map((prod) => {
           const discountPercent =
@@ -114,22 +102,19 @@ function AllProduct() {
                   <span className="discount-label">-{discountPercent}%</span>
                 )}
 
-                {/* <button
-                  className="primary-button"
-                  onClick={() => handleAddToCart(prod)}
-                >
-                  Add to cart
-                </button> */}
-
                 <div
-                  className={`product-card__image__icon--heart ${isFavorite ? "active" : ""}`}
+                  className={`product-card__image__icon--heart ${
+                    isFavorite ? "active" : ""
+                  }`}
                   onClick={() => handleToggleFavorite(prod)}
                 >
                   <HeartIcon />
                 </div>
 
                 <div
-                  className={`product-card__image__icon--bag ${isInCart ? "active" : ""}`}
+                  className={`product-card__image__icon--bag ${
+                    isInCart ? "active" : ""
+                  }`}
                   onClick={() => handleAddToCart(prod)}
                 >
                   <BasketIcon />
@@ -144,9 +129,7 @@ function AllProduct() {
                       <strong className="new-price">
                         {prod.discont_price.toFixed(2)}$
                       </strong>
-                      <span className="old-price">
-                        {prod.price.toFixed(2)}$
-                      </span>
+                      <span className="old-price">{prod.price.toFixed(2)}$</span>
                     </>
                   ) : (
                     <span className="price">{prod.price.toFixed(2)}$</span>
