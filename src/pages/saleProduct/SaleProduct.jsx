@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
+import SceletonCategory from "../../components/sceletons/SceletonCategory";
 
 import {
   fetchSaleProducts,
@@ -63,6 +64,7 @@ function SaleProduct() {
         <ProductFilter filters={filters} onFilterChange={handleFilterChange} isSalePage={true} />
       </div>
 
+ 
       <ProductList
         products={products}
         favoriteItems={favoriteItems}
@@ -71,6 +73,7 @@ function SaleProduct() {
         onAddToCart={handleAddToCart}
         onProductClick={handleProductClick}
       />
+ 
     </div>
   );
 }

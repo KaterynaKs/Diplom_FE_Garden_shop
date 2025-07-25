@@ -18,7 +18,7 @@ function Favorites() {
   const [filters, setFilters] = useState({
     priceFrom: "",
     priceTo: "",
-    discountOnly: false,
+    discontOnly: false,
     sortOrder: "",
   });
 
@@ -27,8 +27,10 @@ function Favorites() {
 
   const filteredFavorites = favoriteItems
     .filter((p) => {
+ 
       const discountPrice = p.discount_price ?? p.discont_price;
       if (filters.discountOnly && !discountPrice) return false;
+ 
       if (filters.priceFrom && p.price < +filters.priceFrom) return false;
       if (filters.priceTo && p.price > +filters.priceTo) return false;
       return true;
@@ -64,6 +66,7 @@ function Favorites() {
         <p>No favorite products match the filter.</p>
       ) : (
         <ul className="categories-product__cart">
+ 
           {filteredFavorites.map((product) => (
             <ProductCard
               key={product.id}
@@ -74,6 +77,7 @@ function Favorites() {
               onAddToCart={handleAddToCart}
             />
           ))}         
+ 
         </ul>
       )}
     </div>
