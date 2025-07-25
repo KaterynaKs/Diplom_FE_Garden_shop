@@ -11,11 +11,10 @@ import FavoriteIcon from "../favorites/FavoriteIcon";
 
 const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
   const discountedProduct = {
-    ...product,
- 
-    discont_price: Number((product.price * 0.5).toFixed(2)),
- 
-  };
+  ...product,
+  discont_price: Number((product.price * 0.5).toFixed(2)),
+  isDealOfDay: true,
+};
 
   const dispatch = useDispatch();
   const favorites = useSelector((state) => state.favorites.items);
