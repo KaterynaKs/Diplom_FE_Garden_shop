@@ -1,29 +1,23 @@
 import React from "react";
-import { useNavigate } from "react-router-dom"; // импорт навигации
+import { useNavigate } from "react-router-dom";
 import Category from "../../components/categories/Category.jsx";
+import NavigationMenu from "../../components/navigationMenu/NavigationMenu.jsx"; // импорт навигационного меню
 import "./Categories.scss";
 import "../../scss/index.scss";
 
 const Categories = () => {
-  const navigate = useNavigate(); // инициализация навигатора
+  const navigate = useNavigate();
+
+  // Массив навигации — можно расширять или менять
+  const breadcrumbs = [
+    { label: "Main page", onClick: (nav) => nav("/") },
+    { label: "Categories", onClick: (nav) => nav("/categories") },
+  ];
 
   return (
     <div className="category__container__wraper container">
-      <div className="category__nav">
-        <button
-          className="back-link"
-          onClick={() => navigate("/")} // переход на главную
-        >
-          Main page
-        </button>
-        <span className="category__connector__line"></span>
-        <button
-          className="back-link"
-          onClick={() => navigate("/categories")} // остаётся на этой странице
-        >
-          Categories
-        </button>
-      </div>
+      <NavigationMenu breadcrumbs={breadcrumbs} isVisible={true} />
+
       <div className="category__container_cart">
         <Category />
       </div>

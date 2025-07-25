@@ -188,3 +188,4 @@ const CartFull = () => {
 };
 
 export default CartFull;
+
