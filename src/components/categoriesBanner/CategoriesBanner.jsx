@@ -7,8 +7,11 @@ import './categoriesBanner.scss';
 const CategoriesBanner = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
+
+  //список категорий и статус загрузки
   const { list: categories, status, error } = useSelector((state) => state.categories);
 
+  //запрашиваем категории
   useEffect(() => {
     if (status === 'idle') {
       dispatch(fetchCategories());
@@ -18,7 +21,7 @@ const CategoriesBanner = () => {
   const randomCategories = useMemo(() => {
     if (Array.isArray(categories)) {
       return categories
-        .slice()
+        .slice()             // копия массива
         .sort(() => 0.5 - Math.random())
         .slice(0, 4);
     }
