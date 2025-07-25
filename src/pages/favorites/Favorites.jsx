@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
 
-import ProductCard from "../../components/productcard/ProductCard";
+import ProductCard from "../../components/productCard/ProductCard";
 import ProductFilter from "../../components/productFilter/ProductFilter";
 import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
 
