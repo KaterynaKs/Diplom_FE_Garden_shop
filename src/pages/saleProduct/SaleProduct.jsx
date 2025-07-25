@@ -1,9 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
 import SceletonCategory from "../../components/sceletons/SceletonCategory";
-
 import {
   fetchSaleProducts,
   fetchFilteredSaleProducts,
@@ -15,21 +14,22 @@ import { toggleFavorite } from "../../store/features/favorites/favoritesProductS
 import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
 import ProductFilter from "../../components/productFilter/ProductFilter";
 import ProductList from "../../components/productList/ProductList";
+import { useFilteredProducts } from "../../hooks/useFilteredProducts";
 
 function SaleProduct() {
   const navigate = useNavigate();
   const dispatch = useDispatch();
 
-  const [filters, setFilters] = useState({
+  const { items: products, status, error } = useSelector((state) => state.sale);
+  const cartItems = useSelector((state) => state.cart.items);
+  const favoriteItems = useSelector((state) => state.favorites.items);
+
+  const { filters, setFilters } = useFilteredProducts(products, {
     priceFrom: "",
     priceTo: "",
     discountOnly: false,
     sortOrder: "",
   });
-
-  const { items: products, status, error } = useSelector((state) => state.sale);
-  const cartItems = useSelector((state) => state.cart.items);
-  const favoriteItems = useSelector((state) => state.favorites.items);
 
   const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 700px)" });
 
@@ -48,11 +48,19 @@ function SaleProduct() {
   const handleProductClick = (product) => navigate(`/products/${product.id}`);
 
   const breadcrumbs = [
-    { label: "Main page", onClick: (nav) => nav("/") },   
-    { label: "All Sales"},
-  ];
+  { label: "Main page", onClick: () => navigate("/") },
+  { label: <span className="breadcrumb-active">All Sales</span> },
+];
 
-  if (status === "loading") return <p>Загрузка товаров...</p>;
+  if (status === "loading")  {
+    return (
+      <ul className="categories-product__cart">
+        {[...new Array(36)].map((_, index) => (
+          <SceletonCategory key={index} />
+        ))}
+      </ul>
+    )
+  }
   if (status === "failed") return <p>Ошибка: {error}</p>;
 
   return (
@@ -61,19 +69,21 @@ function SaleProduct() {
       <h2>All sales</h2>
 
       <div className="category-product__filter">
-        <ProductFilter filters={filters} onFilterChange={handleFilterChange} isSalePage={true} />
+        <ProductFilter
+          filters={filters}
+          onFilterChange={handleFilterChange}
+          isSalePage={true}
+        />
       </div>
 
- 
       <ProductList
         products={products}
         favoriteItems={favoriteItems}
         cartItems={cartItems}
         onToggleFavorite={handleToggleFavorite}
         onAddToCart={handleAddToCart}
-        onProductClick={handleProductClick}
+        onClickImage={handleProductClick}
       />
- 
     </div>
   );
 }

@@ -10,9 +10,9 @@ const Categories = () => {
 
   // Массив навигации — можно расширять или менять
   const breadcrumbs = [
-    { label: "Main page", onClick: (nav) => nav("/") },
-    { label: "Categories", onClick: (nav) => nav("/categories") },
-  ];
+  { label: "Main page", onClick: (nav) => nav("/") },
+  { label: <span className="breadcrumb-active">Categories</span> },
+];
 
   return (
     <div className="category__container__wraper container">
