@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
+import SceletonCategory from "../../components/sceletons/SceletonCategory";
 
 import {
   fetchSaleProducts,
@@ -87,14 +88,22 @@ function SaleProduct() {
 
       {/* Товары */}
       <ul className="categories-product__cart">
-        {products.map((prod) => {
+
+        {status === 'loading' ? (
+
+          [...new Array(4 )].map((_, index) => <SceletonCategory key={index} />)
+
+        ) : (
+
+
+        products.map((prod) => {
           const discountPercent =
             prod.discont_price && prod.price
               ? Math.round(((prod.price - prod.discont_price) / prod.price) * 100)
               : null;
 
           const isFavorite = favoriteItems.some((item) => item.id === prod.id);
-          const isInCart = cartItems.some((item) => item.id === prod.id);
+          const isInCart = cartItems.some((item) => item.id === prod.id); 
 
           return (
             <li key={prod.id} className="product-card">
@@ -146,7 +155,7 @@ function SaleProduct() {
               </div>
             </li>
           );
-        })}
+        }))}
       </ul>
     </div>
   );

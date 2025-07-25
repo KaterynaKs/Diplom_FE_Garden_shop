@@ -17,7 +17,7 @@ function Favorites() {
   const [filters, setFilters] = useState({
     priceFrom: "",
     priceTo: "",
-    discountOnly: false,
+    discontOnly: false,
     sortOrder: "",
   });
 
@@ -29,7 +29,7 @@ function Favorites() {
 
   const filteredFavorites = favoriteItems
     .filter((p) => {
-      if (filters.discountOnly && !p.discont_price) return false;
+      if (filters.discontOnly && !p.discont_price) return false;
       if (filters.priceFrom && p.price < +filters.priceFrom) return false;
       if (filters.priceTo && p.price > +filters.priceTo) return false;
       return true;
@@ -132,11 +132,13 @@ function Favorites() {
                 <div className="product-card__info">
                   <p className="product-card__title">{prod.title}</p>
                   <p className="product-card__price">
-                    {prod.discount_price ? (
+                    {prod.discont_price ? (
                       <>
-                        <strong className="new-price">
-                          {Math.round(prod.discount_price)}$
-                        </strong>
+                        {<strong className="new-price">
+                          {Math.round(prod.discont_price)}$
+                        </strong> }
+
+
                         <span className="old-price">{Math.round(prod.price)}$</span>
                       </>
                     ) : (
