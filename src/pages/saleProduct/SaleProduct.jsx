@@ -52,7 +52,15 @@ function SaleProduct() {
     { label: "All Sales"},
   ];
 
-  if (status === "loading") return <p>Загрузка товаров...</p>;
+  if (status === "loading")  {
+    return (
+      <ul className="categories-product__cart">
+        {[...new Array(36)].map((_, index) => (
+          <SceletonCategory key={index} />
+        ))}
+      </ul>
+    )
+  }
   if (status === "failed") return <p>Ошибка: {error}</p>;
 
   return (

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useMediaQuery } from "react-responsive";
+import SceletonCategory from "../../components/sceletons/SceletonCategory";
 
 import {
   fetchAllProducts,
@@ -11,7 +12,7 @@ import {
 import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
-import NavigationMenu from "../../components/navigationMenu/NavigationMenu"; 
+import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
 import ProductFilter from "../../components/productFilter/ProductFilter";
 
 import HeartIcon from "../../icons/HeartIcon";
@@ -24,9 +25,9 @@ function AllProduct() {
   const dispatch = useDispatch();
 
   const breadcrumbs = [
-  { label: "Main page", onClick: (navigate) => navigate("/") },  
-  { label: "All products", onClick: (navigate) => navigate("/products") }
-];
+    { label: "Main page", onClick: (navigate) => navigate("/") },
+    { label: "All products", onClick: (navigate) => navigate("/products") },
+  ];
   const isVisible = true;
 
   const [filters, setFilters] = useState({
@@ -62,7 +63,15 @@ function AllProduct() {
     dispatch(toggleFavorite(product));
   };
 
-  if (status === "loading") return <p>Загрузка товаров...</p>;
+  if (status === "loading") {
+    return (
+      <ul className="categories-product__cart">
+        {[...new Array(12)].map((_, index) => (
+          <SceletonCategory key={index} />
+        ))}
+      </ul>
+    );
+  }
   if (status === "failed") return <p>Ошибка: {error}</p>;
   if (!products || products.length === 0)
     return <p>No products found for this filter.</p>;
@@ -83,7 +92,9 @@ function AllProduct() {
         {products.map((prod) => {
           const discountPercent =
             prod.discont_price && prod.price
-              ? Math.round(((prod.price - prod.discont_price) / prod.price) * 100)
+              ? Math.round(
+                  ((prod.price - prod.discont_price) / prod.price) * 100
+                )
               : null;
 
           const isFavorite = favoriteItems.some((item) => item.id === prod.id);
@@ -129,7 +140,9 @@ function AllProduct() {
                       <strong className="new-price">
                         {prod.discont_price.toFixed(2)}$
                       </strong>
-                      <span className="old-price">{prod.price.toFixed(2)}$</span>
+                      <span className="old-price">
+                        {prod.price.toFixed(2)}$
+                      </span>
                     </>
                   ) : (
                     <span className="price">{prod.price.toFixed(2)}$</span>
