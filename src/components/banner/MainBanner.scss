@@ -1,3 +1,5 @@
+@use '../../scss/mixins' as *;
+
 .main-banner {
   position: relative;
   width: 100%;
@@ -57,41 +59,60 @@
       }
     }
 
-    @media (max-width: 1000px) {
+    @include media(md) {
       .main-banner__grid {
         padding-left: 20px;
       }
     }
 
-    @media (max-width: 480px) {
+    @include media(sm) {
+      .main-banner__grid {
+        padding-left: 20px;
+
+        h1 {
+          max-width: 100%;
+          font-size: 60px;
+        }
+      }
+    }
+
+    // чтобы удержать текст
+    @media screen and (max-width: 640px) {
+      .main-banner__grid {
+        h1 {
+          max-width: 100%;
+          font-size: 55px;
+        }
+      }
+    }
+
+    @include media(xs) {
       .main-banner {
         height: 100%;
       }
 
       .main-banner__grid {
-        padding: 0 20px 240px;
+        padding: 40px 20px 240px;
 
         h1 {
           max-width: 80%;
           margin-bottom: 10px;
-          font-size: 65px;
         }
       }
     }
   }
 }
 
-@media (max-width: 360px) {
+@include media(xxs) {
   .main-banner__bg {
     .main-banner__grid {
-      row-gap: 12px; 
+      row-gap: 12px;
 
       h1 {
-        overflow-wrap: normal; 
+        overflow-wrap: normal;
         white-space: normal;
-        max-width: min(18ch, 100%); // 3–4 строки
+        max-width: min(18ch, 100%); // 4 строки
         font-size: 50px;
-        margin: 0;
       }
 
       button {

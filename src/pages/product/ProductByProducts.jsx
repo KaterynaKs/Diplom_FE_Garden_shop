@@ -20,6 +20,9 @@ const ProductByProducts = () => {
   //модальное окно
   const [isModalOpen, setIsModalOpen] = useState(false);
 
+  const openModal  = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
+
   //добавляет или удаляет
   const handleToggleFavorite = (product) => {
     dispatch(toggleFavorite(product));
@@ -181,13 +184,13 @@ const ProductByProducts = () => {
           </span>
         </div>
 
-         {isModalOpen && (
-    <ProductCard
-      image={`http://localhost:3333${product.image}`}
-      title={product.title}
-      onClose={() => setIsModalOpen(false)}
-    />
-  )}
+      {isModalOpen && (
+        <ProductCard
+          image={`http://localhost:3333${product.image}`}
+          title={product.title}
+          onClose={closeModal}
+        />
+      )}
       </div>
     </section>
   );

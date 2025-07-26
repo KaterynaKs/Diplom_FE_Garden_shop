@@ -2,7 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import Category from "../../components/categories/Category.jsx";
 import NavigationMenu from "../../components/navigationMenu/NavigationMenu.jsx"; // импорт навигационного меню
-import "./Categories.scss";
+import "./categories.scss";
 import "../../scss/index.scss";
 
 const Categories = () => {
