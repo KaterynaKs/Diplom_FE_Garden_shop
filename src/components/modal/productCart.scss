@@ -45,7 +45,8 @@
   }
 
   @include media(xxs) {
-    inline-size: calc(100vw - 40px);
-    block-size: calc(100vw - 40px);
+    inline-size: calc(100vw - 10px);
+    block-size: calc(100vw - 10px);
+    margin: 0 15px;
   }
 };
