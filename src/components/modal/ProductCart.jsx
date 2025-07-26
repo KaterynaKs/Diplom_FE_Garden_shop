@@ -6,9 +6,6 @@ const ProductCard = ({ image, title, onClose, fallbackSrc = '/fallback.png' }) =
   const prevActiveRef = useRef(null);
 
   useEffect(() => {
-    // запоминаем, куда вернуть фокус
-    prevActiveRef.current = document.activeElement;
-
     // блокируем скролл страницы
     const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -19,14 +16,9 @@ const ProductCard = ({ image, title, onClose, fallbackSrc = '/fallback.png' }) =
     };
     document.addEventListener('keydown', onKeyDown);
 
-    // фокус внутрь модалки
-    contentRef.current?.focus();
-
     return () => {
       document.removeEventListener('keydown', onKeyDown);
       document.body.style.overflow = prevOverflow;
-      // возвращаем фокус туда, где он был
-      prevActiveRef.current?.focus?.();
     };
   }, [onClose]);
 
