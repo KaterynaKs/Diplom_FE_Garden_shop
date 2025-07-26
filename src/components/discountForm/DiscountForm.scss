@@ -1,3 +1,5 @@
+@use '../../scss/mixins' as *;
+
 .discount {
   max-width: 1440px;
   padding: 0;
@@ -16,7 +18,7 @@
       overflow: hidden;
     }
 
-    &__title {      
+    &__title {
       text-align: center;
       color: var(--secondary-text-color);
       padding-top: 32px;
@@ -38,7 +40,7 @@
       justify-content: center;
       padding-top: 10px;
       min-height: 360px;
-      overflow: hidden;    
+      overflow: hidden;
     }
 
     &__image {
@@ -96,26 +98,26 @@
   }
 
   @media screen and (min-width: 1360px) {
-   .discount-form__image-wrapper {
-    transform: translateY(-10px);
+    .discount-form__image-wrapper {
+      transform: translateY(-10px);
+    }
+
+    .discount-form__image {
+      width: 820px;
+      height: auto;
+    }
   }
 
-  .discount-form__image {
-    width: 820px; // приближаем
-    height: auto;
-  }
-}
-
-  @media screen and (max-width: 1000px) {
+  @include media(md) {
     .discount-form {
-      padding:  0 20px;
+      padding: 0 20px;
 
-       &__title {
+      &__title {
         white-space: nowrap;
         overflow: hidden;
         text-overflow: ellipsis;
       }
-      
+
       &__content-wrapper {
         padding: 0;
       }
@@ -133,11 +135,11 @@
       }
 
       &__image {
-       position: static;
-      width: 100%;
-      max-width: 400px;
-      height: auto;
-      margin: 0 auto; 
+        position: static;
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        margin: 0 auto;
       }
 
       &__form {
@@ -155,7 +157,7 @@
     }
   }
 
-  @media screen and (max-width: 768px) {
+  @include media(sm) {
     .discount-form {
       &__title {
         white-space: nowrap;
@@ -193,7 +195,7 @@
     }
   }
 
-  @media screen and (max-width: 480px) {
+  @include media(xs) {
     .discount-form {
       padding-top: 20px;
       margin-top: -20px;
@@ -220,7 +222,7 @@
         order: 2;
         width: 100%;
         height: auto;
-        margin-top: -40px;
+        margin-top: -140px;
         justify-content: center;
       }
 
@@ -238,68 +240,57 @@
         .discount-form__input {
           width: 100%;
           font-size: 18px;
-          padding: 12px 20px;
+          padding: 16px 20px;
         }
 
         .discount-form__button {
           font-size: 18px;
-          padding: 12px 20px;
+          padding: 16px 20px;
           width: 100%;
         }
       }
     }
   }
 
-  @media screen and (max-width: 360px) {
+  @include media(xxs) {
     .discount-form {
-
       &__title {
         font-size: 40px;
-        white-space: normal;
-        word-break: break-word;
+        white-space: normal; 
+        word-break: break-word; 
         text-align: center;
-        line-height: 1.1;
-        width: 100%;
-        max-width: 280px;
+        line-height: 1.2;
+        max-width: 300px; 
         margin: 0 auto;
         padding: 20px 0;
       }
 
-      &__grid {
-        height: 100%;
-        flex-direction: column;
-        align-items: center;
-        gap: 20px;
-      }
-
       &__image-wrapper {
-        order: 2;
-        width: 100%;
-        min-height: 100%;
-        justify-content: center;
+        margin-top: -180px; 
+        height: auto;
       }
 
       &__image {
-        flex: 1.1;
-        margin: 0 auto;
- 
+        width: 100%;
+        max-width: 300px;
+        max-height: 220px; 
+        object-fit: contain;
       }
 
       &__form {
-        height: 224px;
-        gap: 20px;
+        gap: 16px; 
+        width: 100%;
 
         .discount-form__input {
           font-size: 18px;
-          padding: 12px 20px;
+          padding: 12px 16px;
         }
 
         .discount-form__button {
           font-size: 18px;
-          padding: 12px 20px;
+          padding: 12px 16px;
         }
       }
     }
   }
 }
-
