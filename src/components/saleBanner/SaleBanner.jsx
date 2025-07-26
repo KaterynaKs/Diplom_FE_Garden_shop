@@ -9,12 +9,13 @@ import { addToCart } from "../../store/features/cartSlice";
 
 import ProductList from "../../components/productList/ProductList";
 import "../productList/productList.scss";
-import "./SaleBanner.scss"
+import "./saleBanner.scss"
 
 const SaleBanner = () => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
+  //из стора: товары со скидкой, статус запроса и ошибку
   const { items: products, status, error } = useSelector((state) => state.sale);
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
@@ -31,6 +32,7 @@ const SaleBanner = () => {
       .sort(() => 0.5 - Math.random())
       .slice(0, 4);
   }, [products]);
+
 
   const handleToggleFavorite = (product) => dispatch(toggleFavorite(product));
   const handleAddToCart = (product) => dispatch(addToCart(product));

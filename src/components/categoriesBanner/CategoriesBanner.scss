@@ -1,6 +1,5 @@
 @use '../../scss/mixins' as *;
 
-
 .categories {
   max-width: 1440px;
   width: 100%;
@@ -33,7 +32,7 @@
       border: 1px solid var(--color-divider);
       border-radius: 6px;
       font-size: 16px;
-      font-weight: 500;      
+      font-weight: 500;
       cursor: pointer;
       transition: background-color 0.3s;
 
@@ -49,11 +48,31 @@
 
   &__grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(286px, 1fr));
+    grid-template-columns: repeat(4, 1fr); // ≥1000px как в product-list
     gap: 32px;
     row-gap: 60px;
     padding: 0 40px;
     margin-bottom: 100px;
+
+    @include media(md) {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    @include media(mdd) {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    @include media(sm) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media(xs) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @include media(xxs) {
+      grid-template-columns: 1fr;
+    }
   }
 
   &__card {
@@ -74,7 +93,7 @@
       background-repeat: no-repeat;
     }
 
-    &__title {      
+    &__title {
       color: var(--secondary-body-color);
       text-align: center;
       border: none;
@@ -84,7 +103,8 @@
   }
 }
 
-@media screen and (max-width: 1000px) {
+// Адаптация по брейкпоинтам
+@include media(md) {
   .categories {
     padding: 20px;
 
@@ -103,7 +123,6 @@
     }
 
     &__grid {
-      grid-template-columns: repeat(4, 1fr);
       padding: 0;
       margin-bottom: 80px;
     }
@@ -122,15 +141,13 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@include media(sm) {
   .categories {
-
     &__header {
       padding-top: 20px;
     }
 
     &__grid {
-      grid-template-columns: repeat(2, 1fr);
       margin-bottom: 60px;
     }
 
@@ -148,11 +165,9 @@
   }
 }
 
-@media screen and (max-width: 480px) {
+@include media(xs) {
   .categories {
-
     &__header {
-
       h2 {
         font-size: 53px;
       }
@@ -188,7 +203,7 @@
   }
 }
 
-@media screen and (max-width: 460px) {
+@include media(xxs) {
   .categories {
     position: relative;
     margin-bottom: 70px;
@@ -200,7 +215,7 @@
 
       .categories__button {
         position: absolute;
-        bottom: -40px; // ниже сетки
+        bottom: -40px;
         left: 50%;
         transform: translateX(-50%);
         z-index: 2;
@@ -210,13 +225,12 @@
         text-align: center;
       }
 
-      h2 {        
+      h2 {
         padding-top: 16px;
       }
     }
 
     &__grid {
-      grid-template-columns: 1fr;
       margin-bottom: 40px;
     }
 

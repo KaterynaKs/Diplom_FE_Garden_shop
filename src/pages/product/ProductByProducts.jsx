@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { fetchProductById } from "../../store/features/productSlice";
 import Quantity from "../../components/quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
-import "./ProductByProducts.scss";
+import "./productByProducts.scss";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
 import ProductCard from "../../components/modal/Productcart";

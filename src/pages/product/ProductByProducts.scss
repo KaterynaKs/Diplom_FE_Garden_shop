@@ -1,3 +1,5 @@
+@use '../../scss/mixins' as *;
+
 .product {
   padding: 0 40px;
   background-color: var(--primary-body-color);
@@ -201,7 +203,6 @@
       font-weight: 600;
       padding: 4px 8px;
       border-radius: 6px;
-
     }
 
     .product__price-original {
@@ -245,7 +246,7 @@
     display: none;
   }
 
-  @media screen and (max-width: 480px) {
+  @include media(xs) {
     .discount-label--one {
       position: absolute;
     }
@@ -275,7 +276,7 @@
     display: none;
   }
 
-  @media screen and (max-width: 480px) {
+  @include media(xs) {
     .product__header--one {
       display: flex;
     }
@@ -306,7 +307,7 @@
     display: none;
   }
 
-  @media screen and (max-width: 768px) {
+  @include media(sm) {
     .product__description--one {
       display: flex;
     }
@@ -382,7 +383,7 @@
   }
 }
 
-@media screen and (max-width: 1000px) {
+@include media(md) {
   .product__nav__wrapper {
     padding: 40px 0;
     max-width: 100%;
@@ -456,7 +457,7 @@
   }
 }
 
-@media screen and (max-width: 768px) {
+@include media(sm) {
   .product__nav__wrapper {
     padding: 32px 0;
   }
@@ -540,8 +541,7 @@
   }
 }
 
-
-@media screen and (max-width: 480px) {
+@include media(xs) {
   .product {
     flex-direction: column;
 
@@ -564,7 +564,7 @@
   }
 }
 
-@media screen and (max-width: 360px) {
+@include media(xxs) {
   .product {
     &__container {
       flex-direction: column;
@@ -605,7 +605,6 @@
     .primary-button {
       width: 100%;
     }
-
   }
 }
 
@@ -614,6 +613,7 @@
   background-color: var(--dark-body);
 }
 
+.dark-mode .product__price-original,
 .dark-mode .product__title,
 .dark-mode .product__price-new {
   color: var(--text-home);
@@ -675,34 +675,33 @@
   background-color: rgba(0, 0, 0, 0.6);
   z-index: 1000;
   display: flex;
-  align-items: flex-start;  
+  align-items: flex-start;
   justify-content: center;
-  padding-top: 10vh;      
+  padding-top: 10vh;
   cursor: pointer;
 
   &__content {
     background: transparent;
     padding: 0;
     border-radius: 0;
-    max-width: 55%;     
+    max-width: 55%;
     max-height: 80vh;
 
-    @media (max-width: 1000px) {
-      max-width: 60%;
-     
-    }
-
-    @media (max-width: 768px) {
+    @include media(md) {
       max-width: 60%;
     }
 
-    @media (max-width: 480px) {
+    @include media(sm) {
+      max-width: 60%;
+    }
+
+    @include media(xs) {
       max-width: none;
-      width: calc(70% - 40px);  //20*2
+      width: calc(70% - 40px); //20*2
       margin: 0 20px;
     }
 
-    @media (max-width: 360px) {   
+    @include media(xxs) {
       max-width: 60%;
     }
 
