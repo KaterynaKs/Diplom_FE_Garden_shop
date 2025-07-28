@@ -107,6 +107,8 @@ const DiscountForm = () => {
   const { submitted } = form;                  // достать флаг
   const usedMsg = 'Discount already used';         //скидка уже использована
 
+ // localStorage.removeItem('discount');  //
+
   return (
     <section className='discount'>
       <div className="discount-form">
@@ -186,7 +188,7 @@ const DiscountForm = () => {
                 <button
                   type="submit"
                   className={`discount-form__button-input ${submitted ? 'discount-form__button-input--submitted' : ''}`}
-                  disabled={submitted || hasErrors || isEmptyRequired}
+                  aria-disabled={submitted || hasErrors || isEmptyRequired}
                   aria-label={submitted ? 'Request submitted' : 'Get a discount'}
                 >
                   {submitted ? 'Request submitted' : 'Get a discount'}
