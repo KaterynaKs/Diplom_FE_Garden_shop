@@ -9,7 +9,7 @@ import { addToCart } from "../../store/features/cartSlice";
 
 import ProductList from "../../components/productList/ProductList";
 import "../productList/productList.scss";
-import "./SaleBanner.add.scss"
+import "./SaleBanner.scss"
 
 const SaleBanner = () => {
   const dispatch = useDispatch();
