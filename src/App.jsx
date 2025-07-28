@@ -2,7 +2,7 @@ import React from "react";
 import { Routes, Route } from "react-router-dom";
 import Cart from "./components/basket/Cart";
 import Home from "./pages/Home/Home";
-import Layout from './components/Layout.jsx'
+import Layout from './components/Layout'
 import NotFoundBlock from "./pages/NotFoundBlock/NotFoundBlock";
 import ProductsByCategory from "./pages/Categories/ProductsByCategory";
 import Categories from "./pages/Categories/Categories";
