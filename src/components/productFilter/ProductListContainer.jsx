@@ -1,14 +1,14 @@
 // ProductListContainer.jsx
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import ProductFilter from '../productFilter/ProductFilter';
+import ProductFilter from './ProductFilter';
 import ProductList from '../productList/ProductList';
 import { fetchAllProducts, fetchFilteredProducts } from './allProductSlice';
 
 // Импорты action creators для избранного и корзины
 import { toggleFavorite } from '../favorites/favoritesSlice';
 import { addToCart } from '../cart/cartSlice';
-import './productListContainer.scss';
+import './ProductListContainer1.scss';
 
 export default function ProductListContainer() {
   const dispatch = useDispatch();
