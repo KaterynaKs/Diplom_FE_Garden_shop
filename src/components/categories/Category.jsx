@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchCategories } from "../../store/features/categories/categoriesSlice";
 import { Link } from "react-router-dom";
-import "./Category1.scss";
+import "./Category.scss";
 import "../../scss/index.scss";
 import SceletonCategory from "../sceletons/SceletonCategory";
 
