@@ -1,6 +1,6 @@
 import React from 'react';
 import banner from '../../assets/images/banner.svg';
-import './MainBanner.add.scss';
+import './MainBanner.scss';
 import { useNavigate } from 'react-router-dom';
 
 const MainBanner = () => {
