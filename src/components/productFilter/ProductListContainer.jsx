@@ -8,7 +8,7 @@ import { fetchAllProducts, fetchFilteredProducts } from './allProductSlice';
 // Импорты action creators для избранного и корзины
 import { toggleFavorite } from '../favorites/favoritesSlice';
 import { addToCart } from '../cart/cartSlice';
-import './ProductListContainer1.scss';
+import './ProductListContainer.scss';
 
 export default function ProductListContainer() {
   const dispatch = useDispatch();

@@ -1,6 +1,6 @@
 import React from 'react';
 import ProductCard from '../productCard/ProductCard';
-import './ProductList1.scss';
+import './ProductList.scss';
 
 function ProductList({ products, favoriteItems, cartItems, onToggleFavorite, onAddToCart, onClickImage }) {
   if (!products.length) return <p>No products found.</p>;
