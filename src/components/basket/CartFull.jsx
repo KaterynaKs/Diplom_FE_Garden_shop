@@ -5,7 +5,7 @@ import { removeFromCart, updateQuantity } from "../../store/features/cartSlice";
 import { Link } from "react-router-dom";
 import Quantity from "../quantity/Quantity";
 import CloseIcon from "../../icons/CloseIcon";
-import "./cartFull.scss";
+import "./CartFull.scss";
 import { closeModal, openOrderModal } from "../../store/features/modalSlice";
 
 const CartFull = () => {

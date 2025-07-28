@@ -311,5 +311,10 @@
     &__link {
       color: var(--body-text-home);
     }
+    &__delete{
+      svg{
+        color: var(--body-text-home);
+      }
+    }
   }
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import "../header/header.scss";
+import "../header/Header.scss";
   import CounterBadge from './CounterBadge';
  import BasketIcon from "../../icons/BasketIcon";
  

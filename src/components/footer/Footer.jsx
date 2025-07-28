@@ -1,6 +1,6 @@
 import React from 'react';
 import '../../assets/images/map.jpg'
-import './footer.scss';
+import './Footer.scss';
 import InstagramIcon from '../../icons/InstagramIcon'
 import WhatsappIcon from '../../icons/WhatsappIcon'
 

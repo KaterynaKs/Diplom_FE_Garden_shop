@@ -1,5 +1,5 @@
 import React from "react";
-import './basketIcon.scss';
+import './BasketIcon.scss';
 
 function BasketIcon({ className = "", ...props }) {
   return (

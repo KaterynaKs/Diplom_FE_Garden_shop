@@ -1,5 +1,5 @@
 import React from "react";
-import "./productCardModalView.scss";
+import "./ProductCardModalView.scss";
 import { useDispatch, useSelector } from "react-redux";
 import { Link } from "react-router-dom";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";

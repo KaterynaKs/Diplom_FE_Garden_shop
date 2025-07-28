@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
-import "./header.scss";
+import "./Header.scss";
 import Logo from "../../assets/images/logo.svg";
 import HeartIcon from "../../icons/HeartIcon";
 import FavoriteIcon from "../favorites/FavoriteIcon";

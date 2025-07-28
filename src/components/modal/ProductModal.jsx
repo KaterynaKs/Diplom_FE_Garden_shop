@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { closeModal } from "../../store/features/modalSlice";
  import { addToCart } from "../../store/features/cartSlice";
  import ProductCardModalView from "../modal/ProductCardModalView";
-import "./productModal.scss";
+import "./ProductModal.scss";
 
 const ProductModal = () => {
   const dispatch = useDispatch();

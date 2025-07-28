@@ -1,6 +1,6 @@
 import React from 'react';
 
-import './quantity.scss'
+import './Quantity.scss'
 import MinusIcon from '../../icons/MinusIcon'
 import PlusIcon from '../../icons/PlusIcon'
 
