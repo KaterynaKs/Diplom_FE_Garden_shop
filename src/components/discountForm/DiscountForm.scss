@@ -101,40 +101,7 @@
         outline-offset: 0;
       }
     }
-  }
-
-  .field {
-    position: relative;
-    width: 100%;
-
-    .discount-form__input {
-      width: 100%;
-      box-sizing: border-box;
-    }
-
-    &::after {
-      content: attr(data-hint);
-      position: absolute;
-      left: 12px;
-      bottom: -18px;
-      font-size: 12px;
-      color: var(--text-color-default);
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      pointer-events: none;
-    }
-
-    &:focus-within::after {
-      opacity: 1; // подсказка при фокусе
-    }
-
-    &.field--error::after {
-      // ошибка без зависимости от фокуса
-      content: "Ошибка ввода";
-      color: #e53935;
-      opacity: 1;
-    }
-  }
+  }  
 
   @media screen and (min-width: 1360px) {
     .discount-form__image-wrapper {

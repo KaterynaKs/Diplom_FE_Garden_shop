@@ -38,7 +38,7 @@ const initialState = {
 const DiscountForm = () => {
   const [form, setForm] = useState(initialState);       // в нём весь объект
   const [errors, setErrors] = useState({ name: '', phone: '', email: '' });
-  const [submittedOnce, setSubmittedOnce] = useState(false);
+  const [hasSubmitError, setHasSubmitError] = useState(false);
 
   useEffect(() => {           // читаем сохранённое значение (если есть)
     const saved = storage.get();
@@ -73,6 +73,7 @@ const DiscountForm = () => {
   const handleChange = (e) => {
     const { name, value } = e.target;
     setForm(prev => ({ ...prev, [name]: value }));
+    setHasSubmitError(false); // сброс ошибки при любом вводе
   };
 
   const hasErrors = Object.values(errors).some(Boolean);    //ошибка ввода
@@ -81,7 +82,6 @@ const DiscountForm = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault(); // блок перезагрузки
-    setSubmittedOnce(true); // флаг, что кнопка нажата
 
     // пробегаемся финально по всем полям
     const nextErrors = {
@@ -91,8 +91,12 @@ const DiscountForm = () => {
     };
     setErrors(nextErrors);
 
-    //const anyErrors = Object.values(nextErrors).some(Boolean);    // проверка ошибок
-    if (Object.values(nextErrors).some(Boolean)) return;
+    // проверка ошибок
+    const anyErrors = Object.values(nextErrors).some(Boolean);
+    if (anyErrors) {
+      setHasSubmitError(true)   //вывод ошибки по кнопке
+      return;
+    }
 
     // активированая скидка 
     const next = {
@@ -107,7 +111,7 @@ const DiscountForm = () => {
   const { submitted } = form;                  // достать флаг
   const usedMsg = 'Discount already used';         //скидка уже использована
 
- // localStorage.removeItem('discount');  //
+  // localStorage.removeItem('discount');  //
 
   return (
     <section className='discount'>
@@ -128,11 +132,7 @@ const DiscountForm = () => {
               {/*если submitted === true, блокируем инпуты*/}
               <form className="discount-form__form" onSubmit={handleSubmit} noValidate>
 
-                {/* NAME */}
-                <div
-                  className={`field ${errors.name && submittedOnce ? 'field--error' : ''}`}
-                  data-hint="Имя: минимум 3 символа, только латиница, без цифр и знаков."
-                >
+                {/* NAME */}               
                   <input
                     className="discount-form__input"
                     type="text"
@@ -143,15 +143,9 @@ const DiscountForm = () => {
                     onChange={handleChange}
                     disabled={submitted}
                     required
-                    aria-invalid={submittedOnce && Boolean(errors.name)}
-                  />
-                </div>
+                  />               
 
-                {/* PHONE */}
-                <div
-                  className={`field ${errors.phone && submittedOnce ? 'field--error' : ''}`}
-                  data-hint="Телефон: только цифры, минимум 7 символов."
-                >
+                {/* PHONE */}                
                   <input
                     className="discount-form__input"
                     type="tel"
@@ -162,15 +156,9 @@ const DiscountForm = () => {
                     onChange={handleChange}
                     disabled={submitted}
                     required
-                    aria-invalid={submittedOnce && Boolean(errors.phone)}
                   />
-                </div>
 
-                {/* EMAIL */}
-                <div
-                  className={`field ${errors.email && submittedOnce ? 'field--error' : ''}`}
-                  data-hint='Email: латиница, должен содержать "@" и домен (.com, .ru и т.п.).'
-                >
+                {/* EMAIL */} 
                   <input
                     className="discount-form__input"
                     type="email"
@@ -181,17 +169,19 @@ const DiscountForm = () => {
                     onChange={handleChange}
                     disabled={submitted}
                     required
-                    aria-invalid={submittedOnce && Boolean(errors.email)}
                   />
-                </div>
 
                 <button
                   type="submit"
                   className={`discount-form__button-input ${submitted ? 'discount-form__button-input--submitted' : ''}`}
                   aria-disabled={submitted || hasErrors || isEmptyRequired}
-                  aria-label={submitted ? 'Request submitted' : 'Get a discount'}
+                  aria-label={submitted ? 'Request submitted' : hasSubmitError ? 'Ошибка' : 'Get a discount'}
                 >
-                  {submitted ? 'Request submitted' : 'Get a discount'}
+                  {submitted
+                    ? 'Request submitted'
+                    : hasSubmitError
+                      ? 'Input error'
+                      : 'Get a discount'}
                 </button>
               </form>
             </div>
