@@ -94,6 +94,45 @@
         color: var(--color-green);
         cursor: default;
       }
+
+      &:focus,
+      &:focus-visible {
+        outline: 3px solid black;
+        outline-offset: 0;
+      }
+    }
+  }
+
+  .field {
+    position: relative;
+    width: 100%;
+
+    .discount-form__input {
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    &::after {
+      content: attr(data-hint);
+      position: absolute;
+      left: 12px;
+      bottom: -18px;
+      font-size: 12px;
+      color: var(--text-color-default);
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      pointer-events: none;
+    }
+
+    &:focus-within::after {
+      opacity: 1; // подсказка при фокусе
+    }
+
+    &.field--error::after {
+      // ошибка без зависимости от фокуса
+      content: "Ошибка ввода";
+      color: #e53935;
+      opacity: 1;
     }
   }
 
@@ -256,29 +295,29 @@
     .discount-form {
       &__title {
         font-size: 40px;
-        white-space: normal; 
-        word-break: break-word; 
+        white-space: normal;
+        word-break: break-word;
         text-align: center;
         line-height: 1.2;
-        max-width: 300px; 
+        max-width: 300px;
         margin: 0 auto;
         padding: 20px 0;
       }
 
       &__image-wrapper {
-        margin-top: -180px; 
+        margin-top: -180px;
         height: auto;
       }
 
       &__image {
         width: 100%;
         max-width: 300px;
-        max-height: 220px; 
+        max-height: 220px;
         object-fit: contain;
       }
 
       &__form {
-        gap: 16px; 
+        gap: 16px;
         width: 100%;
 
         .discount-form__input {

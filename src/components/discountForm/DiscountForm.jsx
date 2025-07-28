@@ -22,7 +22,7 @@ const storage = {
 };
 
 // --- Регэкспы и константы валидации ---
-const NAME_REGEX = /^[A-Za-z]{3,}$/;           // только латиница, 3+ буквы
+const NAME_REGEX = /^[A-Z][a-z]{2,}$/;           // только латиница, 3+, с заглавной буквы
 const PHONE_REGEX = /^\d{7,15}$/;                 // только цифры, 7–15 символов
 const EMAIL_REGEX = /^[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}$/;
 
@@ -38,6 +38,7 @@ const initialState = {
 const DiscountForm = () => {
   const [form, setForm] = useState(initialState);       // в нём весь объект
   const [errors, setErrors] = useState({ name: '', phone: '', email: '' });
+  const [submittedOnce, setSubmittedOnce] = useState(false);
 
   useEffect(() => {           // читаем сохранённое значение (если есть)
     const saved = storage.get();
@@ -46,57 +47,43 @@ const DiscountForm = () => {
     }
   }, []);     // пустые зависимости (один раз)
 
-  // --- Валидации отдельных полей ---
+  // Валидации полей
   const validateName = (value) => {
     if (!NAME_REGEX.test(value)) {
-      return 'Имя: минимум 3 символа, только кириллица, без цифр и знаков.';
+      return 'Имя: с заглавной буквы, 3+ символов, латиница, без цифр и знаков.';
     }
     return '';
   };
 
   const validatePhone = (value) => {
     if (!PHONE_REGEX.test(value)) {
-      return 'Телефон: только цифры, минимум 7 символов.';
+      return 'Телефон: только цифры, 7-15 символов.';
     }
     return '';
   };
 
   const validateEmail = (value) => {
     if (!EMAIL_REGEX.test(value)) {
-      return 'Email: латиница, должен содержать "@" и домен (.com, .ru и т.п.).';
+      return 'Email: латиница, должен содержать "@" и домен (.com, .ru, ..).';
     }
     return '';
   };
 
-  const runValidation = (field, value) => {
-    switch (field) {
-      case 'name':
-        return validateName(value);
-      case 'phone':
-        return validatePhone(value);
-      case 'email':
-        return validateEmail(value);
-      default:
-        return '';
-    }
-  };
-
   // для всех инпутов
   const handleChange = (e) => {
-    const { name, value } = e.target;      // достаём имя и его значение
-
-    setForm(prev => ({ ...prev, [name]: value }));        // обновляет только нужное    
-    setErrors(prev => ({ ...prev, [name]: runValidation(name, value) }));       // Валидируем на лету
+    const { name, value } = e.target;
+    setForm(prev => ({ ...prev, [name]: value }));
   };
 
-  const hasErrors = Object.values(errors).some(Boolean);
+  const hasErrors = Object.values(errors).some(Boolean);    //ошибка ввода
   const isEmptyRequired =
     !form.name.trim() || !form.phone.trim() || !form.email.trim();
 
   const handleSubmit = (e) => {
     e.preventDefault(); // блок перезагрузки
+    setSubmittedOnce(true); // флаг, что кнопка нажата
 
-    // Пробегаемся финально по всем полям
+    // пробегаемся финально по всем полям
     const nextErrors = {
       name: validateName(form.name),
       phone: validatePhone(form.phone),
@@ -104,8 +91,8 @@ const DiscountForm = () => {
     };
     setErrors(nextErrors);
 
-    const anyErrors = Object.values(nextErrors).some(Boolean);    // проверка ошибок
-    if (anyErrors) return;
+    //const anyErrors = Object.values(nextErrors).some(Boolean);    // проверка ошибок
+    if (Object.values(nextErrors).some(Boolean)) return;
 
     // активированая скидка 
     const next = {
@@ -119,6 +106,8 @@ const DiscountForm = () => {
 
   const { submitted } = form;                  // достать флаг
   const usedMsg = 'Discount already used';         //скидка уже использована
+
+ // localStorage.removeItem('discount');  //
 
   return (
     <section className='discount'>
@@ -137,48 +126,70 @@ const DiscountForm = () => {
               </div>
 
               {/*если submitted === true, блокируем инпуты*/}
-              <form className="discount-form__form" onSubmit={handleSubmit}>
-               
+              <form className="discount-form__form" onSubmit={handleSubmit} noValidate>
+
+                {/* NAME */}
+                <div
+                  className={`field ${errors.name && submittedOnce ? 'field--error' : ''}`}
+                  data-hint="Имя: минимум 3 символа, только латиница, без цифр и знаков."
+                >
                   <input
-                    className={`discount-form__input ${errors.name ? 'discount-form__input--error' : ''}`}
+                    className="discount-form__input"
                     type="text"
-                    name="name"                                   // ключ стейта
+                    name="name"
                     placeholder="Name"
-                    value={submitted ? usedMsg : form.name}        // меняем (если скидка уже использована)
+                    aria-label="Name"
+                    value={submitted ? usedMsg : form.name}
                     onChange={handleChange}
-                    disabled={submitted}                           // блок повторного ввода
+                    disabled={submitted}
                     required
+                    aria-invalid={submittedOnce && Boolean(errors.name)}
                   />
-                   {!submitted && errors.name && <span className="discount-form__error">{errors.name}</span>}               
-                
+                </div>
+
+                {/* PHONE */}
+                <div
+                  className={`field ${errors.phone && submittedOnce ? 'field--error' : ''}`}
+                  data-hint="Телефон: только цифры, минимум 7 символов."
+                >
                   <input
-                    className={`discount-form__input ${errors.phone ? 'discount-form__input--error' : ''}`}
+                    className="discount-form__input"
                     type="tel"
                     name="phone"
                     placeholder="Phone number"
+                    aria-label="Phone number"
                     value={submitted ? usedMsg : form.phone}
                     onChange={handleChange}
                     disabled={submitted}
                     required
+                    aria-invalid={submittedOnce && Boolean(errors.phone)}
                   />
-                  {!submitted && errors.phone && <span className="discount-form__error">{errors.phone}</span>}
+                </div>
 
+                {/* EMAIL */}
+                <div
+                  className={`field ${errors.email && submittedOnce ? 'field--error' : ''}`}
+                  data-hint='Email: латиница, должен содержать "@" и домен (.com, .ru и т.п.).'
+                >
                   <input
                     className="discount-form__input"
                     type="email"
                     name="email"
                     placeholder="Email"
+                    aria-label="Email"
                     value={submitted ? usedMsg : form.email}
                     onChange={handleChange}
                     disabled={submitted}
                     required
+                    aria-invalid={submittedOnce && Boolean(errors.email)}
                   />
-                   {!submitted && errors.email && <span className="discount-form__error">{errors.email}</span>}
+                </div>
 
                 <button
                   type="submit"
                   className={`discount-form__button-input ${submitted ? 'discount-form__button-input--submitted' : ''}`}
-                  disabled={submitted || hasErrors || isEmptyRequired}
+                  aria-disabled={submitted || hasErrors || isEmptyRequired}
+                  aria-label={submitted ? 'Request submitted' : 'Get a discount'}
                 >
                   {submitted ? 'Request submitted' : 'Get a discount'}
                 </button>

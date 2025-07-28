@@ -21,10 +21,10 @@ const SaleBanner = () => {
   const favoriteItems = useSelector((state) => state.favorites.items);
 
   useEffect(() => {
-    if (status === "idle") {
-      dispatch(fetchSaleProducts());
+    if (status === "idle") {    //загрузка ещё не началась (статус по умолчанию, initialState)
+      dispatch(fetchSaleProducts());    //  для получения списка скидочных товаров
     }
-  }, [dispatch, status]);
+  }, [dispatch, status]);       //зависимости
 
   const discountedProducts = useMemo(() => {
     return products
