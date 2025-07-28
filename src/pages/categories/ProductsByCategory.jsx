@@ -11,8 +11,7 @@ import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
 import "../../scss/index.scss";
-import "./productsByCategory.scss";
-
+import "./ProductByCategory1.scss";
 import ProductFilter from "../../components/productFilter/ProductFilter";
 import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
 import ProductList from "../../components/productList/ProductList";
