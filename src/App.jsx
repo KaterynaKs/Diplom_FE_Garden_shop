@@ -4,15 +4,15 @@ import Cart from "./components/basket/Cart";
 import Home from "./pages/Home/Home";
 import Layout from './components/Layout.jsx'
 import NotFoundBlock from "./pages/NotFoundBlock/NotFoundBlock";
-import ProductsByCategory from "./pages/categories/ProductsByCategory";
-import Categories from "./pages/categories/Categories";
-import ProductByProducts from "./pages/product/ProductByProducts";
-import AllProduct from "./pages/allProduct/AllProduct";
-import SaleProduct from "./pages/saleProduct/SaleProduct";
-import Favorites from "./pages/favorites/Favorites"
-import FavoritesSync from "./components/helpers/FavoritesSync.jsx";
-import ProductModal from "./components/modal/ProductModal.jsx";
-import CartSync from "./components/helpers/CartSync.jsx";
+import ProductsByCategory from "./pages/Categories/ProductsByCategory";
+import Categories from "./pages/Categories/Categories";
+import ProductByProducts from "./pages/Product/ProductByProducts";
+import AllProduct from "./pages/AllProduct/AllProduct";
+import SaleProduct from "./pages/SaleProduct/SaleProduct";
+import Favorites from "./pages/Favorites/Favorites"
+import FavoritesSync from "./components/helpers/FavoritesSync";
+import ProductModal from "./components/modal/ProductModal";
+import CartSync from "./components/helpers/CartSync";
 
 
 function App() {
