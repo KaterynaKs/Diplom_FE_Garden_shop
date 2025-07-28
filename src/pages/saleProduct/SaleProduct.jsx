@@ -3,10 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
 import SceletonCategory from "../../components/sceletons/SceletonCategory";
-<<<<<<< HEAD
 
-=======
->>>>>>> 430a9418ead44c8a20c7aace8d8dde2ca8e1c654
 import {
   fetchSaleProducts,
   fetchFilteredSaleProducts,
