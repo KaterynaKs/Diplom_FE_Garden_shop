@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { closeModal } from "../../store/features/modalSlice";
 import { clearCart } from "../../store/features/cartSlice";
 import CloseModalIcon from "../../icons/CloseModalIcon"
-import './orderModal.scss';
+import './OrderModal.scss';
 
 const OrderModal = () => {
   const dispatch = useDispatch();

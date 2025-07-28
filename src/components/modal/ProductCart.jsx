@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import './productCart.scss';
+import './ProductCart.scss';
 
 const ProductCard = ({ image, title, onClose, fallbackSrc = '/fallback.png' }) => {
   const contentRef = useRef(null);

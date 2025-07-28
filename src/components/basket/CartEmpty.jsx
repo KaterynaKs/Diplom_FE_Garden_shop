@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import './cartEmpty.scss'
+import './CartEmpty.scss'
  
 const CartEmpty = () => {
   return (
