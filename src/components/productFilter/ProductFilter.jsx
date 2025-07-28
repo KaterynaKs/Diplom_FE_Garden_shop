@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from "react";
-import "./productFilter.scss";
+import "./ProductFilter1.scss";
 
 function ProductFilter({ filters, onFilterChange, isSalePage = false }) {
   const [localFilters, setLocalFilters] = useState(filters);
