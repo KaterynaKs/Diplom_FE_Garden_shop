@@ -48,22 +48,12 @@ const saleSlice = createSlice({
   name: 'sale',
   initialState: {
     items: [],
-    originalItems: [],
-    favorites: [],
+    originalItems: [],           // исходный список скидочных товаров
     status: 'idle',
     error: null,
   },
   reducers: {
-    toggleFavorite: (state, action) => {
-      const product = action.payload;
-      const index = state.favorites.findIndex((p) => p.id === product.id);
-      if (index !== -1) {
-        state.favorites.splice(index, 1);
-      } else {
-        state.favorites.push(product);
-      }
-    },
-    clearSaleProducts: (state) => {
+    clearSaleProducts: (state) => {         // Сбросим состояние sale перед повторной загрузкой (по желанию)
       state.items = [];
       state.originalItems = [];
       state.status = 'idle';
@@ -78,7 +68,7 @@ const saleSlice = createSlice({
       })
       .addCase(fetchSaleProducts.fulfilled, (state, action) => {
         state.status = 'succeeded';
-        state.originalItems = action.payload.map((p) => ({
+        state.originalItems = action.payload.map((p) => ({       // нормализуем поле цены со скидкой в единый discount_price
           ...p,
           discount_price: p.discount_price ?? p.discont_price ?? null,
         }));

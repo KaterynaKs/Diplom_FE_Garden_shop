@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import cactus from "../../assets/images/cactus.svg";
 import number from "../../assets/images/4.svg";
-import "./NotFound.scss";
+import "./notFound.scss";
 
 const NotFoundBlock = () => {
   return (

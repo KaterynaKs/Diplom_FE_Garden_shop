@@ -1,14 +1,14 @@
 import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 
-
+//для загрузки категорий с бэкенда
 export const fetchCategories = createAsyncThunk(
   'categories/fetchCategories',
   async () => {
     const response = await fetch('http://localhost:3333/categories/all');
     if (!response.ok) {
-      throw new Error('Failed to fetch categories');
+      throw new Error('Failed to fetch categories');   // пробрасываем ошибку для rejected
     }
-    return await response.json();
+    return await response.json();     // данные попадут в action.payload у fulfilled
   }
 );
 
@@ -16,11 +16,11 @@ const categoriesSlice = createSlice({
   name: 'categories',
   initialState: {
     list: [],
-    activeCategory: null,
+    activeCategory: null,        //// выбранная категория (если нужна фильтрация)
     status: 'idle',
     error: null,
   },
-  reducers: {
+  reducers: {               // синхронный экшен для установки активной категории
     setActiveCategory: (state, action) => {
       state.activeCategory = action.payload;
     },
@@ -28,10 +28,10 @@ const categoriesSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchCategories.pending, (state) => {
-        state.status = 'loading';
+        state.status = 'loading';          // запрос ушёл
       })
       .addCase(fetchCategories.fulfilled, (state, action) => {
-        state.status = 'succeeded';
+        state.status = 'succeeded';           // сохраняем данные и статус
         state.list = action.payload;
       })
       .addCase(fetchCategories.rejected, (state, action) => {

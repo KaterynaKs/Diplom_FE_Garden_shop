@@ -4,7 +4,7 @@ import { useParams, useNavigate } from "react-router-dom";
 import { fetchProductById } from "../../store/features/productSlice";
 import Quantity from "../../components/quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
-import "./ProductByProducts.scss";
+import "./productByProducts.scss";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
 import ProductCard from "../../components/modal/Productcart";
@@ -19,6 +19,9 @@ const ProductByProducts = () => {
 
   //модальное окно
   const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const openModal  = () => setIsModalOpen(true);
+  const closeModal = () => setIsModalOpen(false);
 
   //добавляет или удаляет
   const handleToggleFavorite = (product) => {
@@ -181,13 +184,13 @@ const ProductByProducts = () => {
           </span>
         </div>
 
-         {isModalOpen && (
-    <ProductCard
-      image={`http://localhost:3333${product.image}`}
-      title={product.title}
-      onClose={() => setIsModalOpen(false)}
-    />
-  )}
+      {isModalOpen && (
+        <ProductCard
+          image={`http://localhost:3333${product.image}`}
+          title={product.title}
+          onClose={closeModal}
+        />
+      )}
       </div>
     </section>
   );
