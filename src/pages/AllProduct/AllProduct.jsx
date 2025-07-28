@@ -20,7 +20,7 @@ import "../../scss/index.scss";
 
 function AllProduct() {
   const navigate = useNavigate();
-  const dispatch = useDispatch();
+  const dispatch = useDispatch();  
   const { items: products, status, error } = useSelector((state) => state.all);
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
