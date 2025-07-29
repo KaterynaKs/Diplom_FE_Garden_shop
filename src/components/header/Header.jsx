@@ -15,9 +15,7 @@ import { openProductModal } from "../../store/features/modalSlice";
 import { fetchAllProducts } from "../../store/features/allProductSlice";
 
 const Header = () => {
-  /*   const products = useSelector((state) => state.all.items);
-
- */ const allProducts = useSelector((state) => state.all.originalItems);
+   const allProducts = useSelector((state) => state.all.originalItems);
 
   const dispatch = useDispatch();
 
@@ -115,7 +113,7 @@ const Header = () => {
     <header className="header">
       <div className="header__container container">
         <div className="header__logo-wrap">
-          <a href="#" className="header__logo">
+          <a href="/" className="header__logo">
             <img src={Logo} alt="Logo" />
           </a>
           <button
