@@ -9,11 +9,11 @@ import FavoritesSync from "./components/helpers/FavoritesSync";
 import ProductModal from "./components/modal/ProductModal";
 import CartSync from "./components/helpers/CartSync";
 import ScrollToTop from "./components/helpers/ScrollToTop";
-import ProductsByCategory from "./pages/categories/ProductsByCategory";
-import Categories from "./pages/categories/Categories";
-import SaleProduct from "./pages/saleProduct/SaleProduct";
-import Favorites from "./pages/favorites/Favorites";
-import AllProduct from "./pages/allProduct/AllProduct";
+import ProductsByCategory from "./pages/Categories/ProductsByCategory";
+import Categories from "./pages/Categories/Categories";
+import SaleProduct from "./pages/SaleProduct/SaleProduct";
+import Favorites from "./pages/Favorites/Favorites";
+import AllProduct from "./pages/AllProduct/AllProduct";
 
 
 function App() {
