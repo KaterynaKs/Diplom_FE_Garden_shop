@@ -31,7 +31,7 @@ function SaleProduct() {
     sortOrder: "",
   });
 
-  const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 700px)" });
+  const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 768px)" });
 
   useEffect(() => {
     dispatch(fetchSaleProducts());

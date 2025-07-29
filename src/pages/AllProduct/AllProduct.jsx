@@ -25,7 +25,7 @@ function AllProduct() {
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
 
-  const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 700px)" });
+  const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 768px)" });
 
   const breadcrumbs = [
   { label: "Main page", onClick: () => navigate("/") },
