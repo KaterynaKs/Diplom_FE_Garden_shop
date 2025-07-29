@@ -48,24 +48,27 @@ function SaleProduct() {
   const handleProductClick = (product) => navigate(`/products/${product.id}`);
 
   const breadcrumbs = [
-  { label: "Main page", onClick: () => navigate("/") },
-  { label: <span className="breadcrumb-active">All Sales</span> },
-];
+    { label: "Main page", onClick: () => navigate("/") },
+    { label: <span className="breadcrumb-active">All Sales</span> },
+  ];
 
-  if (status === "loading")  {
+  if (status === "loading") {
     return (
       <ul className="categories-product__cart">
         {[...new Array(36)].map((_, index) => (
           <SceletonCategory key={index} />
         ))}
       </ul>
-    )
+    );
   }
   if (status === "failed") return <p>Ошибка: {error}</p>;
 
   return (
     <div className="categories-product container">
-      <NavigationMenu breadcrumbs={breadcrumbs} isVisible={!isTabletOrSmaller} />
+      <NavigationMenu
+        breadcrumbs={breadcrumbs}
+        isVisible={!isTabletOrSmaller}
+      />
       <h2>All sales</h2>
 
       <div className="category-product__filter">

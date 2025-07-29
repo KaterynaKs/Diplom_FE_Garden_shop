@@ -7,10 +7,6 @@ $breakpoint-mdd: 999px;
 $breakpoint-md: 1000px;
 $breakpoint-lg: 1440px;
 
-// example
-// @include media(md) {
-//
-// }
 @mixin media($media) {
   @if $media ==xs {
 
@@ -26,7 +22,6 @@ $breakpoint-lg: 1440px;
       @content;
     }
   }
-
 
   @else if $media ==mob {
 
