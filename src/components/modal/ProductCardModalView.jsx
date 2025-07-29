@@ -31,13 +31,6 @@ const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
     console.log(`Состояние избранного для "${product.title}" изменено!`);
   };
  
-  //   const handleToggleFavorite = () => {
-  //   if (isFavorite) {
-  //     dispatch(toggleFavorite(product)); // удалить
-  //   } else {
-  //     dispatch(toggleFavorite(discountedProduct)); // добавить со скидкой
-  //   }
-  // }; 
   return (
     <>
       <button className="modal__close" onClick={onClose}>
