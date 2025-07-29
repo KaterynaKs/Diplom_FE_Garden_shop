@@ -50,9 +50,9 @@ const ProductByProducts = () => {
   };
 
   //добавление в корзину
-  const handleAddToCart = (product) => {
-    dispatch(addToCart(product));
-  };
+  const handleAddToCart = () => {
+  dispatch(addToCart({ ...product, quantity }));  // это значение из счетчика
+};
 
   //вызов текста
   const [isExpanded, setIsExpanded] = useState(false);
@@ -149,9 +149,8 @@ const ProductByProducts = () => {
                 <button
                   type="button"
                   className="primary-button"
-                  onClick={() => handleAddToCart(product)}
-                >
-                  Add to cart
+                  onClick={handleAddToCart}>
+                    Add to Cart               
                 </button>
               </div>
             </div>
