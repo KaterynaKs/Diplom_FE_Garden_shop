@@ -1,6 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-
-
 const saveFavorite = localStorage.getItem('favorites')
 const initialState = {
   items: saveFavorite ? JSON.parse(saveFavorite) : [],

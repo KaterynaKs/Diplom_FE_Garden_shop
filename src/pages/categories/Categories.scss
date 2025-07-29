@@ -1,25 +1,25 @@
 @use '../../scss/mixins' as *;
 
 .category {
-   
+
     &__container__wraper {
         max-width: 1440px;
         width: 100%;
-        margin: 0 auto;  
-        
-       @include media(sm) {
-    padding-top: 32px;
-  } 
-                  
+        margin: 0 auto;
+
+        @include media(sm) {
+            padding-top: 32px;
+        }
     }
-    
+
     &__nav {
         display: flex;
         align-items: center;
         gap: 0;
         padding-top: 0;
-        padding-bottom: 40px;       
+        padding-bottom: 40px;
     }
+
     &__connector__line {
         width: 16px;
         height: 1px;

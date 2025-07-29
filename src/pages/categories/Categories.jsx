@@ -9,7 +9,6 @@ import { useMediaQuery } from "react-responsive";
 const Categories = () => {
   const navigate = useNavigate();
 
-  // ❗ useMediaQuery должен вызываться внутри компонента!
   const isTabletOrSmaller = useMediaQuery({ query: "(max-width: 768px)" });
 
   const breadcrumbs = [
