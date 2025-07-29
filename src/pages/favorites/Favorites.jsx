@@ -19,7 +19,7 @@ function Favorites() {
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
 
-  // Используем хук с учётом скидок и товара дня
+  // хук с учётом скидок и товара дня
   const {
     filteredProducts: filteredFavorites,
     filters,
@@ -49,9 +49,7 @@ function Favorites() {
       )}
 
       <h2>Liked products</h2>
-
       <ProductFilter filters={filters} onFilterChange={handleFilterChange} />
-
       {filteredFavorites?.length === 0 ? (
         <p>No favorite products match the filter.</p>
       ) : (
@@ -74,4 +72,3 @@ function Favorites() {
 }
 
 export default Favorites;
-

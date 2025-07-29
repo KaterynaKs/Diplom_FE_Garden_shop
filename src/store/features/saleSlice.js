@@ -53,7 +53,7 @@ const saleSlice = createSlice({
     error: null,
   },
   reducers: {
-    clearSaleProducts: (state) => {         // Сбросим состояние sale перед повторной загрузкой (по желанию)
+    clearSaleProducts: (state) => {         // Сбросим, обновим состояние sale перед повторной загрузкой 
       state.items = [];
       state.originalItems = [];
       state.status = 'idle';
@@ -68,7 +68,7 @@ const saleSlice = createSlice({
       })
       .addCase(fetchSaleProducts.fulfilled, (state, action) => {
         state.status = 'succeeded';
-        state.originalItems = action.payload.map((p) => ({       // нормализуем поле цены со скидкой в единый discount_price
+        state.originalItems = action.payload.map((p) => ({   //единый discount_price
           ...p,
           discount_price: p.discount_price ?? p.discont_price ?? null,
         }));

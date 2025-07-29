@@ -22,9 +22,12 @@ function ProductsByCategory() {
   const { categoryId } = useParams();
   const dispatch = useDispatch();
 
-  const { items: products, category, status, error } = useSelector(
-    (state) => state.products
-  );
+  const {
+    items: products,
+    category,
+    status,
+    error,
+  } = useSelector((state) => state.products);
   const cartItems = useSelector((state) => state.cart.items);
   const favoriteItems = useSelector((state) => state.favorites.items);
 
@@ -37,17 +40,16 @@ function ProductsByCategory() {
     };
   }, [categoryId, dispatch]);
 
-  // ✅ Используем хук фильтрации
-  const {
-    filteredProducts,
-    filters,
-    setFilters,
-  } = useFilteredProducts(products, {
-    priceFrom: "",
-    priceTo: "",
-    discountOnly: false,
-    sortOrder: "",
-  });
+  // хук фильтрации
+  const { filteredProducts, filters, setFilters } = useFilteredProducts(
+    products,
+    {
+      priceFrom: "",
+      priceTo: "",
+      discountOnly: false,
+      sortOrder: "",
+    }
+  );
 
   const handleFilterChange = (newFilters) => {
     setFilters(newFilters);
@@ -60,7 +62,13 @@ function ProductsByCategory() {
   const breadcrumbs = [
     { label: "Main page", onClick: () => navigate("/") },
     { label: "Categories", onClick: () => navigate("/categories") },
-    { label: <span className="breadcrumb-active">{category?.title || categoryId}</span> }
+    {
+      label: (
+        <span className="breadcrumb-active">
+          {category?.title || categoryId}
+        </span>
+      ),
+    },
   ];
 
   if (status === "loading") return <p>Загрузка товаров...</p>;

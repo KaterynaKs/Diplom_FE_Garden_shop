@@ -6,7 +6,7 @@ export function useFilteredProducts(products, initialFilters) {
   // Функция получения актуальной цены с учётом скидок и товара дня
   const getActualPrice = (product) => {
   if (product.isDealOfDay) {
-    // Скидка ровно 50%
+    // Скидка 50%
     return product.price * 0.5;
   }
   return product.discount_price ?? product.discont_price ?? product.price;

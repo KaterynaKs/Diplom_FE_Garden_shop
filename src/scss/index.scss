@@ -74,8 +74,9 @@ h1 {
   margin-bottom: 40px;
 }
 
-.breadcrumb-active{
-  color: var(--primary-text-color);  
+.breadcrumb-active {
+  color: var(--primary-text-color);
+
   &:hover {
     color: var(--color-green);
     border-color: var(--color-green);
@@ -84,14 +85,12 @@ h1 {
 
 .dark-mode .breadcrumb-active {
   color: var(--secondary-text-color);
-  
+
   &:hover {
     color: var(--color-green);
     border-color: var(--color-green);
   }
 }
-
-
 
 h2,
 .h2 {
@@ -157,7 +156,6 @@ h4,
     margin-bottom: 10px;
   }
 }
-
 
 .layout {
   display: grid;
@@ -237,38 +235,39 @@ a {
 
 .categories-product {
   padding-bottom: 80px;
+
   h4 {
     color: var(--primary-text-color);
   }
-  
+
   @include media(md) {
-             padding-bottom: 60px;                    
-          }
+    padding-bottom: 60px;
+  }
 
-          @include media(mdd) {
-            padding-bottom: 60px;        
-          }
+  @include media(mdd) {
+    padding-bottom: 60px;
+  }
 
-          @include media(sm) {
-            padding-bottom: 60px;        
-          }
+  @include media(sm) {
+    padding-bottom: 60px;
+  }
 
-          @include media(xs) {
-            padding-bottom: 56px;       
-          }
+  @include media(xs) {
+    padding-bottom: 56px;
+  }
 
-          @include media(xxs) {
-            padding-bottom: 56px;  
-          }
+  @include media(xxs) {
+    padding-bottom: 56px;
+  }
 }
 
 .dark-mode .categories-product {
   background-color: var(--secondary-body-color);
   color: var(--secondary-text-color);
+
   h4 {
     color: var(--secondary-text-color);
   }
-  
 
   .product-card__info {
     background-color: var(--triarity-body-color);

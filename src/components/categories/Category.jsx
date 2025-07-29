@@ -42,10 +42,7 @@ import SceletonCategory from "../sceletons/SceletonCategory";
       </ul>
     </div>
   );
- }
-
- 
- 
+ } 
 
 export default Category;
 
