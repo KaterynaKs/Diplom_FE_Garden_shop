@@ -4,15 +4,16 @@ import Cart from "./components/basket/Cart";
 import Home from "./pages/Home/Home";
 import Layout from './components/Layout'
 import NotFoundBlock from "./pages/NotFoundBlock/NotFoundBlock";
-import ProductsByCategory from "./pages/Categories/ProductsByCategory";
-import Categories from "./pages/Categories/Categories";
 import ProductByProducts from "./pages/Product/ProductByProducts";
 import AllProduct from "./pages/AllProduct/AllProduct";
-import SaleProduct from "./pages/SaleProduct/SaleProduct";
 import Favorites from "./pages/Favorites/Favorites"
 import FavoritesSync from "./components/helpers/FavoritesSync";
 import ProductModal from "./components/modal/ProductModal";
 import CartSync from "./components/helpers/CartSync";
+import ScrollToTop from "./components/helpers/ScrollToTop";
+import SaleProduct from "./pages/saleProduct/SaleProduct";
+import Categories from "./pages/categories/Categories";
+import ProductsByCategory from "./pages/categories/ProductsByCategory";
 
 
 function App() {
@@ -20,6 +21,7 @@ function App() {
     <>   
     <FavoritesSync/>
     <CartSync />
+    <ScrollToTop/>
         <Routes>
           <Route path="/" element={<Layout/>} >
           <Route index element={<Home />} /> {/* main page in Layout */}

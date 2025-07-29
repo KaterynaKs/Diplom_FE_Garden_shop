@@ -2,9 +2,11 @@
 
 .basket {
   padding-top: 40px;
+  padding-bottom: 40px;
 
   @include media(sm) {
     padding-top: 32px;
+    padding-bottom: 32px;
   }
 
   &__details {
