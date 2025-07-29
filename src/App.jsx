@@ -11,9 +11,9 @@ import FavoritesSync from "./components/helpers/FavoritesSync";
 import ProductModal from "./components/modal/ProductModal";
 import CartSync from "./components/helpers/CartSync";
 import ScrollToTop from "./components/helpers/ScrollToTop";
-import SaleProduct from "./pages/saleProduct/SaleProduct";
-import Categories from "./pages/categories/Categories";
-import ProductsByCategory from "./pages/categories/ProductsByCategory";
+import SaleProduct from "./pages/SaleProduct/SaleProduct";
+import Categories from "./pages/Categories/Categories";
+import ProductsByCategory from "./pages/Categories/ProductsByCategory";
 
 
 function App() {
