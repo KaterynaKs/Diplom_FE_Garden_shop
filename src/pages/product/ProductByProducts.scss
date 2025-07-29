@@ -102,7 +102,6 @@
   .product__header--one,
   .product__header--two {
     position: relative;
-    display: flex;
     align-items: center;
     justify-content: flex-start;
 
@@ -241,14 +240,14 @@
     }
   }
 
-  //480px и ниже
+  //850px и ниже
   .discount-label--one {
     position: absolute;
     right: 16px;
     top: 16px;
   }
 
-  //1440 до 481px из wrapper
+  //1440 до 851px из wrapper
   .discount-label--two {
     display: none;
   }
@@ -263,7 +262,7 @@
     }
   }
 
-  @media screen and (min-width: 481px) {
+  @media screen and (min-width: 850px) {
     .discount-label--one {
       display: none;
     }
