@@ -132,44 +132,47 @@ const DiscountForm = () => {
               {/*если submitted === true, блокируем инпуты*/}
               <form className="discount-form__form" onSubmit={handleSubmit} noValidate>
 
-                {/* NAME */}               
-                  <input
-                    className="discount-form__input"
-                    type="text"
-                    name="name"
-                    placeholder="Name"
-                    aria-label="Name"
-                    value={submitted ? usedMsg : form.name}
-                    onChange={handleChange}
-                    disabled={submitted}
-                    required
-                  />               
+                {/* NAME */}
+                <input
+                  className="discount-form__input"
+                  type="text"
+                  name="name"
+                  placeholder="Name"
+                  aria-label="Name"
+                  value={submitted ? usedMsg : form.name}
+                  onChange={handleChange}
+                  disabled={submitted}
+                  required
+                  title="Name: с заглавной буквы, 3+ символов, латиница"
+                />
 
-                {/* PHONE */}                
-                  <input
-                    className="discount-form__input"
-                    type="tel"
-                    name="phone"
-                    placeholder="Phone number"
-                    aria-label="Phone number"
-                    value={submitted ? usedMsg : form.phone}
-                    onChange={handleChange}
-                    disabled={submitted}
-                    required
-                  />
+                {/* PHONE */}
+                <input
+                  className="discount-form__input"
+                  type="tel"
+                  name="phone"
+                  placeholder="Phone number"
+                  aria-label="Phone number"
+                  value={submitted ? usedMsg : form.phone}
+                  onChange={handleChange}
+                  disabled={submitted}
+                  required
+                  title="Phone: только цифры, от 7 до 15 символов."
+                />
 
-                {/* EMAIL */} 
-                  <input
-                    className="discount-form__input"
-                    type="email"
-                    name="email"
-                    placeholder="Email"
-                    aria-label="Email"
-                    value={submitted ? usedMsg : form.email}
-                    onChange={handleChange}
-                    disabled={submitted}
-                    required
-                  />
+                {/* EMAIL */}
+                <input
+                  className="discount-form__input"
+                  type="email"
+                  name="email"
+                  placeholder="Email"
+                  aria-label="Email"
+                  value={submitted ? usedMsg : form.email}
+                  onChange={handleChange}
+                  disabled={submitted}
+                  required
+                  title='Email: латиница, должен содержать "@" и домен (.com, .ru и др.)'
+                />
 
                 <button
                   type="submit"

@@ -101,7 +101,15 @@
         outline-offset: 0;
       }
     }
-  }  
+
+    .title {
+      color: white;
+      font-size: 12px;
+      opacity: 0.6;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  }
 
   @media screen and (min-width: 1360px) {
     .discount-form__image-wrapper {
