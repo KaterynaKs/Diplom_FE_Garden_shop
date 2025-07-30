@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 export const fetchCategories = createAsyncThunk(
   'categories/fetchCategories',
   async () => {
-    const response = await fetch('http://localhost:3333/categories/all');
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/categories/all`);
     if (!response.ok) {
       throw new Error('Failed to fetch categories');   // пробрасываем ошибку для rejected
     }

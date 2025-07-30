@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 export const fetchProductById = createAsyncThunk(
   'product/fetchProductById',
   async (productId) => {
-    const response = await fetch(`http://localhost:3333/products/${productId}`);
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/products/${productId}`);
     if (!response.ok) {
       throw new Error('Failed to fetch product');
     }

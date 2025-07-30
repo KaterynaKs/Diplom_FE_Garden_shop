@@ -40,7 +40,7 @@ const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
       <div className="modal-card">
         <div className="modal-card__image">
           <img
-            src={`http://localhost:3333${product?.image || ""}`}
+            src={`${import.meta.env.VITE_API_URL}${product?.image || ""}`}
             alt={product?.title || "Product"}
           />
           <span className="discount-label modal-card__discount-label">

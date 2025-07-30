@@ -30,7 +30,7 @@ import SceletonCategory from "../sceletons/SceletonCategory";
             <li key={cat.id} className="category-product__cart__item">
               <Link to={`/categories/${cat.id}`} className="category-product__cart__link">
                 <img
-                  src={`http://localhost:3333${cat.image}`}
+                  src={`${import.meta.env.VITE_API_URL}${cat.image}`}
                   alt={cat.title}
                   className="category-product__cart__img"
                 />
