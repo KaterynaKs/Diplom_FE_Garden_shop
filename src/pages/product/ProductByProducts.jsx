@@ -163,15 +163,15 @@ const ProductByProducts = () => {
             <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
               {product.description}
             </p>
-            {
-              product.description.length > 160 &&
-              product.description.split(' ').length > 20 &&
-              window.innerWidth < 1200 && (
-                <span className="product__read-more" onClick={toggleReadMore}>
-                  {isExpanded ? 'Hide' : 'Read more'}
-                </span>
-              )
-            }
+
+            {product.description.length > 240 ? (
+              <span
+                className="product__read-more"
+                onClick={toggleReadMore}
+              >
+                {isExpanded ? 'Hide' : 'Read more'}
+              </span>
+            ) : null}
           </div>
         </div>
 
@@ -181,15 +181,15 @@ const ProductByProducts = () => {
           <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
             {product.description}
           </p>
-          {
-            product.description.length > 160 &&
-            product.description.split(' ').length > 20 &&
-            window.innerWidth < 1200 && (
-              <span className="product__read-more" onClick={toggleReadMore}>
-                {isExpanded ? 'Hide' : 'Read more'}
-              </span>
-            )
-          }
+
+          {product.description.length > 300 ? (
+            <span
+              className="product__read-more"
+              onClick={toggleReadMore}
+            >
+              {isExpanded ? 'Hide' : 'Read more'}
+            </span>
+          ) : null}
         </div>
 
         {isModalOpen && (
