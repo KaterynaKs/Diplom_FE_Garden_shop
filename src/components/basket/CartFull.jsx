@@ -92,7 +92,7 @@ const CartFull = () => {
                 <div className="basket-cart">
                   <div className="basket-cart__img">
                     <img
-                      src={`http://localhost:3333${item.image}`}
+                      src={`${import.meta.env.VITE_API_URL}${item.image}`}
                       alt={item.title}
                     />
                   </div>

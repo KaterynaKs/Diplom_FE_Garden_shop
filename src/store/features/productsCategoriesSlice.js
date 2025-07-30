@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 export const fetchProductsByCategory = createAsyncThunk(
   'products/fetchByCategory',
   async (categoryId) => {
-    const res = await fetch(`http://localhost:3333/categories/${categoryId}`);
+    const res = await fetch(`${import.meta.env.VITE_API_URL}/categories/${categoryId}`);
     if (!res.ok) {
       throw new Error(`Ошибка загрузки: ${res.statusText}`);
     }

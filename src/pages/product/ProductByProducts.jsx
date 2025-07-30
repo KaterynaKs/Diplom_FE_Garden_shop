@@ -97,7 +97,7 @@ const ProductByProducts = () => {
       <div className="product__container">
         <div className="product__image-block">
           <img
-            src={`http://localhost:3333${product.image}`}
+            src={`${import.meta.env.VITE_API_URL}${product.image}`}
             alt={product.title}
             className="product__image"
             onClick={() => setIsModalOpen(true)} // добавить это!
@@ -185,7 +185,7 @@ const ProductByProducts = () => {
 
       {isModalOpen && (
         <ProductCard
-          image={`http://localhost:3333${product.image}`}
+          image={`${import.meta.env.VITE_API_URL}${product.image}`}
           title={product.title}
           onClose={closeModal}
         />

@@ -56,7 +56,7 @@ const CategoriesBanner = () => {
                 className="categories__card__image"
                 style={{
                   backgroundImage: category.image
-                    ? `url(http://localhost:3333${category.image})`
+                    ? `url(${import.meta.env.VITE_API_URL}${category.image})`
                     : 'none',
                 }} 
               />

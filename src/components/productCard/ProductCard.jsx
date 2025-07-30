@@ -19,7 +19,7 @@ function ProductCard({ product, isFavorite, isInCart, onToggleFavorite, onAddToC
     <li className="product-card">
       <div className="product-card__image">
         <img
-          src={`http://localhost:3333${product.image}`}
+          src={`${import.meta.env.VITE_API_URL}${product.image}`}
           alt={product.title}
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
           onClick={() => onClickImage(product)}

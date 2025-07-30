@@ -4,7 +4,7 @@ import { createSlice, createAsyncThunk } from '@reduxjs/toolkit';
 export const fetchSaleProducts = createAsyncThunk(
   'sale/fetchSaleProducts',
   async () => {
-    const response = await fetch('http://localhost:3333/products/all'); // можно поменять URL
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/products/all`); // можно поменять URL
     if (!response.ok) throw new Error('Ошибка при загрузке товаров');
     const data = await response.json();
  
