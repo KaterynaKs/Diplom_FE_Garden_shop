@@ -2,16 +2,16 @@ import React, { useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { useMediaQuery } from "react-responsive";
-import SceletonCategory from "../../components/sceletons/SceletonCategory";
+import SceletonCategory from "../../components/Sceletons/SceletonCategory";
 import {
   fetchAllProducts,
   clearProducts,
 } from "../../store/features/allProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
-import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
-import ProductFilter from "../../components/productFilter/ProductFilter";
-import ProductList from "../../components/productList/ProductList";
+import NavigationMenu from "../../components/NavigationMenu/NavigationMenu";
+import ProductFilter from "../../components/ProductFilter/ProductFilter";
+import ProductList from "../../components/ProductList/ProductList";
 import { useFilteredProducts } from "../../hooks/useFilteredProducts";
 import "../../scss/index.scss";
 

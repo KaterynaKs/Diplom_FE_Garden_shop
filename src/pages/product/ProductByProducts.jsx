@@ -2,12 +2,12 @@ import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useParams, useNavigate } from "react-router-dom";
 import { fetchProductById } from "../../store/features/productSlice";
-import Quantity from "../../components/quantity/Quantity";
+import Quantity from "../../components/Quantity/Quantity";
 import HeartIcon from "../../icons/HeartIcon";
 import "./ProductByProducts.scss";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
-import ProductCard from "../../components/modal/Productcart";
+import ProductCard from "../../components/Modal/Productcart";
 
 const ProductByProducts = () => {
   const dispatch = useDispatch();
@@ -20,7 +20,7 @@ const ProductByProducts = () => {
   //модальное окно
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const openModal  = () => setIsModalOpen(true);
+  const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
 
   //добавляет или удаляет
@@ -51,8 +51,8 @@ const ProductByProducts = () => {
 
   //добавление в корзину
   const handleAddToCart = () => {
-  dispatch(addToCart({ ...product, quantity }));  // это значение из счетчика
-};
+    dispatch(addToCart({ ...product, quantity }));  // это значение из счетчика
+  };
 
   //вызов текста
   const [isExpanded, setIsExpanded] = useState(false);
@@ -150,46 +150,55 @@ const ProductByProducts = () => {
                   type="button"
                   className="primary-button"
                   onClick={handleAddToCart}>
-                    Add to Cart               
+                  Add to Cart
                 </button>
               </div>
             </div>
           </div>
+
+          {/*Это максимум, что возможно без ref, useEffect, констант, DOM и `классов.*/}
           {/* для 1440px */}
           <div className="product__description--two">
             <h3>Description</h3>
             <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
               {product.description}
             </p>
-            <span
-              className="product__read-more"
-              onClick={toggleReadMore}
-            >
-              {isExpanded ? 'Hide' : 'Read more'}
-            </span>
+            {
+              product.description.length > 160 &&
+              product.description.split(' ').length > 20 &&
+              window.innerWidth < 1200 && (
+                <span className="product__read-more" onClick={toggleReadMore}>
+                  {isExpanded ? 'Hide' : 'Read more'}
+                </span>
+              )
+            }
           </div>
         </div>
+
         {/* для 768px */}
         <div className="product__description--one">
           <h3>Description</h3>
           <p className={`product__text ${isExpanded ? 'expanded' : ''}`}>
             {product.description}
           </p>
-          <span
-            className="product__read-more"
-            onClick={toggleReadMore}
-          >
-            {isExpanded ? 'Hide' : 'Read more'}
-          </span>
+          {
+            product.description.length > 160 &&
+            product.description.split(' ').length > 20 &&
+            window.innerWidth < 1200 && (
+              <span className="product__read-more" onClick={toggleReadMore}>
+                {isExpanded ? 'Hide' : 'Read more'}
+              </span>
+            )
+          }
         </div>
 
-      {isModalOpen && (
-        <ProductCard
-          image={`${import.meta.env.VITE_API_URL}${product.image}`}
-          title={product.title}
-          onClose={closeModal}
-        />
-      )}
+        {isModalOpen && (
+          <ProductCard
+            image={`${import.meta.env.VITE_API_URL}${product.image}`}
+            title={product.title}
+            onClose={closeModal}
+          />
+        )}
       </div>
     </section>
   );

@@ -4,13 +4,13 @@ import { useSelector, useDispatch } from "react-redux";
 import "./Header.scss";
 import Logo from "../../assets/images/logo.svg";
 import HeartIcon from "../../icons/HeartIcon";
-import FavoriteIcon from "../favorites/FavoriteIcon";
+import FavoriteIcon from "../Favorites/FavoriteIcon";
 import BasketIcon from "../../icons/BasketIcon";
 import MenuMobileIcon from "../../icons/MenuMobileIcon";
 import CloseIcon from "../../icons/CloseIcon";
 import SunIcon from "../../icons/SunIcon";
 import MoonIcon from "../../icons/MoonIcon";
-import CartIcon from "../basket/CartIcon";
+import CartIcon from "../Basket/CartIcon";
 import { openProductModal } from "../../store/features/modalSlice";
 import { fetchAllProducts } from "../../store/features/allProductSlice";
 

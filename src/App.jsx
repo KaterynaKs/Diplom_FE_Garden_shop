@@ -1,19 +1,19 @@
 import React from "react";
 import { Routes, Route } from "react-router-dom";
-import Cart from "./components/basket/Cart";
+import Cart from "./components/Basket/Cart";
 import Home from "./pages/Home/Home";
 import Layout from './components/Layout'
 import NotFoundBlock from "./pages/NotFoundBlock/NotFoundBlock";
 import ProductByProducts from "./pages/Product/ProductByProducts";
-import FavoritesSync from "./components/helpers/FavoritesSync";
-import ProductModal from "./components/modal/ProductModal";
-import CartSync from "./components/helpers/CartSync";
-import ScrollToTop from "./components/helpers/ScrollToTop";
+import FavoritesSync from "./components/Helpers/FavoritesSync";
+import ProductModal from "./components/Modal/ProductModal";
+import CartSync from "./components/Helpers/CartSync";
+import ScrollToTop from "./components/Helpers/ScrollToTop";
 import ProductsByCategory from "./pages/Categories/ProductsByCategory";
-import Categories from "./pages/Categories/Categories";
 import SaleProduct from "./pages/SaleProduct/SaleProduct";
 import Favorites from "./pages/Favorites/Favorites";
 import AllProduct from "./pages/AllProduct/AllProduct";
+import Categories from "./pages/Categories/Categories";
 
 
 function App() {

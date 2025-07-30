@@ -1,5 +1,5 @@
 import React from 'react';
-import ProductCard from '../productCard/ProductCard';
+import ProductCard from '../ProductCard/ProductCard';
 import './ProductList.scss';
 
 function ProductList({ products, favoriteItems, cartItems, onToggleFavorite, onAddToCart, onClickImage }) {

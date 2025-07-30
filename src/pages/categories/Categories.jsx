@@ -1,7 +1,7 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import Category from "../../components/categories/Category.jsx";
-import NavigationMenu from "../../components/navigationMenu/NavigationMenu.jsx";
+import Category from "../../components/Category/Category";
+import NavigationMenu from "../../components/NavigationMenu/NavigationMenu";
 import "./Categories.scss";
 import "../../scss/index.scss";
 import { useMediaQuery } from "react-responsive";

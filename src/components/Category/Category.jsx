@@ -4,7 +4,7 @@ import { fetchCategories } from "../../store/features/categories/categoriesSlice
 import { Link } from "react-router-dom";
 import "./Category.scss";
 import "../../scss/index.scss";
-import SceletonCategory from "../sceletons/SceletonCategory";
+import SceletonCategory from "../Sceletons/SceletonCategory";
 
  function Category() {
 

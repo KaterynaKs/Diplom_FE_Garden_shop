@@ -1,8 +1,8 @@
 import React from "react";
-import MainBanner from "../../components/banner/MainBanner";
-import CategoriesBanner from "../../components/categoriesBanner/CategoriesBanner";
-import DiscountForm from "../../components/discountForm/DiscountForm"
-import SaleBanner from "../../components/saleBanner/SaleBanner"
+import MainBanner from "../../components/Banner/MainBanner";
+import CategoriesBanner from "../../components/CategoriesBanner/CategoriesBanner";
+import DiscountForm from "../../components/DiscountForm/DiscountForm"
+import SaleBanner from "../../components/SaleBanner/SaleBanner"
 
 const Home = () => {
   return (

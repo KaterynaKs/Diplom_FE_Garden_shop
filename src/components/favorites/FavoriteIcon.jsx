@@ -1,6 +1,6 @@
 import React from "react";
 import { useSelector } from "react-redux";
-import CounterBadge from "../basket/CounterBadge";
+import CounterBadge from "../Basket/CounterBadge";
 import HeartIcon from "../../icons/HeartIcon";
 
 const FavoriteIcon = () => {

@@ -3,9 +3,9 @@ import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { useMediaQuery } from "react-responsive";
 
-import ProductCard from "../../components/productCard/ProductCard";
-import ProductFilter from "../../components/productFilter/ProductFilter";
-import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
+import ProductCard from "../../components/ProductCard/ProductCard";
+import ProductFilter from "../../components/ProductFilter/ProductFilter";
+import NavigationMenu from "../../components/NavigationMenu/NavigationMenu";
 
 import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";

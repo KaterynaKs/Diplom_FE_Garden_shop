@@ -6,8 +6,8 @@ import { toggleFavorite } from "../../store/features/favorites/favoritesProductS
 import ProductModal from "./ProductModal";
 import HeartIcon from "../../icons/HeartIcon";
 import CloseModalIcon from "../../icons/CloseModalIcon";
-import SaleBanner from "../saleBanner/SaleBanner";
-import FavoriteIcon from "../favorites/FavoriteIcon";
+import SaleBanner from "../SaleBanner/SaleBanner";
+import FavoriteIcon from "../Favorites/FavoriteIcon";
 
 const ProductCardModalView = ({ product, onAddToCart, onClose }) => {
   const discountedProduct = {

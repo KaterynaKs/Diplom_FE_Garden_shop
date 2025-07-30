@@ -12,9 +12,9 @@ import { toggleFavorite } from "../../store/features/favorites/favoritesProductS
 
 import "../../scss/index.scss";
 import "./ProductByCategory.scss";
-import ProductFilter from "../../components/productFilter/ProductFilter";
-import NavigationMenu from "../../components/navigationMenu/NavigationMenu";
-import ProductList from "../../components/productList/ProductList";
+import ProductFilter from "../../components/ProductFilter/ProductFilter";
+import NavigationMenu from "../../components/NavigationMenu/NavigationMenu";
+import ProductList from "../../components/ProductList/ProductList";
 import { useFilteredProducts } from "../../hooks/useFilteredProducts"; // ⬅️ Подключаем хук
 
 function ProductsByCategory() {
