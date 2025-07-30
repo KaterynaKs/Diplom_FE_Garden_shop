@@ -11,11 +11,11 @@ import { addToCart } from "../../store/features/cartSlice";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 
 import "../../scss/index.scss";
-import "./ProductByCategory.scss";
+import "./ProductsByCategory.scss";
 import ProductFilter from "../../components/ProductFilter/ProductFilter";
 import NavigationMenu from "../../components/NavigationMenu/NavigationMenu";
 import ProductList from "../../components/ProductList/ProductList";
-import { useFilteredProducts } from "../../hooks/useFilteredProducts"; // ⬅️ Подключаем хук
+import { useFilteredProducts } from "../../hooks/useFilteredProducts"; // Подключаем хук
 
 function ProductsByCategory() {
   const navigate = useNavigate();
