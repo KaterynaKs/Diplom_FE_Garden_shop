@@ -682,6 +682,10 @@
 .dark-mode .product__nav__wrapper .product__nav .back-link__title {
   color: var(--color-write);
   background-color: var(--dark-body);
+
+  &:hover {
+    background-color: var(--light-gray-color);
+  }
 }
 
 .dark-mode .product__price-original,
