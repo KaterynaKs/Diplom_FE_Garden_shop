@@ -1,0 +1,79 @@
+@use '../../scss/mixins' as *;
+
+.basket {
+  max-width: 1440px;
+  padding-top: 40px;
+  overflow: hidden;
+
+  @include media(sm) {
+    padding-top: 32px;
+  }
+
+  .heading-page {
+
+    h2 {
+      font-size: 64px;
+
+
+      @include media(sm) {
+        font-size: 58px;
+      }
+
+      @include media(xs) {
+        font-size: 56px;
+      }
+
+      @include media(xxs) {
+        font-size: 40px;
+      }
+    }
+  }
+}
+
+.basket-empty {
+  &__text {
+    color: var(--gray-text-color);
+  }
+}
+
+.basket-empty {
+  &__button-wrapper {
+    display: flex;
+    justify-content: flex-start;
+    padding: 32px 0 40px 0;
+
+
+    .primary-button {
+      display: inline-block;
+      padding: 16px 56px;
+
+      &:hover {
+        background-color: var(--secondary-body-color);
+        color: var(--text-color-default)
+      }
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+
+      @include media (xs) {
+        padding: 12px 52px;
+
+      }
+
+      @include media (xxs) {
+        padding: 10px 48px;
+      }
+    }
+  }
+}
+
+
+
+.dark-mode {
+  .basket-cart {
+    background-color: var(--triarity-body-color);
+    border-color: var(--gray-text-color);
+  }
+}
