@@ -14,7 +14,7 @@ const OrderModal = () => {
   const handleClose = () => {
     dispatch(closeModal());
     dispatch(clearCart());
-    navigate("/");
+    navigate("/Cart");
   };
 
   return (
