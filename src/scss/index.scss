@@ -304,6 +304,7 @@ a {
 
 .dark-mode .categories__button {
   background-color: var(--dark-body);
+  border-color: var(--gray-text-color);
 }
 
 .dark-mode .categories__card__title {
@@ -328,13 +329,14 @@ a {
 
 .dark-mode .primary-button {
   &:hover {
-    background-color: var(--color-green);
+    background-color: var(--secondary-body-color);
+    color: var(--secondary-text-color);
   }
 }
 
 .dark-mode .discount-label {
-  background-color: var(--color-green);
-  border: 1px solid var(--color-green);
+  background-color: var(--color-orange-sale);
+  border: 1px solid var(--color-orange-sale);
 }
 
 .visible-xs {
@@ -380,8 +382,9 @@ a {
   font-weight: 500;
 
   &:hover {
-    color: var(--color-green);
-    border-color: var(--color-green);
+    color: var(--gray-text-color);
+    border-color: var(--color-divider);
+    background-color: var(--color-green-l);
   }
 
   @include media(xs) {
@@ -397,8 +400,9 @@ a {
     background-color: var(--secondary-body-color);
 
     &:hover {
-      color: var(--color-green);
+      color: var(--gray-text-color);
       border-color: var(--color-green);
+      background-color: var(--light-gray-color);
     }
   }
 }

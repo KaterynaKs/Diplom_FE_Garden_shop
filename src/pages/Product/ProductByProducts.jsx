@@ -103,9 +103,11 @@ const ProductByProducts = () => {
             onClick={() => setIsModalOpen(true)} // добавить это!
             style={{ cursor: 'zoom-in' }}
           />
+          {product.discount_price && (
           <span className="discount-label--one">
-            -{discountPercent || 0}%
+            -{discountPercent}%
           </span>
+          )}
         </div>
 
         <div className="product__info-wrapper">
@@ -129,9 +131,11 @@ const ProductByProducts = () => {
                     <div className="product__price-old-wrapper">
                       <span className="product__price-old">${product.price.toFixed(2)}</span>
                     </div>
+                    {product.discount_price && (
                     <span className="discount-label--two">
-                      -{discountPercent || 0}%
+                      -{discountPercent}%
                     </span>
+                    )}
                   </>
                 ) : (
                   <span className="product__price-original">
