@@ -1,0 +1,310 @@
+@use '../../scss/mixins' as *;
+
+.discount {
+  max-width: 1440px;
+  padding: 0;
+
+  .discount-form {
+    width: 100%;
+    background-color: var(--primary-body-color);
+    padding: 0 40px;
+
+    &__content {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 0 32px;
+      background: linear-gradient(70deg, var(--linear-gradient-l), var(--linear-gradient-d));
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    &__title {
+      text-align: center;
+      color: var(--secondary-text-color);
+      padding-top: 32px;
+    }
+
+    &__grid {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 32px;
+      width: 100%;
+    }
+
+    &__image-wrapper {
+      position: relative;
+      flex: 1.5;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding-top: 10px;
+      min-height: 360px;
+      overflow: hidden;
+    }
+
+    &__image {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      max-width: 748px;
+      height: auto;
+      object-fit: contain;
+      filter: grayscale(30%);
+    }
+
+    &__form {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    &__input {
+      padding: 16px 32px;
+      border: 1px solid var(--primary-body-color);
+      border-radius: 6px;
+      font-size: 20px;
+      color: var(--secondary-text-color);
+      background-color: transparent;
+      outline: none;
+
+      &::placeholder {
+        color: var(--text-color-default);
+      }
+    }
+
+    &__button-input {
+      padding: 18px 32px;
+      border-radius: 6px;
+      border: 1px solid var(--primary-body-color);
+      background-color: var(--primary-body-color);
+      color: var(--primary-text-color);
+      font-size: 20px;
+      cursor: pointer;
+      margin: 15px 0 20px 0;
+
+      &:hover {
+        background-color: var(--secondary-body-color);
+        color: var(--secondary-text-color);
+      }
+
+      &--submitted {
+        background-color: var(--color-green-l);
+        color: var(--color-green);
+        cursor: default;
+      }
+
+      &:focus,
+      &:focus-visible {
+        outline: 3px solid black;
+        outline-offset: 0;
+      }
+    }
+
+    .title {
+      color: white;
+      font-size: 12px;
+      opacity: 0.6;
+      margin-top: 0;
+      margin-bottom: 0;
+    }
+  }
+
+  @media screen and (min-width: 1360px) {
+    .discount-form__image-wrapper {
+      transform: translateY(-10px);
+    }
+
+    .discount-form__image {
+      width: 820px;
+      height: auto;
+    }
+  }
+
+  @include media(md) {
+    .discount-form {
+      padding: 0 20px;
+
+      &__title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      &__content-wrapper {
+        padding: 0;
+      }
+
+      &__content {
+        padding: 0 20px;
+      }
+
+      &__grid {
+        gap: 20px;
+      }
+
+      &__image-wrapper {
+        position: static;
+      }
+
+      &__image {
+        position: static;
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      &__form {
+        flex: 1.5;
+        gap: 12px;
+      }
+
+      &__input {
+        padding: 18px 20px;
+      }
+
+      &__button {
+        margin: 10px 0 32px 0;
+      }
+    }
+  }
+
+  @include media(sm) {
+    .discount-form {
+      &__title {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      &__grid {
+        flex-direction: row;
+        align-items: flex-start;
+      }
+
+      &__image-wrapper {
+        flex: 1;
+        justify-content: center;
+      }
+
+      &__image {
+        margin: 0 auto;
+      }
+
+      &__form {
+        flex: 1;
+        gap: 12px;
+
+        .discount-form__input {
+          padding: 16px 20px;
+        }
+
+        .discount-form__button {
+          padding: 16px 20px;
+          margin-top: 10px;
+        }
+      }
+    }
+  }
+
+  @include media(xs) {
+    .discount-form {
+      padding-top: 20px;
+      margin-top: -20px;
+
+      &__title {
+        font-size: 48px;
+        white-space: normal;
+        word-break: break-word;
+        text-align: center;
+        line-height: 1.1;
+        max-width: 400px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+
+      &__grid {
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+      }
+
+      &__image-wrapper {
+        order: 2;
+        width: 100%;
+        height: auto;
+        margin-top: -140px;
+        justify-content: center;
+      }
+
+      &__image {
+        flex: 1.1;
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        margin: 0 auto;
+      }
+
+      &__form {
+        width: 100%;
+
+        .discount-form__input {
+          width: 100%;
+          font-size: 18px;
+          padding: 16px 20px;
+        }
+
+        .discount-form__button {
+          font-size: 18px;
+          padding: 16px 20px;
+          width: 100%;
+        }
+      }
+    }
+  }
+
+  @include media(xxs) {
+    .discount-form {
+      &__title {
+        font-size: 40px;
+        white-space: normal;
+        word-break: break-word;
+        text-align: center;
+        line-height: 1.2;
+        max-width: 300px;
+        margin: 0 auto;
+        padding: 20px 0;
+      }
+
+      &__image-wrapper {
+        margin-top: -180px;
+        height: auto;
+      }
+
+      &__image {
+        width: 100%;
+        max-width: 300px;
+        max-height: 220px;
+        object-fit: contain;
+      }
+
+      &__form {
+        gap: 16px;
+        width: 100%;
+
+        .discount-form__input {
+          font-size: 18px;
+          padding: 12px 16px;
+        }
+
+        .discount-form__button {
+          font-size: 18px;
+          padding: 12px 16px;
+        }
+      }
+    }
+  }
+}

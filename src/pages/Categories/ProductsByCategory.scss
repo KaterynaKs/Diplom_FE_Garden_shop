@@ -1,0 +1,13 @@
+@use '../../scss/mixins' as *;
+
+.categories-product {
+  margin: 0 auto;
+  max-width: 1440px;
+  width: 100%;
+  background-color: var(--primary-body-color);
+  box-sizing: border-box;
+  
+  @include media(sm) {
+    padding-top: 32px;
+  }  
+}
