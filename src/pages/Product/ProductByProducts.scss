@@ -29,8 +29,9 @@
         font-weight: 500;
 
         &:hover {
-          color: var(--color-green);
-          border-color: var(--color-green);
+          color: var(--primary-text-color);
+          border-color: var(--color-divider);
+          background-color: var(--color-green-l);
         }
       }
     }
@@ -680,11 +681,13 @@
 }
 
 .dark-mode .product__nav__wrapper .product__nav .back-link__title {
-  color: var(--color-write);
+  color: var(--g);
   background-color: var(--dark-body);
+  border-color: var(--gray-text-color);
 
   &:hover {
     background-color: var(--light-gray-color);
+    color: var(--color-green);
   }
 }
 
