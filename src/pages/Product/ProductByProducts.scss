@@ -29,8 +29,9 @@
         font-weight: 500;
 
         &:hover {
-          color: var(--color-green);
-          border-color: var(--color-green);
+          color: var(--primary-text-color);
+          border-color: var(--color-divider);
+          background-color: var(--color-green-l);
         }
       }
     }
@@ -242,7 +243,7 @@
       }
     }
   }
-  
+
   @include media(xs) {
     .discount-label--one {
       position: absolute;
@@ -254,9 +255,9 @@
   }
 
   // 👇 Показываем --one только до 850px
-.discount-label--one {
-  display: none; // по умолчанию
-}
+  .discount-label--one {
+    display: none; // по умолчанию
+  }
 
   //1440 до 851px из wrapper two
   @media screen and (min-width: 851px) {
@@ -264,16 +265,16 @@
       display: none;
     }
 
-  .discount-label--two {
-    display: block;
+    .discount-label--two {
+      display: block;
+    }
   }
-}
 
   //850px и ниже one
   @media screen and (max-width: 850px) {
     .discount-label--one {
       display: block;
-      
+
     }
 
     .discount-label--two {
@@ -680,8 +681,14 @@
 }
 
 .dark-mode .product__nav__wrapper .product__nav .back-link__title {
-  color: var(--color-write);
+  color: var(--g);
   background-color: var(--dark-body);
+  border-color: var(--gray-text-color);
+
+  &:hover {
+    background-color: var(--light-gray-color);
+    color: var(--color-green);
+  }
 }
 
 .dark-mode .product__price-original,
@@ -738,4 +745,10 @@
 
 .dark-mode .product__image-block {
   border: 1px solid var(--dark-body);
+}
+
+.dark-mode .primary-button {
+  &:hover {
+    border-color: var(--color-write);
+  }
 }

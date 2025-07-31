@@ -86,8 +86,6 @@
     img {
       width: 50%;
       height: 50%;
-      
-    
     }
 
     &__icon--heart {
@@ -112,37 +110,12 @@
         fill: var(--color-green);
       }
     }
-
   }
-
-  .modal-card {
-   /*  &__discount-label {
-      position: absolute;
-      top: 20px;
-      left: 24px;
-      white-space: nowrap;
-    }
-
-    &__primary-button.modal-card__primary-button {
-      display: flex;
-      padding: 16px 150px;
-      margin-top: 16px;
-      color: var(--primary-text-color);
-      background-color: var(--primary-body-color);
-      width: 100%;
-      white-space: nowrap;
-      justify-content: center;
-      align-items: center; */
-    }
-
-  
 
   .sale__price-block {
     display: block;
     align-items: center;
     padding: 0px 20px 32px;
-
-
   }
 
   .sale__price-discount {
@@ -152,4 +125,3 @@
     margin-right: 16px;
   }
 
-  
