@@ -328,7 +328,8 @@ a {
 
 .dark-mode .primary-button {
   &:hover {
-    background-color: var(--color-green);
+    background-color: var(--secondary-body-color);
+    color: var(--secondary-text-color);
   }
 }
 
