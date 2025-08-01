@@ -8,7 +8,7 @@ import { toggleFavorite } from "../../store/features/favorites/favoritesProductS
 import { addToCart } from "../../store/features/cartSlice";
 
 import ProductList from "../ProductList/ProductList";
-import "../ProductList/productList.scss";
+import "../ProductList/ProductList.scss";
 import "./SaleBanner.scss"
 
 const SaleBanner = () => {

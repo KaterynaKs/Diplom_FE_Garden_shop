@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import ProductFilter from './ProductFilter';
-import ProductList from '../productList/ProductList';
+import ProductList from '../ProductList/ProductList';
 import { fetchAllProducts, fetchFilteredProducts } from './allProductSlice';
 
 // Импорты action creators для избранного и корзины
