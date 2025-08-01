@@ -118,12 +118,12 @@ const CartFull = () => {
 
                       <div className="basket-cart__sum-value">
                         <div className="basket-cart__price">
-                          ${finalPrice.toFixed(2) * item.quantity.toFixed(2)}
+                          ${(finalPrice * item.quantity).toFixed(2)}
                         </div>
 
                         {item.discont_price && (
                           <div className="basket-cart__compare-price">
-                            <s>${item.price.toFixed(2) * item.quantity.toFixed(2)}</s>
+                            <s>${(item.price * item.quantity).toFixed(2)}</s>
                           </div>
                         )}
                       </div>
