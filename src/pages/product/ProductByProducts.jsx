@@ -7,7 +7,7 @@ import HeartIcon from "../../icons/HeartIcon";
 import "./ProductByProducts.scss";
 import { toggleFavorite } from "../../store/features/favorites/favoritesProductSlice";
 import { addToCart } from "../../store/features/cartSlice";
-import ProductCard from "../../components/Modal/Productcart";
+import ProductCard from "../../components/Modal/ProductCart";
 
 const ProductByProducts = () => {
   const dispatch = useDispatch();
