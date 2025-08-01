@@ -4,9 +4,12 @@
 
 **Garden Products** — это дипломный проект, выполненный в рамках курса по Frontend-разработке. Приложение представляет собой полноценный интернет-магазин с каталогом, корзиной, фильтрацией, сортировкой и адаптивной вёрсткой.
 
-- 🔗 [Макет в Figma](https://www.figma.com/file/SDNWLzCWkh9ZXdCpWEaByv/project-frontend?type=design&node-id=280-1136&mode=design&t=NJTGdloftvn8I6Vz-0)
-- 🔗 [API (репозиторий)](https://github.com/HaykInanc/telran_project_backend)
+- 🔗 [Макет в Figma ](https://www.figma.com/file/SDNWLzCWkh9ZXdCpWEaByv/project-frontend?type=design&node-id=280-1136&mode=design&t=NJTGdloftvn8I6Vz-0)
+- 🧰 [Jira ](https://kejjsyn.atlassian.net/jira/software/projects/TB/boards/100?atlOrigin=eyJpIjoiNzJiOTY2NGQzZjJjNDEzYWFlNjYyYWY4ZThjZGY2ZjEiLCJwIjoiaiJ9)
+- 🔗 [API (репозиторий) ](https://github.com/HaykInanc/telran_project_backend)
 - 🌐 [Деплой ](https://your-deploy-link.com)
+
+
 
 ![Главная страница](./src/assets/images/main_page.png)
 
